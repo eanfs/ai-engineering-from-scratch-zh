@@ -1,0 +1,62 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="41.095">
+    <div class="kicker">01 · 模型不能行动</div>
+
+    <div id="a91-model" class="card model-card">
+      <div class="label">模型能做什么</div>
+      <div class="model-big">只能读文本，写文本</div>
+      <div class="model-sub">没有手，没有网络，也没有天气数据</div>
+    </div>
+
+    <div id="a91-loop" class="card loop-card">
+      <div class="label">Function calling 的五步循环</div>
+      <div id="a91-step1" class="loop-row"><b class="n">1</b><span>用户发出消息</span></div>
+      <div id="a91-step2" class="loop-row"><b class="n">2</b><span>应用把消息和工具 schema 交给模型</span></div>
+      <div id="a91-step3" class="loop-row"><b class="n">3</b><span>模型输出 tool call JSON</span></div>
+      <div id="a91-step4" class="loop-row"><b class="n">4</b><span>应用执行函数，拿到工具结果</span></div>
+      <div id="a91-step5" class="loop-row"><b class="n">5</b><span>结果回到模型，模型写最终回答</span></div>
+      <div id="a91-declare" class="declare">模型只是声明想调什么，执行的是你的代码</div>
+    </div>
+
+    <div id="a91-never" class="never">模型从不执行任何东西</div>
+    <div id="a91-label" class="boundary-label">本地规则决策，不是真实 LLM API</div>
+    <div class="fade" id="a91-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .model-card { top: 150px; height: 430px; }
+    .model-big { margin-top: 44px; text-align: center; font-size: 40px; line-height: 1.4; font-weight: 800; color: #1757ac; }
+    .model-sub { margin-top: 40px; text-align: center; font-size: 25px; line-height: 1.5; color: #555555; }
+    .loop-card { top: 70px; height: 640px; }
+    .loop-row { display: flex; align-items: center; gap: 16px; margin-top: 12px; padding: 13px 18px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .loop-row .n { flex: none; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #1757ac; color: #ffffff; font-family: "JetBrains Mono", monospace; font-size: 22px; }
+    .loop-row span { font-size: 21px; line-height: 1.35; font-weight: 600; }
+    .loop-row:nth-of-type(4) { background: #fff8e8; border-color: #f47230; }
+    .declare { margin-top: 20px; text-align: center; font-size: 21px; line-height: 1.45; font-weight: 800; color: #b45309; opacity: 0; }
+    .never { position: absolute; left: 656px; top: 726px; width: 608px; text-align: center; font-size: 30px; font-weight: 800; color: #191919; opacity: 0; z-index: 20; }
+    .boundary-label { position: absolute; left: 656px; top: 778px; width: 608px; text-align: center; font-size: 27px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; z-index: 20; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a91-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a91-model", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.to("#a91-model", { opacity: 0, duration: 0.3 }, 2.6);
+      tl.fromTo("#a91-loop", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 2.9);
+      tl.fromTo("#a91-step1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 6.4);
+      tl.fromTo("#a91-step2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 9.6);
+      tl.fromTo("#a91-step3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 12.0);
+      tl.fromTo("#a91-declare", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 21.4);
+      tl.fromTo("#a91-step4", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 24.4);
+      tl.fromTo("#a91-step5", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 28.4);
+      tl.fromTo("#a91-never", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4 }, 33.0);
+      tl.fromTo("#a91-label", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 37.4);
+      tl.to("#a91-fade", { opacity: 1, duration: 0.4 }, 40.7);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

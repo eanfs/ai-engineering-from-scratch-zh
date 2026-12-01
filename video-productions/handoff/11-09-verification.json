@@ -1,0 +1,563 @@
+{
+  "verified_at": "2026-12-01",
+  "episode": "11-09",
+  "title": "Function Calling and Tool Use",
+  "project": "video-productions/11-09_Function_Calling",
+  "project_type": "standalone HyperFrames project using the established OpenMotion visual language",
+  "publication_status": "Published on 2026-12-01 22:23 (Asia/Shanghai) and verified in the note-manager published list (16 views, 1 like, 1 favourite at verification). Automated publish attempts returned HTTP 405 REQUEST_BLOCKED waf_agent_protection_triggered; the successful submission came from the open editor session and no evasion was attempted.",
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-01 22:23 +08:00",
+    "title": "模型说调工具，谁真的执行？",
+    "verified_in": "creator.xiaohongshu.com note-manager, 已发布 list",
+    "metrics_at_verification": {
+      "views": 16,
+      "comments": 0,
+      "likes": 1,
+      "favorites": 1,
+      "shares": 0
+    },
+    "automated_attempts_blocked": "HTTP 405 REQUEST_BLOCKED waf_agent_protection_triggered on 2026-12-01"
+  },
+  "lesson_source": "phases/11-llm-engineering/09-function-calling/docs/zh.md",
+  "demo_source": "phases/11-llm-engineering/09-function-calling/code/function_calling.py",
+  "source_facts": {
+    "demo_command": "python3 phases/11-llm-engineering/09-function-calling/code/function_calling.py",
+    "demo_status": "Executed successfully with Python 3.14 stdlib. The full output is captured in video-productions/handoff/11-09/demo-output.txt. simulate_model_decision is a local rule-based simulation, not a real LLM API call; the five tools are local stubs.",
+    "demo_executed": true,
+    "decision_boundary": "simulate_model_decision is a local rule-based simulation. No LLM provider API is called and no model weights are involved.",
+    "tools_boundary": "calculator, get_weather, web_search, read_file, and run_code are local stubs. get_weather reads an in-memory city table and is not a live weather service.",
+    "ast_boundary": "run_code applies a static AST guard and restricted builtins in-process. This is a teaching filter, not a sandbox or an isolation boundary; production must use a separate process or container.",
+    "registered_tools": {
+      "calculator": [
+        "expression",
+        "precision"
+      ],
+      "get_weather": [
+        "city",
+        "units"
+      ],
+      "web_search": [
+        "query",
+        "max_results"
+      ],
+      "read_file": [
+        "path"
+      ],
+      "run_code": [
+        "code",
+        "language"
+      ]
+    },
+    "validation_outcomes": [
+      {
+        "call": "get_weather {city: Tokyo}",
+        "status": "VALID"
+      },
+      {
+        "call": "get_weather {}",
+        "status": "Missing required argument: city"
+      },
+      {
+        "call": "units: kelvin",
+        "status": "not in [celsius, fahrenheit]"
+      },
+      {
+        "call": "expression: 123",
+        "status": "expected string, got int"
+      },
+      {
+        "call": "unknown_tool",
+        "status": "Unknown tool: unknown_tool"
+      }
+    ],
+    "calculator_result": {
+      "expression": "(10 + 5) * 3 / 2",
+      "result": 22.5
+    },
+    "weather_tokyo": {
+      "temp_c": 18,
+      "condition": "cloudy",
+      "humidity": 72,
+      "wind_kph": 14
+    },
+    "weather_mars": {
+      "error": true,
+      "code": "CITY_NOT_FOUND"
+    },
+    "run_code_result": {
+      "code": "result = sum(range(1, 101))",
+      "result": 5050
+    },
+    "security_violation": {
+      "tool": "run_code",
+      "code": "SECURITY_VIOLATION",
+      "message": "Forbidden operation: import is not allowed"
+    },
+    "path_traversal": {
+      "tool": "read_file",
+      "path": "../../etc/passwd",
+      "code": "FORBIDDEN"
+    },
+    "calculator_dunder": {
+      "tool": "calculator",
+      "expression": "__import__('os').system('ls')",
+      "status": "blocked by character allowlist"
+    },
+    "parallel_calls": {
+      "calls": 2,
+      "results": [
+        "Tokyo 18C cloudy",
+        "London 12C rainy"
+      ]
+    },
+    "zero_tool_query": {
+      "query": "Tell me a joke",
+      "tool_calls": 0,
+      "iterations": 0
+    },
+    "hook": "模型查不了天气，谁在替它查？",
+    "cta": "你的 agent 最该先加哪道护栏：白名单、参数校验，还是限流？评论区选一个。",
+    "boundary": "All values on screen come from the local Python demo. The decision function is a rule-based simulation, the tools are stubs, and the AST guard is a teaching filter rather than a sandbox. No provider API, network call, or real weather service was used."
+  },
+  "timeline": {
+    "source": "video-productions/handoff/11-09/timeline.json",
+    "title_prefix_seconds": 3.2,
+    "authored_duration_seconds": 168.297,
+    "rendered_duration_seconds": 168.3,
+    "duration_drift_seconds": 0.003,
+    "caption_offset_seconds": 3.2,
+    "cue_count": 40,
+    "voice_wav_sha256": "7b2d9d349e4ed441bd4ef5f57cefffd4bf4ed71da0c00d2000710bac3d6cce09",
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 41.095,
+        "first_cue": 1,
+        "last_cue": 11
+      },
+      {
+        "id": "act2",
+        "start": 44.395,
+        "duration": 34.033,
+        "first_cue": 12,
+        "last_cue": 20
+      },
+      {
+        "id": "act3",
+        "start": 78.428,
+        "duration": 43.891,
+        "first_cue": 21,
+        "last_cue": 29
+      },
+      {
+        "id": "act4",
+        "start": 122.319,
+        "duration": 45.978,
+        "first_cue": 30,
+        "last_cue": 40
+      }
+    ]
+  },
+  "master": {
+    "output": "video-productions/output/11-09_OpenMotion_v1.mp4",
+    "sha256": "3c05ade56ffc38e5d566477f1200625035b5e0ebf001ef60e4190ca2c10439a9",
+    "size_bytes": 6956337,
+    "duration_seconds": 168.3,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 5049,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 84.2,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 166.5,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.357479,
+      "integrated_lufs": -18.63,
+      "true_peak_dbtp": -3.94,
+      "loudness_range_lu": 2.0,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captioned_delivery": {
+    "output": "video-productions/output/11-09_OpenMotion_subtitled.mp4",
+    "sha256": "74608a2d8e7c9050cafa8c9839c0d4e5c73ee5c407feb44802f6373049d0f393",
+    "size_bytes": 6517733,
+    "duration_seconds": 168.3,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 5049,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 84.2,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 166.5,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.357479,
+      "integrated_lufs": -18.63,
+      "true_peak_dbtp": -3.94,
+      "loudness_range_lu": 2.0,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captions": {
+    "source_subtitles": "video-productions/handoff/11-09/narration-source.vtt",
+    "shifted_subtitles": "video-productions/handoff/11-09/narration.vtt",
+    "ass": "video-productions/handoff/11-09/narration.ass",
+    "parsed_cues": 40,
+    "ass_dialogues": 40,
+    "source_first_cue_start_seconds": 0.1,
+    "source_last_cue_end_seconds": 165.097,
+    "first_caption_start_seconds": 3.3,
+    "last_caption_end_seconds": 168.297,
+    "style": "PingFang SC, 42 px, bottom alignment, 656 px horizontal margins (608 px safe width), 60 px bottom margin",
+    "embedded_subtitle_stream": false,
+    "offset_rule": "Use an unshifted subtitle source with --offset 3.2; narration.vtt is shifted separately with Python stdlib.",
+    "long_caption_note": "Cues 22 (calculator, get_weather, web_search, read_file, run_code) and 38 (the five guardrails) wrap to five lines inside the 608 px column; cue 22 sits below the tools card and above the 60 px bottom margin."
+  },
+  "audio": {
+    "source": "video-productions/11-09_Function_Calling/assets/voice.wav",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "tts_version": "7.3.1",
+    "source_duration_seconds": 168.32,
+    "first_speech_seconds": 3.357479,
+    "audio_correlation_with_source": 0.9999907572157545,
+    "master_captioned_audio_correlation": 0.9999932302793629,
+    "captioned_source_audio_correlation": 0.9999897629800055,
+    "composition_gain": 0.8,
+    "gain_note": "The composition applies data-volume 0.8; the caption burn reuses a derived 0.8-gain copy of voice.wav so the captioned delivery matches the master. The measured timeline SHA remains the unmodified TTS-derived WAV.",
+    "integrated_loudness_lufs": -18.63,
+    "true_peak_dbtp": -3.94,
+    "loudness_range_lu": 2.0,
+    "first_speech_method": "FFmpeg silencedetect (noise=-45 dB, d=0.25 s) on decoded audio; first silence end is the first speech estimate",
+    "correlation_method": "full-sample Pearson correlation on decoded 48 kHz mono audio"
+  },
+  "render": {
+    "render_job_id": "e7136d65-727a-4b76-9b3a-ad848ac0f5ef",
+    "capture_mode": "drawelement",
+    "gpu_mode": "hardware",
+    "worker_count": 3,
+    "total_frames": 5049,
+    "elapsed_seconds": 36.5,
+    "quality": "delivery",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "audio_gain": 0.8
+  },
+  "checks": {
+    "episode_contract_tests": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1109.py -v",
+      "passed": 26,
+      "failed": 0
+    },
+    "subtitle_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "passed": 32,
+      "failed": 0
+    },
+    "contact_sheet_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "passed": 4,
+      "failed": 0
+    },
+    "git_diff_check": "PASS",
+    "authored_whitespace_scan": {
+      "status": "PASS",
+      "files_checked": 15,
+      "issues": 0
+    },
+    "generated_artifacts_ignored": {
+      "status": "PASS",
+      "paths": [
+        "video-productions/11-09_Function_Calling/.hyperframes/",
+        "video-productions/11-09_Function_Calling/.thumbnails/",
+        "video-productions/11-09_Function_Calling/.waveform-cache/",
+        "video-productions/11-09_Function_Calling/assets/voice.wav",
+        "video-productions/output/11-09_OpenMotion_v1.mp4",
+        "video-productions/output/11-09_OpenMotion_subtitled.mp4"
+      ]
+    },
+    "hyperframes": {
+      "command": "node /Users/lirichen/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/bin/hyperframes.mjs check video-productions/11-09_Function_Calling --json --snapshots",
+      "version": "0.9.106",
+      "report": "video-productions/11-09_Function_Calling/.hyperframes/artifacts/checks/13a1c817-9363-47e7-a278-e5191dd26a5b.json",
+      "report_sha256": "fc9d3822105993adbcbff09f9bae6a64a72d7b6439c497b4b409a4f2de5f2aca",
+      "ok": true,
+      "browser_skipped": false,
+      "errors": 0,
+      "lint_warnings": 0,
+      "runtime_warnings": 0,
+      "layout_warnings": 0,
+      "layout_infos": 0,
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "errors": 0,
+        "warnings": 0,
+        "note": "Motion analysis did not run in HyperFrames 0.9.106; the zero counts are not evidence that motion was checked."
+      },
+      "contrast_warnings": 0,
+      "contrast_checked": 41,
+      "contrast_passed": 41,
+      "craft_warnings": 31,
+      "craft_warning_codes": {
+        "line_unread": 6,
+        "text_below_floor": 5,
+        "dead_stretch": 20
+      },
+      "cover_question_bbox": {
+        "x": 779.67,
+        "y": 183,
+        "width": 360.64,
+        "height": 118.09
+      },
+      "cover_note_bbox": {
+        "x": 735.83,
+        "y": 808,
+        "width": 448.33,
+        "height": 34
+      },
+      "course_title_bbox": {
+        "x": 765.53,
+        "y": 469.27,
+        "width": 388.94,
+        "height": 115.79
+      },
+      "course_chapter_bbox": {
+        "x": 759.31,
+        "y": 636.86,
+        "width": 401.36,
+        "height": 34
+      }
+    }
+  },
+  "visual_review": {
+    "frame_zero_cover": {
+      "file": "video-productions/handoff/11-09/cover.png",
+      "sha256": "d235564e9e3ed0f29ded9f022f8f3144758b983bb625d6efab1169249bb19a4c",
+      "width": 1920,
+      "height": 1080,
+      "reviewed": true,
+      "bytes": 70434
+    },
+    "xiaohongshu_cover": {
+      "file": "video-productions/handoff/11-09/xiaohongshu-cover.png",
+      "sha256": "0c12cb3d3041b77518ee8dfbd307098577a5bea795f6bf8bf8aac643089e4003",
+      "width": 1080,
+      "height": 1440,
+      "crop": "810x1080 center crop from x=555, scaled to 1080x1440 with FFmpeg",
+      "reviewed": true,
+      "bytes": 113743
+    },
+    "master_contact_sheet": {
+      "file": "video-productions/handoff/11-09/contact-sheet.png",
+      "sha256": "2802bf215999659a0a505d75054598841a027554b7bf3a490fa3d40917147932",
+      "frames": 14,
+      "sample_times_seconds": [
+        0.0,
+        2.2,
+        10.0,
+        30.0,
+        39.0,
+        50.0,
+        76.0,
+        90.0,
+        100.0,
+        119.5,
+        128.0,
+        145.5,
+        156.0,
+        165.0
+      ],
+      "exact_frame_tile_matches": 14,
+      "reviewed": true,
+      "bytes": 170803
+    },
+    "subtitle_contact_sheet": {
+      "file": "video-productions/handoff/11-09/subtitle-contact.png",
+      "sha256": "fe2db60a4f648468b1921d99cc3f6b10590bc3e45b7f35cd1d58afa413d827ee",
+      "frames": 12,
+      "sample_times_seconds": [
+        5.0,
+        12.0,
+        25.0,
+        45.0,
+        60.0,
+        76.0,
+        90.0,
+        105.0,
+        120.0,
+        135.0,
+        150.0,
+        165.0
+      ],
+      "exact_frame_tile_matches": 12,
+      "reviewed": true,
+      "bytes": 163547
+    },
+    "mobile_spot_checks": [
+      {
+        "file": "video-productions/handoff/11-09/mobile-hook.png",
+        "sha256": "1715af61f6b87d6bd0aade91fa7eaf72f045198b045c051577904e079dd48851",
+        "bytes": 59558,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 0.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "frame-zero hook and three-node flow",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-title.png",
+        "sha256": "5f8f6fcc60980351f038ab682446f54be0b32290e692d41a0b0b58d8e9c22671",
+        "bytes": 57390,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 2.2,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "title card course title inside the 608 px column",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-loop.png",
+        "sha256": "37661543943a8ab44755ecc861cdcf31d7c2af7353cf5cf7e5f9c3ef8fe63590",
+        "bytes": 87584,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 35.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "five-step loop and declaration note",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-validation.png",
+        "sha256": "c3a338382d487559fb8a28982299ee75a3fe1d94a8ad976c7d02f5a360c872b0",
+        "bytes": 93657,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 76.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "five validation outcomes and the summary label",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-parallel.png",
+        "sha256": "885f8bffe00de04494675d6cf4fd31981fae0197d7341bd48de8cf2e9d2b2c75",
+        "bytes": 62971,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 119.5,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "two parallel weather calls and the zero-tool joke row",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-cta.png",
+        "sha256": "adda08bdb62af9072c5a8752b6aec02086acee542f7954f715a13cabc49869ee",
+        "bytes": 50001,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 165.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "three-line comment CTA on the master",
+        "reviewed": true
+      }
+    ],
+    "findings": [
+      "The frame-zero hook is visible before narration, wraps after the comma, and its measured bbox is x=779.67, width=360.64, right=1140.31 inside the 608 px column.",
+      "The title-card course title uses an explicit line break; its measured bbox is x=765.53, width=388.94, right=1154.47, inside the mobile-safe column.",
+      "The five-step loop fills the act card by 35 s; the model-never-executes line and the local-simulation boundary label appear before the act ends.",
+      "All five validation outcomes render inside one card; the three parameter-error rows were made visible by animating their wrapper instead of relying on a parent opacity.",
+      "The parallel card shows two tool calls, the one-round-trip note, and the zero-tool joke row.",
+      "The security card shows path traversal, import, and dunder blocking, plus the AST teaching-filter and production-isolation labels.",
+      "The five guardrail rows and the three-line comment CTA render inside x=656..1264.",
+      "All 14 master contact-sheet tiles and all 12 captioned contact-sheet tiles match their exact extracted source frames pixel-for-pixel."
+    ],
+    "full_size_samples_reviewed": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true
+  },
+  "warnings": [
+    "31 non-blocking craft warnings remain: 20 dead stretches, 6 line-read-duration findings, and 5 text-below-floor findings.",
+    "Motion analysis is disabled in the HyperFrames 0.9.106 check report (motion.enabled=false, samples=0). The zero motion counts are not evidence that motion was checked.",
+    "simulate_model_decision is a local rule-based simulation, not a real LLM API. No provider SDK or network call was added.",
+    "The five tools are local stubs; get_weather reads an in-memory table and is not a live weather service.",
+    "The AST guard and restricted builtins run in-process. They are a teaching filter, not a sandbox; production needs a separate process or container.",
+    "Cue 22 (the five tool names) and cue 38 (the five guardrails) each wrap to five caption lines inside the 608 px column. Cue 22 sits below the tools card and above the 60 px bottom margin.",
+    "CJK rendering uses local system fonts resolved by libass from /System/Library/Fonts. Another machine may produce different metrics unless a CJK font file is bundled.",
+    "The burned captions use the shared white-fill, 42 px PingFang style; on the white canvas the fill reads as light grey with a dark outline, matching 11-07 and 11-08.",
+    "The measured true peak is -3.94 dBTP, leaving more headroom than the -1 dBTP ceiling. Loudness is -18.63 LUFS, inside the -20 to -14 LUFS target.",
+    "HyperFrames 0.9.106 is the cached toolchain; this task did not upgrade it.",
+    "Contact-sheet image viewers may cache large previews; the stored PNG pixels were verified directly against exact extracted frames.",
+    "The render job ID and elapsed time come from CLI output; HyperFrames does not persist them in the project artifacts."
+  ],
+  "review_boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true,
+    "published": true,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false
+  },
+  "media_verification": "video-productions/handoff/11-09/media-verification.json"
+}
