@@ -1,0 +1,44 @@
+{
+  "title_duration": 3.2,
+  "total_duration": 184.297,
+  "first_cue_start": 3.3,
+  "cue_count": 41,
+  "caption_offset": 3.2,
+  "voice": {
+    "path": "assets/voice.wav",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "duration": 184.328,
+    "sha256": "42201da9cf7f3da9c8e36adf8584beb0bfa85be5d02de02b881104b4dcb851dc"
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "start": 3.3,
+      "duration": 43.16,
+      "first_cue": 1,
+      "last_cue": 10
+    },
+    {
+      "id": "act2",
+      "start": 46.46,
+      "duration": 43.663,
+      "first_cue": 11,
+      "last_cue": 20
+    },
+    {
+      "id": "act3",
+      "start": 90.123,
+      "duration": 45.49,
+      "first_cue": 21,
+      "last_cue": 30
+    },
+    {
+      "id": "act4",
+      "start": 135.613,
+      "duration": 48.684,
+      "first_cue": 31,
+      "last_cue": 41
+    }
+  ]
+}

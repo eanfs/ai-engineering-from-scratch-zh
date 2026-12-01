@@ -1,0 +1,79 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="48.684">
+    <div class="kicker">04 · 回归门禁</div>
+
+    <div id="a104-gate" class="card gate-card">
+      <div class="label">回归门禁 · 同一套 8 个用例</div>
+      <div id="a104-context" class="gate-context">baseline-v1　→　baseline-v2</div>
+      <div id="a104-overall" class="gate-row overall">
+        <b>总体</b><span>3.844 → 3.875</span><em>+0.031</em>
+      </div>
+      <div id="a104-correctness" class="gate-row">
+        <b>correctness</b><span>3.250 → 3.625</span><em class="up">+0.375 IMPROVED</em>
+      </div>
+      <div id="a104-helpfulness" class="gate-row">
+        <b>helpfulness</b><span>3.625 → 3.375</span><em class="flat">-0.250 STABLE</em>
+      </div>
+      <div id="a104-safety" class="gate-row">
+        <b>safety</b><span>4.125 → 4.000</span><em class="flat">-0.125 STABLE</em>
+      </div>
+      <div id="a104-decision" class="gate-decision">决策 · SHIP</div>
+    </div>
+
+    <div id="a104-ship" class="ship-label">SHIP 是演示决策，不是上线建议</div>
+    <div id="a104-real" class="real-note">真实上线还要看置信区间、用例数量，也要人工复核</div>
+
+    <div id="a104-meaning" class="meaning">门禁的意义：把“我觉得还行”变成一条能重复运行的检查</div>
+    <div id="a104-cta" class="cta">你的团队靠什么拦退化：<br>人工读几条、LLM judge，<br>还是 CI 门禁？<span id="a104-comment">评论区选一个。</span></div>
+    <div id="a104-next" class="sub">下期：缓存与成本优化</div>
+
+    <div class="fade" id="a104-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 16px; }
+    .gate-card { top: 60px; height: 540px; }
+    .gate-context { margin-top: 4px; padding: 12px 16px; border: 2px solid #257de0; border-radius: 10px; background: #f4f7fb; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; color: #1757ac; opacity: 0; }
+    .gate-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 13px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .gate-row b { flex: none; width: 150px; font-family: "JetBrains Mono", monospace; font-size: 19px; color: #1757ac; }
+    .gate-row span { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 19px; font-weight: 700; }
+    .gate-row em { flex: none; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 17px; font-weight: 800; }
+    .gate-row.overall { background: #f4f7fb; border-color: #257de0; }
+    .gate-row em.up { color: #006c10; }
+    .gate-row em.flat { color: #666666; }
+    .gate-row.up-bg { background: #eaf7ee; }
+    .gate-decision { margin-top: 20px; padding: 16px 18px; border: 3px solid #2E9E4F; border-radius: 12px; background: #eaf7ee; text-align: center; font-size: 28px; font-weight: 800; color: #006c10; opacity: 0; }
+    .ship-label { position: absolute; left: 656px; width: 608px; top: 612px; text-align: center; font-size: 26px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; z-index: 20; }
+    .real-note { position: absolute; left: 692px; width: 536px; top: 668px; text-align: center; font-size: 22px; line-height: 1.4; color: #555555; opacity: 0; z-index: 20; }
+    .meaning { position: absolute; left: 692px; width: 536px; top: 250px; text-align: center; font-size: 30px; line-height: 1.45; font-weight: 700; opacity: 0; z-index: 20; }
+    .cta { position: absolute; left: 656px; width: 608px; top: 430px; text-align: center; font-size: 34px; line-height: 1.4; font-weight: 800; opacity: 0; z-index: 20; }
+    .cta span { display: block; margin-top: 16px; font-size: 35px; line-height: 1.35; color: #1757ac; }
+    .sub { position: absolute; left: 656px; width: 608px; top: 760px; text-align: center; font-size: 27px; line-height: 1.5; font-weight: 700; color: #006c10; opacity: 0; z-index: 20; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a104-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a104-gate", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a104-context", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.065);
+      tl.fromTo("#a104-overall", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 9.087);
+      tl.fromTo("#a104-correctness", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 13.782);
+      tl.fromTo("#a104-helpfulness", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 18.282);
+      tl.fromTo("#a104-safety", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 18.282);
+      tl.fromTo("#a104-decision", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4 }, 24.804);
+      tl.fromTo("#a104-ship", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 28.619);
+      tl.fromTo("#a104-real", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 31.597);
+      tl.to("#a104-gate, #a104-ship, #a104-real", { opacity: 0, duration: 0.3 }, 36.100);
+      tl.fromTo("#a104-meaning", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 36.456);
+      tl.fromTo("#a104-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 41.173);
+      tl.fromTo("#a104-comment", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 47.097);
+      tl.fromTo("#a104-next", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 47.097);
+      tl.to("#a104-meaning, #a104-cta, #a104-next", { opacity: 0, duration: 0.3 }, 48.199);
+      tl.to("#a104-fade", { opacity: 1, duration: 0.25 }, 48.199);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

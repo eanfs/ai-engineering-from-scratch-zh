@@ -1,0 +1,89 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="43.160">
+    <div class="kicker">01 · 人工读不是评估</div>
+
+    <div id="a101-reading" class="card reading-card">
+      <div class="label">你读了 5 条输出</div>
+      <div class="reading-big">“看着挺好”</div>
+      <div id="a101-illusion" class="reading-note">你正好翻到了没出事的那几条</div>
+      <div id="a101-five" class="reading-alert">5% 的质量下滑，<br>读输出是感觉不到的</div>
+    </div>
+
+    <div id="a101-pipeline" class="card pipeline-card">
+      <div class="label">评估流水线 · 六步</div>
+      <div id="a101-steps" class="step-stack">
+        <div class="step-row"><b class="n">1</b><span>定义 prompt 和用例</span></div>
+        <div class="step-row"><b class="n">2</b><span>跑模型</span></div>
+        <div class="step-row"><b class="n">3</b><span>收集输出和元数据</span></div>
+        <div class="step-row"><b class="n">4</b><span>打分</span></div>
+        <div class="step-row"><b class="n">5</b><span>和基线比较</span></div>
+        <div class="step-row"><b class="n">6</b><span>决定上线还是阻断</span></div>
+      </div>
+    </div>
+
+    <div id="a101-datasets" class="card dataset-card">
+      <div class="label">数据集分三类</div>
+      <div id="a101-golden" class="set-row golden">
+        <b>黄金测试集</b>
+        <span>50-100 条 · 核心用例每次都要过</span>
+      </div>
+      <div id="a101-adversarial" class="set-row adversarial">
+        <b>对抗样本</b>
+        <span>20-50 条 · 专门打垮系统</span>
+      </div>
+      <div id="a101-distribution" class="set-row distribution">
+        <b>分布样本</b>
+        <span>100-200 条 · 真实流量采样</span>
+      </div>
+      <div id="a101-teach" class="teach-label">8 个用例是教学集，不是生产评估</div>
+    </div>
+
+    <div class="fade" id="a101-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .reading-card { top: 150px; height: 430px; }
+    .reading-big { margin-top: 30px; text-align: center; font-size: 46px; line-height: 1.3; font-weight: 800; color: #1757ac; }
+    .reading-note { margin-top: 26px; text-align: center; font-size: 25px; line-height: 1.5; color: #555555; opacity: 0; }
+    .reading-alert { margin-top: 30px; padding: 20px 18px; border: 3px solid #dc3c3d; border-radius: 14px; background: #fff4f4; text-align: center; font-size: 26px; line-height: 1.45; font-weight: 800; color: #b42318; opacity: 0; }
+    .pipeline-card { top: 70px; height: 660px; }
+    .step-stack { opacity: 0; }
+    .step-row { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 15px 18px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; }
+    .step-row .n { flex: none; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #1757ac; color: #ffffff; font-family: "JetBrains Mono", monospace; font-size: 22px; }
+    .step-row span { font-size: 22px; line-height: 1.35; font-weight: 600; }
+    .step-row:nth-of-type(5) { background: #fff8e8; border-color: #f47230; }
+    .step-row:nth-of-type(6) { background: #eaf7ee; border-color: #2E9E4F; }
+    .dataset-card { top: 70px; height: 560px; }
+    .set-row { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding: 18px 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .set-row b { font-size: 24px; line-height: 1.3; }
+    .set-row span { font-size: 21px; line-height: 1.4; color: #555555; }
+    .set-row.golden { border-color: #2E9E4F; background: #eaf7ee; }
+    .set-row.adversarial { border-color: #dc3c3d; background: #fff4f4; }
+    .set-row.distribution { border-color: #257de0; background: #f4f7fb; }
+    .teach-label { max-width: 536px; margin: 30px auto 0; text-align: center; font-size: 27px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a101-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a101-reading", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a101-illusion", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 2.726);
+      tl.fromTo("#a101-five", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.084);
+      tl.to("#a101-reading", { opacity: 0, duration: 0.3 }, 10.900);
+      tl.fromTo("#a101-pipeline", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 11.182);
+      tl.fromTo("#a101-steps", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.182);
+      tl.to("#a101-pipeline", { opacity: 0, duration: 0.3 }, 21.600);
+      tl.fromTo("#a101-datasets", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 21.921);
+      tl.fromTo("#a101-golden", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 24.726);
+      tl.fromTo("#a101-adversarial", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 30.073);
+      tl.fromTo("#a101-distribution", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 34.084);
+      tl.fromTo("#a101-teach", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 38.041);
+      tl.to("#a101-fade", { opacity: 1, duration: 0.4 }, 42.684);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>
