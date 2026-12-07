@@ -1,0 +1,271 @@
+{
+  "episode": "11-17",
+  "title": "Agent 框架取舍",
+  "status": "DONE_WITH_CONCERNS",
+  "publication_status": "Published on 2026-12-07 21:12 +08:00 and verified in the note-manager published list (0 views, 0 likes, 0 favourites at verification; 审核中 at verification). Published through the creator web UI in Chrome; title and body were read back and matched before 发布 was clicked, and the publish flow reached its success page. No WAF block occurred.",
+  "prepared_xiaohongshu_title": "四个 Agent 框架，到底选哪个？",
+  "review_boundaries": {
+    "published": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false,
+    "human_review_performed": false,
+    "automated_checks_are_human_review": false
+  },
+  "source_facts": {
+    "demo_executed": true,
+    "demo_command": "python3 phases/11-llm-engineering/17-agent-framework-tradeoffs/code/main.py",
+    "demo_output": "video-productions/handoff/11-17/demo-output.txt",
+    "demo_output_sha256": "f787623394645a6764c8c09d255221253c435b7db3d92a0a2f93636e16f40fdf",
+    "runtime": "Python standard library only; deterministic decision-tree recommender; no provider SDK, network call, or external LLM API",
+    "seven_case_mappings": {
+      "two-call summarizer, no state": "plain python",
+      "long-running workflow with human approval": "langgraph",
+      "research with parallel fanout to three retrievers": "langgraph",
+      "proposer-critic coding loop": "autogen",
+      "marketing pipeline with researcher/writer/editor roles": "crewai",
+      "chat assistant with persistent user memory": "agno",
+      "workflow that must resume after crash": "langgraph"
+    },
+    "cases_passed": "7/7",
+    "recommendation_source": "Local rule script (decision tree) in phases/11-llm-engineering/17-agent-framework-tradeoffs/code/main.py over seven bundled cases; not an industry ranking, benchmark, or vendor claim",
+    "no_framework_option": "No framework is a legitimate option; two LLM calls plus one tool can be plain Python",
+    "framework_capability_basis": "Framework capabilities follow 2026 public documentation; the episode compares abstractions, not version numbers",
+    "boundary_labels": [
+      "7 个用例的推荐来自本地规则脚本",
+      "无框架也是合法选项",
+      "框架能力以 2026 年公开文档为准"
+    ],
+    "title_duration_seconds": 3.3,
+    "notes": [
+      "The lesson demo runs unchanged and its exact stdout is saved in demo-output.txt.",
+      "The seven recommendations come from the local rule script and its bundled cases; they are not an industry ranking or benchmark.",
+      "Framework capability statements follow 2026 public documentation and describe abstractions and fit, not version numbers.",
+      "No framework is presented as a legitimate option for a two-LLM-call, one-tool task."
+    ]
+  },
+  "timeline": {
+    "title_duration": 3.3,
+    "caption_offset": 3.2,
+    "total_duration": 229.721,
+    "cue_count": 39,
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 51.671,
+        "first_cue": 1,
+        "last_cue": 9
+      },
+      {
+        "id": "act2",
+        "start": 54.971,
+        "duration": 53.642,
+        "first_cue": 10,
+        "last_cue": 18
+      },
+      {
+        "id": "act3",
+        "start": 108.613,
+        "duration": 72.163,
+        "first_cue": 19,
+        "last_cue": 30
+      },
+      {
+        "id": "act4",
+        "start": 180.776,
+        "duration": 48.945,
+        "first_cue": 31,
+        "last_cue": 39
+      }
+    ],
+    "voice": {
+      "path": "assets/voice.wav",
+      "sha256": "d00aa376d62ed7196f68fbefc8b8704de2f3e1e6636a8d4c6e8d9b9b3942a2b0",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+15%",
+      "synthesis": "Single-pass Edge TTS with the approved command; 3.2 s silent prefix",
+      "duration": 229.76
+    }
+  },
+  "delivery": {
+    "master": "video-productions/output/11-17_OpenMotion_v1.mp4",
+    "master_sha256": "3406bf0a500495ca9b8e7427f1b1f550679ed972212d321ddec1dc806692a0ab",
+    "master_bytes": 9458846,
+    "captioned": "video-productions/output/11-17_OpenMotion_subtitled.mp4",
+    "captioned_sha256": "6045a5225c887d42a2159d24cfa48b63e9d484877dba376be2e7a7fea685f768",
+    "captioned_bytes": 9217194,
+    "voice_sha256": "d00aa376d62ed7196f68fbefc8b8704de2f3e1e6636a8d4c6e8d9b9b3942a2b0",
+    "duration_seconds": 229.733,
+    "frames": 6892,
+    "authored_duration_seconds": 229.721,
+    "voice_duration_seconds": 229.76,
+    "duration_drift_seconds": 0.012,
+    "integrated_lufs": -18.8,
+    "true_peak_dbtp": -4.8,
+    "loudness_range_lu": 2.2,
+    "first_speech_seconds": 3.362479,
+    "subtitle_streams": 0,
+    "render_job_id": "17a1e22d-22a7-4423-a3ce-29d9a3467f22"
+  },
+  "checks": {
+    "hyperframes": {
+      "report": "video-productions/11-17_Framework_Tradeoffs/.hyperframes/artifacts/checks/366159ee-461c-4ac6-a2f6-9e846a84d1b6.json",
+      "sha256": "007ad8f64d086db7ea3fbb3abeecf45da422b2bdd32cd156f6d70ef421e0043e",
+      "ok": true,
+      "browser_skipped": false,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "runtime_errors": 0,
+      "layout_errors": 0,
+      "contrast_checks": 38,
+      "contrast_passed": 38,
+      "craft_warnings": 40,
+      "craft_warning_codes": {
+        "text_below_floor": 5,
+        "dead_stretch": 35
+      },
+      "motion_enabled": false,
+      "motion_samples": 0,
+      "motion_note": "Motion analysis is disabled; zero findings are not evidence that motion was checked.",
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "note": "Motion analysis is disabled; zero findings are not evidence that motion was checked."
+      }
+    },
+    "media_verification": "video-productions/handoff/11-17/media-verification.json",
+    "full_decode_master": true,
+    "full_decode_captioned": true,
+    "audio_correlation_ok": true,
+    "contact_sheet_exact_tiles": true,
+    "automated_frame_inspection": "Title, act midpoint snapshots, hook bridge across 3.15-3.85 s, 16-frame master contact sheet, 13-frame subtitle contact sheet including a 25 s sample of the longest cue, Xiaohongshu cover, and five mobile crops inspected by the agent; not human review",
+    "hook_start_visibility": {
+      "method": "Count pixels with RGB luminance below 128 in the 608x150 hook region at x=656, y=180 on exact master frames",
+      "samples": [
+        {
+          "global_seconds": 3.15,
+          "dark_pixels": 12295
+        },
+        {
+          "global_seconds": 3.25,
+          "dark_pixels": 12295
+        },
+        {
+          "global_seconds": 3.3,
+          "dark_pixels": 12296
+        },
+        {
+          "global_seconds": 3.5,
+          "dark_pixels": 12296
+        },
+        {
+          "global_seconds": 3.85,
+          "dark_pixels": 12296
+        }
+      ],
+      "ok": true,
+      "human_review": false
+    }
+  },
+  "tests": {
+    "episode": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1117.py -v",
+      "result": "22/22 pass"
+    },
+    "shared_subtitles": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "result": "32/32 pass"
+    },
+    "shared_contact_sheet": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "result": "4/4 pass"
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "result": "pass"
+    }
+  },
+  "warnings": [
+    "40 non-blocking HyperFrames craft warnings: 35 dead_stretch and 5 text_below_floor groups.",
+    "The five text_below_floor groups are title-card captions and explanatory spans (18-20 px); these spans are below the 28 px phone floor but are not required measured values or boundary labels. The seven case labels and framework pills are 28 px and boundary labels are 30 px.",
+    "HyperFrames motion analysis is disabled (samples=0); zero motion findings are not evidence that motion was checked.",
+    "White caption fill with a dark outline is unchanged; caption contrast is deferred as a series-wide style decision.",
+    "The recommendations come from a local rule script; they are not an industry ranking or benchmark, and framework capabilities follow 2026 public documentation.",
+    "Full playback, listening, and complete mobile-crop human review remain open.",
+    "libass resolved PingFang SC from local system fonts; another machine may produce different caption metrics unless a CJK font is bundled."
+  ],
+  "versions": {
+    "hyperframes": "0.9.106",
+    "ffmpeg": "ffmpeg version 9.0.2-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "python": "3.14.6",
+    "tts_voice": "zh-CN-XiaoxiaoNeural",
+    "tts_rate": "+15%"
+  },
+  "human_review": false,
+  "artifacts": {
+    "video-productions/11-17_Framework_Tradeoffs/assets/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+    "video-productions/11-17_Framework_Tradeoffs/compositions/title.html": "d1f0c46d04c86c6468057454d010003185fba1dfcb81fad76ec97205301659a6",
+    "video-productions/11-17_Framework_Tradeoffs/compositions/act1.html": "4349008f4d6500d29a1f40066272a8cefb288b7252a8fe9d4b18b12098b18680",
+    "video-productions/11-17_Framework_Tradeoffs/compositions/act2.html": "d2220252d7417d92266d16bce3a174ca72071118b78a661ae2a74c6cb2cf88cf",
+    "video-productions/11-17_Framework_Tradeoffs/compositions/act3.html": "02fd78ea7a8cd5a0d99e8667b258bbee7c79d41f08546ce19171915d61535b64",
+    "video-productions/11-17_Framework_Tradeoffs/compositions/act4.html": "8d1154278edb4d287461db4c8ef858aa746f8ed161ddb2d60abe076b3a739876",
+    "video-productions/11-17_Framework_Tradeoffs/hyperframes.json": "e246f6b9fce32c6fcb0cff56198e5fe5105b1c2c4e138254732b6eb21ef37c7e",
+    "video-productions/11-17_Framework_Tradeoffs/index.html": "3aea603365e7184a2b9216a15bf71c9f46330d8a35fd8c7056cf9081d4923c2d",
+    "video-productions/handoff/11-17/contact-sheet.png": "293ff544a7547e53937e2ec756819ffe86bea0c8f969b43cabb9bc9b820c64c0",
+    "video-productions/handoff/11-17/cover.png": "0d48e34da1190e4bfdd80cc7aede26df8d8bbc831eec1eead79d5315a922e51f",
+    "video-productions/handoff/11-17/demo-output.txt": "f787623394645a6764c8c09d255221253c435b7db3d92a0a2f93636e16f40fdf",
+    "video-productions/handoff/11-17/media-verification.json": "31c9fd70dca671a8bdcfc531084d827939e616161cabd3cadd8c939ec07936a9",
+    "video-productions/handoff/11-17/mobile-cases.png": "8c6cf10beae75d7d23a0b220a05cb61e946c50a1d6bd6b46b8692b72c3d8cec6",
+    "video-productions/handoff/11-17/mobile-cta.png": "0a321c9bbbed9087a24f00ec9db3f652459c6cee2219749fcf419925ceb2ec7a",
+    "video-productions/handoff/11-17/mobile-decision.png": "84c8673aa5150d20209d37c2b0fa81e4693fe764f976286b30610885045103d1",
+    "video-productions/handoff/11-17/mobile-hook.png": "c124853c4f68f09c315c9054c45f0460b1ea8370e3841d49664b89c36916bccb",
+    "video-productions/handoff/11-17/mobile-matrix.png": "5ba77ad05acfc010dfefd40082c75528b3db38e3c6a104a5fb1eccc4cd029de1",
+    "video-productions/handoff/11-17/narration-source.vtt": "24c5f70e9d3831b5d5189db531eac3b1b31a67b06bd23c34deb81b4486a4f93a",
+    "video-productions/handoff/11-17/narration.ass": "55b40ddcbb7af2766df93503b002b8d7e6e19448387e325cfd66895c53bc7a29",
+    "video-productions/handoff/11-17/narration.txt": "49871ff98a596c54f940d93d83391eae6ff8b9d0ba010acc5f7ed10389a5415d",
+    "video-productions/handoff/11-17/narration.vtt": "7fd59ca3c2edc97da7e17d6ee9cdeeecf2edb2241f457e69280bd26dc0e067a2",
+    "video-productions/handoff/11-17/subtitle-contact.png": "e36d76ce60a11d58249cc44ce608ba0aec73e7fa9f7f13d1cd2cb830b76f4594",
+    "video-productions/handoff/11-17/timeline.json": "b1e8eb62b434b2eb3baa6227447da63482f605b503216cdcced865620589c522",
+    "video-productions/handoff/11-17/xiaohongshu-cover.png": "88a2ce47e506a569c97c7e8f62dad990fc8c3e253a2442f60c8e170c7df23122",
+    "video-productions/tools/test_openmotion_1117.py": "7543c1cad3e36d00f6ba8dbd7b577e4c78563609a40a09151a4ee61f6971c3d7",
+    "video-productions/handoff/11-17-openmotion.md": "9bc7b718af6734aa24631e09f60ec295d03128f78f8f3715d674f1242972c556"
+  },
+  "review_minor_fixes": {
+    "caption_cue_boundary": "narration-source.vtt cue 1 ends at 00:00:03,680 and cue 2 starts at 00:00:03,680; no cue overlaps. The captioned MP4 was re-burned from the existing master and voice WAV; no TTS or video re-render.",
+    "subtitle_contact_sheet": "Added a 25 s sample; the 13-frame sheet covers cue 4 (18.102-29.265 s globally).",
+    "text_below_floor_wording": "The 18-20 px text_below_floor spans are explanatory, below the 28 px phone floor, but are not required measured values or boundary labels.",
+    "boundary_label_timing": "Unchanged per review confirmation."
+  },
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-07 21:12 +08:00",
+    "title": "四个 Agent 框架，到底选哪个？",
+    "body_characters": 471,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#Agent",
+      "#深度学习",
+      "#框架选型",
+      "#AI工程"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verified_in": "creator.xiaohongshu.com note-manager, 已发布 list",
+    "metrics_at_verification": {
+      "views": 0,
+      "comments": 0,
+      "likes": 0,
+      "favorites": 0,
+      "shares": 0
+    },
+    "review_state_at_verification": "审核中",
+    "method": "Creator web UI (publish/publish?target=video) driven in the user's Chrome session",
+    "verification": "publish/success URL reached; title present in the note-manager 已发布 list"
+  }
+}

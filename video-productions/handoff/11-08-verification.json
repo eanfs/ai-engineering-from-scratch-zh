@@ -1,0 +1,612 @@
+{
+  "verified_at": "2026-11-30",
+  "episode": "11-08",
+  "title": "LoRA and QLoRA",
+  "project": "video-productions/11-08_Fine_Tuning_LoRA",
+  "project_type": "standalone HyperFrames project using the established OpenMotion visual language",
+  "publication_status": null,
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-01T06:42:00+08:00",
+    "title": "只训 0.78%，LoRA 凭什么学会？",
+    "title_units": 15.1,
+    "body_characters": 445,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#LoRA",
+      "#深度学习",
+      "#QLoRA",
+      "#微调"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verification": "The publish flow reached its success page and the title was verified in the note-manager list, where the note showed the 审核中 badge at verification time; the new flow did not expose a published=true URL"
+  },
+  "lesson_source": "phases/11-llm-engineering/08-fine-tuning-lora/docs/zh.md",
+  "demo_source": "phases/11-llm-engineering/08-fine-tuning-lora/code/lora.py",
+  "source_facts": {
+    "demo_command": "python3 phases/11-llm-engineering/08-fine-tuning-lora/code/lora.py",
+    "demo_status": "Not executed. The check failed with ModuleNotFoundError: No module named 'torch'. PyTorch is not installed in this environment and was not installed for this task. No loss values, timings, or training output were produced.",
+    "demo_executed": false,
+    "arithmetic_evidence": "video-productions/handoff/11-08/calculation.txt",
+    "arithmetic_method": "Python 3.14 stdlib only; float64 arithmetic for the percentage values",
+    "matrix_parameters": 16777216,
+    "rank16_lora_parameters": 131072,
+    "single_layer_share_percent": 0.78125,
+    "demo_base_parameters": 399370,
+    "demo_lora_parameters": 14336,
+    "demo_original_base_share_percent": 3.5896537045847206,
+    "demo_post_injection_parameters": 413706,
+    "demo_post_injection_share_percent": 3.465,
+    "screen_demo_share": "约 3.5%",
+    "matrix_convention": {
+      "A": "d_in x r",
+      "B": "r x d_out",
+      "forward": "y = Wx + (alpha/r) * xAB",
+      "merge": "W' = W + (alpha/r) * (AB)^T",
+      "initialization": "A random Gaussian, B zero-initialized",
+      "alpha": "alpha = 2r, scale factor 2"
+    },
+    "course_memory_table_7b": {
+      "full_fine_tuning_gb": 56,
+      "lora_gb": 18,
+      "qlora_gb": 6,
+      "note": "Labeled on screen as 课程显存示例，不是本机实测; these are course examples, not local measurements."
+    },
+    "production_qlora": "4-bit NF4 base, double quantization, and paged optimizers; adapters stay at higher precision.",
+    "lesson_quantization_boundary": "The lesson code is a symmetric blockwise INT4 teaching simulation that dequantizes back to fp32. It is not NF4 and does not use bitsandbytes.",
+    "model_size_boundary": "The episode uses only the course table 7B row. That row provides weight 14 GB and training memory about 56 GB. The lesson prose 8B component breakdown (16 GB weight, 16 GB gradients, 32 GB optimizer states) is not used anywhere on screen or in narration.",
+    "hook": "只训这一层的 0.78%，模型凭什么学会？",
+    "cta": "你更想先试：Prompt、RAG，还是 LoRA？评论区选一个。",
+    "boundary": "The 0.78% hook and calculation apply only to one 4096x4096 linear layer at rank 16. The small course demo uses about 3.5%, and its base is 399,370 parameters. Course memory values are labeled examples, not local measurements; the 7B bill card shows only weight 14 GB and training memory about 56 GB. The 8B prose component breakdown (16 GB weight, 16 GB gradients, 32 GB optimizer states) is not used anywhere in the episode. No PyTorch training output exists for this episode.",
+    "bill_card": {
+      "label": "7B 全量微调 · 课程表",
+      "values": [
+        "权重 14 GB",
+        "训练内存约 56 GB"
+      ],
+      "rule": "Only 7B table values. No 16 GB gradient chip and no 32 GB optimizer-state chip.",
+      "rendered_at": "23.5 s",
+      "chip_type_px": 28
+    }
+  },
+  "timeline": {
+    "source": "video-productions/handoff/11-08/timeline.json",
+    "title_prefix_seconds": 3.2,
+    "authored_duration_seconds": 193.112,
+    "rendered_duration_seconds": 193.133333,
+    "duration_drift_seconds": 0.021333,
+    "caption_offset_seconds": 3.2,
+    "cue_count": 41,
+    "voice_wav_sha256": "c98728b4b447df79262dd46d9089d8429029a726075ea4e90cc9921fedfc147e",
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 42.639,
+        "first_cue": 1,
+        "last_cue": 10
+      },
+      {
+        "id": "act2",
+        "start": 45.939,
+        "duration": 71.293,
+        "first_cue": 11,
+        "last_cue": 23
+      },
+      {
+        "id": "act3",
+        "start": 117.232,
+        "duration": 39.022,
+        "first_cue": 24,
+        "last_cue": 31
+      },
+      {
+        "id": "act4",
+        "start": 156.254,
+        "duration": 36.858,
+        "first_cue": 32,
+        "last_cue": 41
+      }
+    ]
+  },
+  "master": {
+    "output": "video-productions/output/11-08_OpenMotion_v1.mp4",
+    "sha256": "c8c6fa6b7d1d6b391337980ee5fdf0f510dab331101caf92f2c9194a8dfdc45d",
+    "size_bytes": 8191791,
+    "duration_seconds": 193.133333,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 5794,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 96.5,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 192.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.37,
+      "integrated_lufs": -18.46,
+      "true_peak_dbtp": -5.13,
+      "loudness_range_lu": 1.9,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captioned_delivery": {
+    "output": "video-productions/output/11-08_OpenMotion_subtitled.mp4",
+    "sha256": "b72ae94c923571e218b81012edac01c68c3ef8edc0c94af6e136952c73067b3f",
+    "size_bytes": 7706566,
+    "duration_seconds": 193.133333,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 5794,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 96.5,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 192.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.37,
+      "integrated_lufs": -18.46,
+      "true_peak_dbtp": -5.13,
+      "loudness_range_lu": 1.9,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captions": {
+    "source_subtitles": "video-productions/handoff/11-08/narration-source.vtt",
+    "shifted_subtitles": "video-productions/handoff/11-08/narration.vtt",
+    "ass": "video-productions/handoff/11-08/narration.ass",
+    "parsed_cues": 41,
+    "ass_dialogues": 41,
+    "source_first_cue_start_seconds": 0.1,
+    "source_last_cue_end_seconds": 189.891,
+    "first_caption_start_seconds": 3.3,
+    "last_caption_end_seconds": 193.091,
+    "style": "PingFang SC, 42 px, bottom alignment, 656 px horizontal margins (608 px safe width), 60 px bottom margin",
+    "embedded_subtitle_stream": false,
+    "offset_rule": "Use an unshifted subtitle source with --offset 3.2; narration.vtt is shifted separately with Python stdlib.",
+    "long_caption_note": "The longest cues wrap to four lines inside the 608 px column. The 147 s cue is the tallest caption spot-check; it is shorter than the seven-line 11-07 case."
+  },
+  "audio": {
+    "source": "video-productions/11-08_Fine_Tuning_LoRA/assets/voice.wav",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "tts_version": "7.3.1",
+    "source_duration_seconds": 193.112,
+    "first_speech_seconds": 3.37,
+    "audio_correlation_with_source": 0.9999889925950127,
+    "master_captioned_audio_correlation": 0.9999888993426402,
+    "captioned_source_audio_correlation": 0.9999866658380132,
+    "composition_gain": 0.8,
+    "gain_note": "The composition applies data-volume 0.8; the caption burn reuses a derived 0.8-gain copy of voice.wav so the captioned delivery matches the master. The measured timeline SHA remains the unmodified TTS-derived WAV.",
+    "integrated_loudness_lufs": -18.46,
+    "true_peak_dbtp": -5.13,
+    "loudness_range_lu": 1.9,
+    "first_speech_method": "first 10 ms RMS window above 0.002 full scale on decoded 48 kHz mono audio",
+    "correlation_method": "full-sample Pearson correlation on decoded 48 kHz mono audio"
+  },
+  "render": {
+    "render_job_id": "b076be28-d9e9-49d8-9b7d-2b2737b47c1d",
+    "capture_mode": "drawelement",
+    "gpu_mode": "hardware",
+    "worker_count": 3,
+    "total_frames": 5794,
+    "elapsed_seconds": 40.6,
+    "quality": "delivery",
+    "resolution": "1920x1080",
+    "fps": 30
+  },
+  "checks": {
+    "episode_contract_tests": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1108.py -v",
+      "passed": 25,
+      "failed": 0
+    },
+    "subtitle_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "passed": 32,
+      "failed": 0
+    },
+    "contact_sheet_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "passed": 4,
+      "failed": 0
+    },
+    "git_diff_check": "PASS",
+    "authored_whitespace_scan": {
+      "status": "PASS",
+      "files_checked": 17,
+      "issues": 0
+    },
+    "generated_artifacts_ignored": {
+      "status": "PASS",
+      "paths": [
+        "video-productions/11-08_Fine_Tuning_LoRA/.hyperframes/",
+        "video-productions/11-08_Fine_Tuning_LoRA/.thumbnails/",
+        "video-productions/11-08_Fine_Tuning_LoRA/.waveform-cache/",
+        "video-productions/11-08_Fine_Tuning_LoRA/assets/voice.wav",
+        "video-productions/output/11-08_OpenMotion_v1.mp4",
+        "video-productions/output/11-08_OpenMotion_subtitled.mp4"
+      ]
+    },
+    "hyperframes": {
+      "command": "node /Users/lirichen/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/bin/hyperframes.mjs check video-productions/11-08_Fine_Tuning_LoRA --json --snapshots",
+      "version": "0.9.106",
+      "report": "video-productions/11-08_Fine_Tuning_LoRA/.hyperframes/artifacts/checks/600ed37b-8f9f-45a7-adda-497d4effffca.json",
+      "report_sha256": "7726d55fd6f53e255e5bac93dda0679ec77da0ddfe79b139a491024ef29ff2e0",
+      "ok": true,
+      "browser_skipped": false,
+      "errors": 0,
+      "lint_warnings": 0,
+      "runtime_warnings": 0,
+      "layout_warnings": 0,
+      "layout_infos": 0,
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "errors": 0,
+        "warnings": 0,
+        "note": "Motion analysis did not run in HyperFrames 0.9.106. The zero counts are not evidence of motion quality."
+      },
+      "contrast_warnings": 0,
+      "contrast_checked": 32,
+      "contrast_passed": 32,
+      "craft_warnings": 38,
+      "craft_warning_codes": {
+        "dead_stretch": 26,
+        "line_unread": 7,
+        "text_below_floor": 5
+      },
+      "cover_question_bbox": {
+        "x": 725.17,
+        "y": 183,
+        "width": 469.65999999999997,
+        "height": 118.09000000000003
+      },
+      "cover_note_bbox": {
+        "x": 778,
+        "y": 814,
+        "width": 364,
+        "height": 34
+      },
+      "course_title_bbox": {
+        "x": 734.64,
+        "y": 497.99,
+        "width": 450.69999999999993,
+        "height": 59
+      },
+      "course_chapter_bbox": {
+        "x": 759.33,
+        "y": 608.38,
+        "width": 401.33000000000004,
+        "height": 34
+      },
+      "centered_text_rendered_extents": {
+        "method": "PIL scan of 3x HyperFrames zoom snapshots; region origin is the element left edge minus 24 px padding; any RGB channel below 235 counts as ink. The demo-share zoom capture clipped the glyph height, so its CSS block (x=695, width=530) is the primary bound.",
+        "cover-question": {
+          "x": 727.67,
+          "width": 435.33,
+          "right": 1163.0
+        },
+        "cover-note": {
+          "x": 779.33,
+          "width": 361.33,
+          "right": 1140.67
+        },
+        "course-title": {
+          "x": 737.67,
+          "width": 444.67,
+          "right": 1182.33
+        },
+        "formula": {
+          "x": 781.0,
+          "width": 357.67,
+          "right": 1138.67
+        },
+        "count-big": {
+          "x": 830.33,
+          "width": 260.67,
+          "right": 1091.0
+        },
+        "scope-label": {
+          "x": 716.33,
+          "width": 486.67,
+          "right": 1203.0
+        },
+        "demo-share": {
+          "x": 771.0,
+          "width": 383.33,
+          "right": 1154.33,
+          "block": {
+            "x": 695,
+            "width": 530,
+            "right": 1225
+          }
+        },
+        "memory-label": {
+          "x": 785.33,
+          "width": 348.33,
+          "right": 1133.67
+        },
+        "sim-label": {
+          "x": 790.0,
+          "width": 339.67,
+          "right": 1129.67
+        },
+        "merge-formula": {
+          "x": 757.67,
+          "width": 403.67,
+          "right": 1161.33
+        },
+        "cta": {
+          "x": 731.0,
+          "width": 442.33,
+          "right": 1173.33
+        }
+      },
+      "course_title_note": "The rendered course-title bbox is x=734.64, width=450.7, right=1185.34. It is inside the 608 px mobile-safe column and does not repeat the 11-07 705 px overflow.",
+      "bill_card_block": {
+        "x": 656,
+        "width": 608,
+        "right": 1264
+      },
+      "bill_row_ink": {
+        "x": 724.0,
+        "width": 472.0,
+        "right": 1196.0,
+        "method": "PIL scan of a 3x HyperFrames zoom snapshot at 23.5 s; chip fills and borders count as ink"
+      },
+      "bill_label_bbox": {
+        "x": 784.5,
+        "y": 692,
+        "width": 351,
+        "height": 33
+      }
+    }
+  },
+  "visual_review": {
+    "frame_zero_cover": {
+      "file": "video-productions/handoff/11-08/cover.png",
+      "sha256": "c245ff328ac1e2e5800dc14cbfe24fd427473b8ed96d683911aa4c499546d553",
+      "width": 1920,
+      "height": 1080,
+      "reviewed": true,
+      "bytes": 85754
+    },
+    "xiaohongshu_cover": {
+      "file": "video-productions/handoff/11-08/xiaohongshu-cover.png",
+      "sha256": "a68fe7c9523d112882132df4ee1ba72ce1b12db170012427ae060b9d8431db46",
+      "width": 1080,
+      "height": 1440,
+      "crop": "810x1080 center crop from x=555, scaled to 1080x1440 with FFmpeg",
+      "reviewed": true,
+      "bytes": 139574
+    },
+    "master_contact_sheet": {
+      "file": "video-productions/handoff/11-08/contact-sheet.png",
+      "sha256": "31bb0f5e7f4d2e3c7136a0afa2eb921115bb5cca426b80e96c8143c9fbef8836",
+      "frames": 14,
+      "sample_times_seconds": [
+        0.0,
+        2.0,
+        16.0,
+        23.5,
+        40.0,
+        52.0,
+        72.0,
+        112.0,
+        122.0,
+        146.5,
+        152.5,
+        166.5,
+        178.0,
+        189.0
+      ],
+      "exact_frame_tile_matches": 14,
+      "reviewed": true,
+      "bytes": 154584
+    },
+    "subtitle_contact_sheet": {
+      "file": "video-productions/handoff/11-08/subtitle-contact.png",
+      "sha256": "eb75db9fb2b8d619f40d262835aa45e43480bb7e87d579d32aba6a6bc12975a2",
+      "frames": 12,
+      "sample_times_seconds": [
+        0.0,
+        10.0,
+        25.0,
+        45.0,
+        60.0,
+        80.0,
+        100.0,
+        120.0,
+        140.0,
+        155.0,
+        170.0,
+        188.0
+      ],
+      "exact_frame_tile_matches": 12,
+      "reviewed": true,
+      "bytes": 165889
+    },
+    "mobile_spot_checks": [
+      {
+        "file": "video-productions/handoff/11-08/mobile-hook.png",
+        "sha256": "3a18f63562758a9012d4884fcda4cfd684c2479fdc18c9434bddaf048c36b5d5",
+        "bytes": 73671,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 0.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "frame-zero hook and three-node flow; hook wraps after the comma, not inside 模型",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-08/mobile-title.png",
+        "sha256": "481d90b243bf8ebf0208ecff41bfd289d4869240b182ebd48b62890dc8e7eed0",
+        "bytes": 53462,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 2.1,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "title card course title inside the 608 px column",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-08/mobile-bill.png",
+        "sha256": "7569a57ea74f481b071d3e2634039d9a4bc17f59a8146f0f5119a79b71bcafd8",
+        "bytes": 89824,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 23.5,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "corrected 7B bill card: 权重 14 GB and 训练内存约 56 GB, with the course-example boundary label",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-08/mobile-lora-formula.png",
+        "sha256": "dae7eb8bda547cc2da836f5e156c12abadfb09b4ba5830ab33996ac9ccc5121c",
+        "bytes": 47412,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 53.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "forward formula, xAB note, and gradient chip",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-08/mobile-qlora-memory.png",
+        "sha256": "4371249853f5152a2575c1a23c386cc539f6ce0acc6df611a29dd69ad3f6bb50",
+        "bytes": 48676,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 138.5,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "7B course memory table (56 / 18 / 6 GB) and course-example boundary label",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-08/mobile-long-caption.png",
+        "sha256": "4fc071a4857e0d755394d33f73081a157dbc1ac5019cfa70f6d131ce0b917666",
+        "bytes": 117279,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 147.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "four-line caption below the INT4 simulation card",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-08/mobile-cta.png",
+        "sha256": "ff00a4e1c2f84b90bed4669f4585a8182acb459a85175df371a6577efce59adb",
+        "bytes": 62533,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 189.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "three-line comment CTA and burned-caption separation",
+        "reviewed": true
+      }
+    ],
+    "findings": [
+      "The frame-zero hook is visible before narration. The initial 50 px render broke 模型 across lines; the final 46 px keep-all layout wraps after the comma and stays inside the 608 px column.",
+      "The title-card course title bbox is x=734.64, width=450.7, right=1185.34, inside the mobile-safe column. It does not repeat the 11-07 overflow defect.",
+      "The corrected 7B bill card shows only 权重 14 GB and 训练内存约 56 GB. The 16 GB gradient and 32 GB optimizer-state chips from the 8B prose were removed; the 28 px chip row spans x=724..1196.",
+      "The LoRA forward formula, 131,072 count, 0.78% scope label, demo share, memory and simulation labels, merge formula, and CTA all render inside x=656..1264.",
+      "The 7B memory card uses the course example values 56 / 18 / 6 GB and shows the 课程显存示例，不是本机实测 boundary on the same screen.",
+      "The 147 s caption wraps to four lines inside the 608 px column and sits below the simulation card.",
+      "The comment CTA is three lines. At 189 s the burned one-cue caption sits well below the CTA, so the two regions do not overlap.",
+      "All 14 master contact-sheet tiles and all 12 captioned contact-sheet tiles match their exact extracted source frames pixel-for-pixel."
+    ],
+    "full_size_samples_reviewed": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true
+  },
+  "warnings": [
+    "38 non-blocking craft warnings remain: 26 dead stretches, 7 line-read-duration findings, and 5 text-below-floor findings.",
+    "Motion analysis is disabled in the HyperFrames 0.9.106 check report (motion.enabled=false, samples=0). The zero motion counts are not evidence that motion was checked.",
+    "PyTorch is not installed. The lesson demo import was attempted and failed with ModuleNotFoundError; training did not execute. The episode shows stdlib arithmetic and course memory examples only.",
+    "The corrected bill card uses only the 7B table row: weight 14 GB and training memory about 56 GB. No 16 GB gradient or 32 GB optimizer-state chip appears in the episode; the 8B prose breakdown is not used anywhere.",
+    "The 0.78% figure applies to one 4096x4096 layer at rank 16. The small demo is about 3.5% of a 399,370-parameter base. These are different scopes.",
+    "One caption at about 147 s wraps to four lines. It remains inside the 608 px column and below the simulation card.",
+    "CJK rendering uses the local system sans-serif fallback. Another machine may produce different metrics unless a CJK font file is bundled.",
+    "libass could not open the reserved PingFangUI.ttc path and fell back to the system PingFang asset; caption spot checks render correctly.",
+    "The composition uses data-volume 0.8. The caption burn uses a derived 0.8-gain voice.wav copy; the measured timeline SHA remains the unmodified TTS-derived WAV.",
+    "The measured true peak is -5.13 dBTP, leaving more headroom than the -1 dBTP ceiling. Loudness is -18.46 LUFS, inside the -20 to -14 LUFS target.",
+    "HyperFrames 0.9.106 reports that 0.10.2 is available and that installed HyperFrames skills are out of date. This task did not upgrade the toolchain.",
+    "Contact-sheet image viewers may cache large previews; stored PNG pixels were verified directly against exact extracted frames.",
+    "The render job ID and elapsed time come from CLI output; HyperFrames does not persist them in the project artifacts."
+  ],
+  "review_boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true,
+    "published": true,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false
+  },
+  "media_verification": "video-productions/handoff/11-08/media-verification.json",
+  "review_fix": {
+    "status": "C1, I1, M1, M2 closed",
+    "C1": "Removed the 8B-derived 32 GB optimizer-state and 16 GB gradient chips from the bill card. It now shows only 权重 14 GB and 训练内存约 56 GB, both from the 7B table row.",
+    "I1": "Added test_bill_card_uses_only_7b_table_values. It parses the a81-bill block, requires the two 7B values, rejects 32 GB and 16 GB, and requires the chip type size to be at least 28 px. RED before the fix: 2 failures and 1 error across 25 tests; final GREEN: 25/25.",
+    "M1": "Raised .bill-row b from 20 px to 28 px. Added mobile-bill.png (608x1080 at 23.5 s, bill card and boundary label) and registered it in the test, media verification, episode verification, and manifest.",
+    "M2": "Unified calculation.txt wording: the demo import was attempted and failed with ModuleNotFoundError; training did not execute. Added explicit 7B weight 14 GB / training memory 56 GB statements and excluded the 8B 16/16/32 GB component breakdown."
+  }
+}

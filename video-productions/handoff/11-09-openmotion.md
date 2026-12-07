@@ -1,11 +1,11 @@
 # 11-09 Function Calling and Tool Use — OpenMotion Handoff
 
 Status: delivered locally on 2026-12-01 as a standalone HyperFrames project with
-a review master and a captioned delivery. It is not published, committed,
-pushed, or included in a pull request. Full playback, listening review, and
-complete mobile-crop review remain open.
+a review master and a captioned delivery. It was published to Xiaohongshu on
+2026-12-01 22:23; it is not committed, pushed, or included in a pull request.
+Full playback, listening review, and complete mobile-crop review remain open.
 
-Review flags: `published: false`, `full_playback_reviewed: false`,
+Review flags: `published: true`, `full_playback_reviewed: false`,
 `listening_reviewed: false`, `mobile_crop_reviewed: false`.
 
 ## 1. Project identity

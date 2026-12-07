@@ -1,0 +1,291 @@
+{
+  "episode": "11-16",
+  "title": "LangGraph 与 Agent 状态机",
+  "status": "DONE_WITH_CONCERNS",
+  "publication_status": "Published on 2026-12-07 21:11 +08:00 and verified in the note-manager published list (0 views, 0 likes, 0 favourites at verification; 审核中 at verification). Published through the creator web UI in Chrome; title and body were read back and matched before 发布 was clicked, and the publish flow reached its success page. No WAF block occurred.",
+  "prepared_xiaohongshu_title": "Agent 跑一半出错，能回退吗？",
+  "review_boundaries": {
+    "published": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false,
+    "human_review_performed": false,
+    "automated_checks_are_human_review": false
+  },
+  "source_facts": {
+    "demo_executed": true,
+    "demo_command": "python3 video-productions/handoff/11-16/state_machine_demo.py",
+    "demo_output": "video-productions/handoff/11-16/demo-output.txt",
+    "demo_output_sha256": "763d83518a2e1c164d7ac2693184827e3d1b8e4141b3f2d387091a326af8783f",
+    "simulation_runtime": "Local stdlib state machine simulation; deterministic scripted model and tools; not the LangGraph runtime; no langgraph, langchain_core, or langchain_anthropic import",
+    "approval_node_sequence": "agent -> tools -> agent",
+    "approval_checkpoints": 4,
+    "approval_checkpoint_ids": [
+      "cp-01",
+      "cp-02",
+      "cp-03",
+      "cp-04"
+    ],
+    "interrupt_before": "tools",
+    "interrupt_checkpoint": "cp-02",
+    "approval_resume": {
+      "from": "cp-02",
+      "to": "cp-03"
+    },
+    "rejection": {
+      "reviewer_messages": 1,
+      "tools_executed": 0,
+      "node_sequence": "agent -> tools(skipped) -> agent",
+      "checkpoints": [
+        "cp-05",
+        "cp-06",
+        "cp-07",
+        "cp-08"
+      ]
+    },
+    "fork": {
+      "from": "cp-01",
+      "replay_nodes": 3,
+      "replay_checkpoints": 4,
+      "checkpoints": [
+        "cp-09",
+        "cp-10",
+        "cp-11",
+        "cp-12"
+      ]
+    },
+    "total_checkpoints": 12,
+    "boundary_labels": [
+      "本地 stdlib 状态机模拟，不是 LangGraph 运行时",
+      "中断与时间旅行展示语义，生产请用真实 checkpointer"
+    ],
+    "title_duration_seconds": 3.3,
+    "notes": [
+      "The simulation is a local stdlib state machine, not the LangGraph runtime; the installable demo requires langgraph and langchain_anthropic, which are not installed and are not repository dependencies.",
+      "Every measured value shown on screen comes from video-productions/handoff/11-16/demo-output.txt.",
+      "The checkpoint log is append-only and keyed by thread and checkpoint id; the paused checkpoint carries the pending tool_call.",
+      "Rejection appends a reviewer message, the tools node executes nothing, and the agent closes the thread.",
+      "The time-travel fork replays three nodes from cp-01 and creates four new checkpoints without modifying the earlier branch."
+    ],
+    "checkpoint_attribution": "12 checkpoints across three runs: demo-42 has 8 (cp-01..04, cp-09..12) and demo-reject has 4 (cp-05..08)."
+  },
+  "timeline": {
+    "title_duration": 3.3,
+    "caption_offset": 3.2,
+    "total_duration": 213.95,
+    "cue_count": 39,
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 56.421,
+        "first_cue": 1,
+        "last_cue": 10
+      },
+      {
+        "id": "act2",
+        "start": 59.721,
+        "duration": 58.783,
+        "first_cue": 11,
+        "last_cue": 20
+      },
+      {
+        "id": "act3",
+        "start": 118.504,
+        "duration": 50.924,
+        "first_cue": 21,
+        "last_cue": 30
+      },
+      {
+        "id": "act4",
+        "start": 169.428,
+        "duration": 44.522,
+        "first_cue": 31,
+        "last_cue": 39
+      }
+    ],
+    "voice": {
+      "path": "assets/voice.wav",
+      "sha256": "ec0e689862d1e8395c7b22f47f18b5bd3df5be901bd408097193f58019864c9e",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+15%",
+      "synthesis": "Single-pass Edge TTS with the approved command; 3.2 s silent prefix",
+      "duration": 213.992
+    }
+  },
+  "delivery": {
+    "master": "video-productions/output/11-16_OpenMotion_v1.mp4",
+    "master_sha256": "895a1bebd2f31510aa5115a602721da2e15879c3af3aa29d3440be72f240c524",
+    "master_bytes": 9212072,
+    "captioned": "video-productions/output/11-16_OpenMotion_subtitled.mp4",
+    "captioned_sha256": "e745a03c4d5288718a128a27c9f8c5b00a7d3a180b279dc6741002f8cad3d407",
+    "captioned_bytes": 8896801,
+    "voice_sha256": "ec0e689862d1e8395c7b22f47f18b5bd3df5be901bd408097193f58019864c9e",
+    "duration_seconds": 213.967,
+    "frames": 6419,
+    "authored_duration_seconds": 213.95,
+    "voice_duration_seconds": 213.992,
+    "duration_drift_seconds": 0.017,
+    "integrated_lufs": -18.8,
+    "true_peak_dbtp": -4.2,
+    "loudness_range_lu": 1.9,
+    "first_speech_seconds": 3.370729,
+    "subtitle_streams": 0,
+    "render_job_id": "02446786-ff3f-4760-a551-294025007f77"
+  },
+  "checks": {
+    "hyperframes": {
+      "report": "video-productions/11-16_LangGraph_State_Machines/.hyperframes/artifacts/checks/aa2bfc45-810d-4cd6-98a4-85022415a667.json",
+      "sha256": "5f34bed62d8e7b620739b30188c9693681e88ceadfb96c5dd35dfc008f1ad73f",
+      "ok": true,
+      "browser_skipped": false,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "runtime_errors": 0,
+      "layout_errors": 0,
+      "contrast_checks": 47,
+      "contrast_passed": 47,
+      "craft_warnings": 41,
+      "craft_warning_codes": {
+        "text_below_floor": 5,
+        "dead_stretch": 36
+      },
+      "motion_enabled": false,
+      "motion_samples": 0,
+      "motion_note": "Motion analysis is disabled; zero findings are not evidence that motion was checked.",
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "note": "Motion analysis is disabled; zero findings are not evidence that motion was checked."
+      }
+    },
+    "media_verification": "video-productions/handoff/11-16/media-verification.json",
+    "full_decode_master": true,
+    "full_decode_captioned": true,
+    "audio_correlation_ok": true,
+    "contact_sheet_exact_tiles": true,
+    "automated_frame_inspection": "Title, act midpoint snapshots, hook bridge across 3.15-3.85 s, 16-frame master contact sheet, 12-frame subtitle contact sheet, Xiaohongshu cover, and five mobile crops inspected by the agent; not human review",
+    "hook_start_visibility": {
+      "method": "Count pixels with RGB luminance below 128 in the 608x150 hook region at x=656, y=180 on exact master frames",
+      "samples": [
+        {
+          "global_seconds": 3.15,
+          "dark_pixels": 13217
+        },
+        {
+          "global_seconds": 3.25,
+          "dark_pixels": 13217
+        },
+        {
+          "global_seconds": 3.3,
+          "dark_pixels": 13217
+        },
+        {
+          "global_seconds": 3.5,
+          "dark_pixels": 13217
+        },
+        {
+          "global_seconds": 3.85,
+          "dark_pixels": 13217
+        }
+      ],
+      "ok": true,
+      "human_review": false
+    }
+  },
+  "tests": {
+    "episode": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1116.py -v",
+      "result": "22/22 pass"
+    },
+    "shared_subtitles": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "result": "32/32 pass"
+    },
+    "shared_contact_sheet": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "result": "4/4 pass"
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "result": "pass"
+    }
+  },
+  "warnings": [
+    "41 non-blocking HyperFrames craft warnings: 36 dead_stretch and 5 text_below_floor groups.",
+    "The five text_below_floor groups also include 18-20 px explanatory spans (.count span, .row span, act4 .half span) alongside title-card captions and act1/act2 annotations; required act3 measured values are 28-36 px and boundary labels are 28 px.",
+    "HyperFrames motion analysis is disabled (samples=0); zero motion findings are not evidence that motion was checked.",
+    "White caption fill with a dark outline is unchanged; caption contrast is deferred as a series-wide style decision.",
+    "The state machine is a local stdlib simulation, not the LangGraph runtime; production needs a real checkpointer.",
+    "Full playback, listening, and complete mobile-crop human review remain open.",
+    "libass resolved PingFang SC from local system fonts; another machine may produce different caption metrics unless a CJK font is bundled."
+  ],
+  "versions": {
+    "hyperframes": "0.9.106",
+    "ffmpeg": "ffmpeg version 9.0.2-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "python": "3.14.6",
+    "tts_voice": "zh-CN-XiaoxiaoNeural",
+    "tts_rate": "+15%"
+  },
+  "human_review": false,
+  "artifacts": {
+    "video-productions/11-16_LangGraph_State_Machines/assets/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+    "video-productions/11-16_LangGraph_State_Machines/compositions/title.html": "d26f7dfd87714205c450593ad4fecb08623644e8d12d741434f2f1acbb2f30fa",
+    "video-productions/11-16_LangGraph_State_Machines/compositions/act1.html": "30721801710364714194a83d33824caa7357e23189cb62d5cd456407ff20ee6e",
+    "video-productions/11-16_LangGraph_State_Machines/compositions/act2.html": "41fbccaeaeb890142bbb5942def369c777a7d94893810a1bc428d474b4692561",
+    "video-productions/11-16_LangGraph_State_Machines/compositions/act3.html": "662d763bae69d8f89b5b8625385d12d5bce6f4b0a609b27bf70d1e14dbe350fc",
+    "video-productions/11-16_LangGraph_State_Machines/compositions/act4.html": "b3bdc9b99485343520305c64137b59e276708dde4afc758538b96757b4d6ec5a",
+    "video-productions/11-16_LangGraph_State_Machines/hyperframes.json": "e246f6b9fce32c6fcb0cff56198e5fe5105b1c2c4e138254732b6eb21ef37c7e",
+    "video-productions/11-16_LangGraph_State_Machines/index.html": "0690b566e5d68e49a71a6f5c3ee4cbab7abdbb29a7f9caa112beb328c6282186",
+    "video-productions/handoff/11-16/contact-sheet.png": "bda4cd4652c2fd425ced8f9c75cf587c9b0d6c3b62d446bb744cfaf5410e1af3",
+    "video-productions/handoff/11-16/cover.png": "a86f2bdadd77e8afb9ab09332a2833019d7b257602410eb41f835aa8f3fdb35c",
+    "video-productions/handoff/11-16/demo-output.txt": "763d83518a2e1c164d7ac2693184827e3d1b8e4141b3f2d387091a326af8783f",
+    "video-productions/handoff/11-16/media-verification.json": "d2a44b66c67bd6a1f12d45e229f871129d0d4768cf88693334a3a19937a5f4b5",
+    "video-productions/handoff/11-16/mobile-checkpoints.png": "1dd6b2c069db2aec150ee8ed86474d25f437dfd8bba50239fadd3faf9b8687a5",
+    "video-productions/handoff/11-16/mobile-cta.png": "4762e5f09a2e45987b12ec614edf51a4a538785408eceba8f28ca8b9a5dc0a26",
+    "video-productions/handoff/11-16/mobile-graph.png": "07f0fd49b3f6203cdc01bcda9f8c7d25b33a69202674efb4e37df88a266f9f3f",
+    "video-productions/handoff/11-16/mobile-hook.png": "e5da2a4d0bd877fcdd20ff9fbdecf806887c96028ea1c71047dd4b0ec6200201",
+    "video-productions/handoff/11-16/mobile-interrupt.png": "8fea2b7dda799c7ab31e78b0bffe072437e2367e6a4a8809070ed8f7dd525610",
+    "video-productions/handoff/11-16/narration-source.vtt": "93c1cf08d743e82f652befa5e05be367c0a3a4f38eeb8f4a0a6c65466effc395",
+    "video-productions/handoff/11-16/narration.ass": "94a1d1146b4a218f315900d564a562c8ca917e00b55d674b4116123d6595422b",
+    "video-productions/handoff/11-16/narration.txt": "6e8b587e395e1cb70e72225f92bd566365e974e5d9ba0db48fe0f4b9f781f731",
+    "video-productions/handoff/11-16/narration.vtt": "475e3c1ac32631ebbb33ca7a14a3ca0f1b26066023d80b494221480c298a0667",
+    "video-productions/handoff/11-16/state_machine_demo.py": "01591de3b4aa6b20460534bb42488126112d62fe906465a69db62d69ed037b18",
+    "video-productions/handoff/11-16/subtitle-contact.png": "628085353d28ac68ca1f675ad662b8caa42734efa677821baad244a1ee35b871",
+    "video-productions/handoff/11-16/timeline.json": "70633f6a4638bb3a68418c69b43dd54d17205efa5811903b6202baf00f64c4e2",
+    "video-productions/handoff/11-16/xiaohongshu-cover.png": "4ac050585636212993a25d9177115c61a930c2036f05174273505463762bd725",
+    "video-productions/tools/test_openmotion_1116.py": "688a35c7efa4b0b1575437058505507891117f9596be96e78ee63ad55d519e11",
+    "video-productions/handoff/11-16-openmotion.md": "5535e845ac2cb562dc08fe084184eee8f0685e1e38c488261f494289207bb924"
+  },
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-07 21:11 +08:00",
+    "title": "Agent 跑一半出错，能回退吗？",
+    "body_characters": 507,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#LangGraph",
+      "#深度学习",
+      "#Agent",
+      "#状态机"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verified_in": "creator.xiaohongshu.com note-manager, 已发布 list",
+    "metrics_at_verification": {
+      "views": 0,
+      "comments": 0,
+      "likes": 0,
+      "favorites": 0,
+      "shares": 0
+    },
+    "review_state_at_verification": "审核中",
+    "method": "Creator web UI (publish/publish?target=video) driven in the user's Chrome session",
+    "verification": "publish/success URL reached; title present in the note-manager 已发布 list"
+  }
+}

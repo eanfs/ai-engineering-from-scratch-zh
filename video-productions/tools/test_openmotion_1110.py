@@ -665,10 +665,10 @@ class OpenMotion1110Tests(unittest.TestCase):
         )
         self.assertEqual(verification["episode"], "11-10")
         self.assertTrue(
-            verification["publication_status"].startswith("Delivered; not published")
+            verification["publication_status"].startswith("Published on")
         )
         boundaries = verification["review_boundaries"]
-        self.assertFalse(boundaries["published"])
+        self.assertTrue(boundaries["published"])
         self.assertFalse(boundaries["full_playback_reviewed"])
         self.assertFalse(boundaries["listening_reviewed"])
         self.assertFalse(boundaries["mobile_crop_reviewed"])

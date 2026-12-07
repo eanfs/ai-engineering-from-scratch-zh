@@ -1,0 +1,338 @@
+{
+  "episode": "11-15",
+  "title": "Prompt Caching 与上下文缓存",
+  "status": "DONE_WITH_CONCERNS",
+  "publication_status": "Published on 2026-12-07 21:09 +08:00 and verified in the note-manager published list (0 views, 0 likes, 0 favourites at verification; 审核中 at verification). Published through the creator web UI in Chrome; title and body were read back and matched before 发布 was clicked, and the publish flow reached its success page. No WAF block occurred.",
+  "prepared_xiaohongshu_title": "同样前缀，为什么每轮全价？",
+  "review_boundaries": {
+    "published": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false,
+    "human_review_performed": false,
+    "automated_checks_are_human_review": false
+  },
+  "source_facts": {
+    "demo_executed": true,
+    "demo_command": "python3 phases/11-llm-engineering/15-prompt-caching/code/main.py",
+    "demo_output": "video-productions/handoff/11-15/demo-output.txt",
+    "demo_output_sha256": "b870159c74dd0f75175b6cdf44ce0ca21ed9f61859cf2f6c74a42ee571ab5d4c",
+    "provider": "Local stdlib accounting simulation of published input-token prices; no provider SDK, network call, or external LLM API",
+    "scenario": {
+      "requests": 500,
+      "rotating_prefixes": 3,
+      "prefix_tokens": 15000,
+      "seconds_between": 4
+    },
+    "providers": {
+      "anthropic_5m": {
+        "writes": 21,
+        "reads": 479,
+        "misses": 0,
+        "cost": 19.6838,
+        "baseline": 115.5,
+        "saved_fraction": 0.83,
+        "per_1k": 39.3675
+      },
+      "anthropic_1h": {
+        "writes": 3,
+        "reads": 497,
+        "misses": 0,
+        "cost": 15.5325,
+        "baseline": 115.5,
+        "saved_fraction": 0.866,
+        "per_1k": 31.065
+      },
+      "openai_gpt5": {
+        "writes": 3,
+        "reads": 497,
+        "misses": 0,
+        "cost": 19.8625,
+        "baseline": 38.5,
+        "saved_fraction": 0.484,
+        "per_1k": 39.725
+      },
+      "gemini_3_pro": {
+        "writes": 3,
+        "reads": 497,
+        "misses": 0,
+        "cost": 2.6359,
+        "storage": 0.0006,
+        "baseline": 9.625,
+        "saved_fraction": 0.726,
+        "per_1k": 5.273
+      }
+    },
+    "break_even": {
+      "one_write_one_read": 0.675,
+      "one_write_ten_reads": 0.205,
+      "one_hour_write_multiplier": 2,
+      "one_hour_reads_to_break_even": 2
+    },
+    "boundary_labels": [
+      "记账按公开定价模拟，不是真实账单",
+      "命中要求前缀逐字节一致",
+      "TTL 内复用不足会亏本"
+    ],
+    "pricing_basis": "Public published input-token prices simulated locally; not a real bill",
+    "cache_hit_requirement": "Byte-identical prefix",
+    "under_reuse_ttl": "A loss when reuse inside the TTL does not repay the write premium",
+    "notes": [
+      "All costs are a simulation against published prices; no external API was called and no real bill was produced.",
+      "A cache hit requires every prefix token to be byte-identical; one differing byte after the breakpoint misses completely.",
+      "Under-reuse inside the TTL loses money: the 5-minute write premium needs reuse, and the 1-hour TTL needs two reads to break even.",
+      "The four provider blocks come from phases/11-llm-engineering/15-prompt-caching/code/main.py.",
+      "The narration one-byte example is Helpful vs helpful (case only), a true single-byte difference."
+    ],
+    "title_duration_seconds": 3.3
+  },
+  "timeline": {
+    "title_duration": 3.3,
+    "caption_offset": 3.2,
+    "total_duration": 213.591,
+    "cue_count": 39,
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 46.378,
+        "first_cue": 1,
+        "last_cue": 10
+      },
+      {
+        "id": "act2",
+        "start": 49.678,
+        "duration": 53.152,
+        "first_cue": 11,
+        "last_cue": 20
+      },
+      {
+        "id": "act3",
+        "start": 102.83,
+        "duration": 62.848,
+        "first_cue": 21,
+        "last_cue": 30
+      },
+      {
+        "id": "act4",
+        "start": 165.678,
+        "duration": 47.913,
+        "first_cue": 31,
+        "last_cue": 39
+      }
+    ],
+    "voice": {
+      "path": "assets/voice.wav",
+      "sha256": "5c82b29480d6daf4953e0078f1466b5df08c1b86333fc913f1e423945dbaf4a7",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+15%",
+      "synthesis": "Final selected single-pass Edge TTS output after the fix-round narration change; 3.2 s silent prefix",
+      "duration": 213.608
+    }
+  },
+  "delivery": {
+    "master": "video-productions/output/11-15_OpenMotion_v1.mp4",
+    "master_sha256": "4b510ff07d74ba6d2856a3823de39295a55b6dda80e7cfd3e2fed6fd1fcf3d92",
+    "master_bytes": 9015423,
+    "captioned": "video-productions/output/11-15_OpenMotion_subtitled.mp4",
+    "captioned_sha256": "5121d751f70d00e67149812b0723ff1c77dfab5c7eb9057fe189b932783b9b10",
+    "captioned_bytes": 8605566,
+    "voice_sha256": "5c82b29480d6daf4953e0078f1466b5df08c1b86333fc913f1e423945dbaf4a7",
+    "duration_seconds": 213.6,
+    "frames": 6408,
+    "authored_duration_seconds": 213.591,
+    "voice_duration_seconds": 213.608,
+    "duration_drift_seconds": 0.009,
+    "integrated_lufs": -18.6,
+    "true_peak_dbtp": -2.6,
+    "loudness_range_lu": 2.4,
+    "first_speech_seconds": 3.370125,
+    "subtitle_streams": 0,
+    "render_job_id": "73fd74c5-b12c-42c3-952d-14d430ed51f8"
+  },
+  "checks": {
+    "hyperframes": {
+      "report": "video-productions/11-15_Prompt_Caching/.hyperframes/artifacts/checks/4363e64a-8421-4691-a1f2-de4efb1b958c.json",
+      "sha256": "2026c43d0cd1e621bb234973a24b851817c4d436c5841d37b7154f71d928dc8e",
+      "ok": true,
+      "browser_skipped": false,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "runtime_errors": 0,
+      "layout_errors": 0,
+      "contrast_checks": 72,
+      "contrast_passed": 72,
+      "craft_warnings": 40,
+      "craft_warning_codes": {
+        "dead_stretch": 35,
+        "text_below_floor": 5
+      },
+      "motion_enabled": false,
+      "motion_samples": 0,
+      "motion_note": "Motion analysis is disabled; zero findings are not evidence that motion was checked.",
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "note": "Motion analysis is disabled; zero findings are not evidence that motion was checked."
+      }
+    },
+    "media_verification": "video-productions/handoff/11-15/media-verification.json",
+    "full_decode_master": true,
+    "full_decode_captioned": true,
+    "audio_correlation_ok": true,
+    "contact_sheet_exact_tiles": true,
+    "automated_frame_inspection": "Title, act midpoint snapshots, hook bridge across 3.15-3.85 s, the two act3 provider panels at 28 px, 16-frame master contact sheet, 12-frame subtitle contact sheet, Xiaohongshu cover, and five mobile crops inspected by the agent; not human review",
+    "hook_start_visibility": {
+      "method": "Count pixels with RGB luminance below 128 in the 608x150 hook region at x=656, y=180 on exact master frames",
+      "samples": [
+        {
+          "global_seconds": 3.15,
+          "dark_pixels": 15694
+        },
+        {
+          "global_seconds": 3.25,
+          "dark_pixels": 15694
+        },
+        {
+          "global_seconds": 3.3,
+          "dark_pixels": 15694
+        },
+        {
+          "global_seconds": 3.5,
+          "dark_pixels": 15694
+        },
+        {
+          "global_seconds": 3.85,
+          "dark_pixels": 15694
+        }
+      ],
+      "ok": true,
+      "human_review": false
+    },
+    "inherited_layout_notes": [
+      "The .kicker labels at left:100px sit outside the primary 656..1264 column by design; they are inherited secondary labels and were not moved.",
+      "Required provider counts, comparison prices, per-1K costs, savings, and scenario facts are now 28-32 px in two sequential provider panels and are not in the text_below_floor group.",
+      "The five remaining text_below_floor findings are auxiliary annotations: title node caption, prefix-grid token, layout step number, pitfall sub-caption, and the act3 kicker at 24 px.",
+      "White caption fill with a dark outline is unchanged; caption contrast is deferred as the established series-wide style decision."
+    ]
+  },
+  "tests": {
+    "episode": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1115.py -v",
+      "result": "22/22 pass"
+    },
+    "shared_subtitles": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "result": "32/32 pass"
+    },
+    "shared_contact_sheet": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "result": "4/4 pass"
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "result": "pass"
+    }
+  },
+  "warnings": [
+    "40 non-blocking HyperFrames craft warnings: 35 dead_stretch and 5 text_below_floor.",
+    "The five text_below_floor findings are auxiliary annotations (title node caption, prefix-grid token, layout step number, pitfall sub-caption) plus the act3 kicker at 24 px; no required provider value, scenario fact, or boundary label is in that group.",
+    "The .kicker at left:100px is an inherited secondary label outside the primary column; it was not moved.",
+    "HyperFrames motion analysis is disabled (samples=0); zero motion findings are not evidence that motion was checked.",
+    "White caption fill with a dark outline is unchanged; caption contrast is deferred as a series-wide style decision.",
+    "Full playback, listening, and complete mobile-crop human review remain open.",
+    "libass resolved PingFang SC from local system fonts; another machine may produce different caption metrics unless a CJK font is bundled."
+  ],
+  "versions": {
+    "hyperframes": "0.9.106",
+    "ffmpeg": "ffmpeg version 9.0.2-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "python": "3.14.6",
+    "tts_voice": "zh-CN-XiaoxiaoNeural",
+    "tts_rate": "+15%"
+  },
+  "review_fix_rounds": [
+    {
+      "finding": "Review fix round 1: 2 Important + 5 Minor",
+      "important_fixes": [
+        "act3 kicker changed to 三家 provider · 四组账本, matching the three providers and four blocks and the narration's 三家 provider.",
+        "Required provider write/read/miss counts, comparison prices, per-1K costs, and savings raised to 24 px; scenario facts to 22 px; required boundary labels to 28 px. The 608 px mobile provider crop remains legible and contrast stays 84/84."
+      ],
+      "factual_fix": "Narration line 15 now uses the true one-byte case-only example Helpful vs helpful; the act2 screen note matches. One new Edge TTS synthesis drove a new WAV, VTT, ASS, timeline, both MP4s, and all affected QC images.",
+      "minor_fixes": [
+        "The $0.90 stat is qualified with 按 $3/M 输入价 so it is not confused with the demo's $15/M Opus pricing.",
+        "The test asserts automated_checks_are_human_review is false in both flag loops and checks ASS times line up with the shifted VTT within 0.011 s (centisecond rounding).",
+        "The .kicker at left:100px remains documented as an inherited secondary label.",
+        "White caption fill contrast remains deferred as the series-wide style decision."
+      ],
+      "warnings": "The five remaining text_below_floor findings are auxiliary annotations; required provider values and boundary labels are no longer in that group.",
+      "human_review": false
+    },
+    {
+      "finding": "Review fix round 2: Important 2 (required values below the 28 px checker floor)",
+      "resolution": "Reflowed act3 into two sequential provider panels. Required provider names, write/read/miss counts, savings, comparison prices, per-1K costs, and scenario facts are 28-32 px; the required values are no longer in the text_below_floor group.",
+      "layout": "Panel A shows Anthropic 5-minute and 1-hour; panel B replaces it at 34.033 s with OpenAI GPT-5 and Gemini 3 Pro. The scenario and source note stay visible across both panels. The 608 px column and mobile crop remain unclipped.",
+      "verification": "HyperFrames check report 4363e64a-8421-4691-a1f2-de4efb1b958c records 72/72 contrast and 0 layout errors; the act3 text_below_floor group now contains only the 24 px inherited kicker.",
+      "rendered": "Master and captioned MP4s rebuilt; contact sheets and the mobile-providers crop regenerated."
+    }
+  ],
+  "human_review": false,
+  "artifacts": {
+    "video-productions/11-15_Prompt_Caching/assets/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+    "video-productions/11-15_Prompt_Caching/compositions/act1.html": "f3893c14508d6cd0d1be3d29d71a9c015be1f33db58d28cf5a1246f396c92003",
+    "video-productions/11-15_Prompt_Caching/compositions/act2.html": "770ffae4357eaa8b7bb5a15e55a4be71b144aa4ea9d4290b052eef03fd9ae1cf",
+    "video-productions/11-15_Prompt_Caching/compositions/act3.html": "7e3db831cb02bc34c45a87a22e3aae5561330e4e2bf2b5bb67f72e342d91958c",
+    "video-productions/11-15_Prompt_Caching/compositions/act4.html": "2dc8f64e92f8fa4726bc175093c63bd138c966d8d3f5e1139359fcc5513adc10",
+    "video-productions/11-15_Prompt_Caching/compositions/title.html": "c0294e7378940fcf75ca228b05d02edac529b61bb48990f8454cd9432418d7ad",
+    "video-productions/11-15_Prompt_Caching/hyperframes.json": "e246f6b9fce32c6fcb0cff56198e5fe5105b1c2c4e138254732b6eb21ef37c7e",
+    "video-productions/11-15_Prompt_Caching/index.html": "7fa7dd715a1eda065479788dacaf0c8218452b2deeb9e169cf692b63e046ba96",
+    "video-productions/handoff/11-15-openmotion.md": "316f022fafd189adc7ef030f3efeb92ad8838133f6a246eead28c966c99b885d",
+    "video-productions/handoff/11-15/contact-sheet.png": "2a90c5394aafa11d8b50e8ecc383bab9dbf5e63c0ab5c1ac772cc00c99e86930",
+    "video-productions/handoff/11-15/cover.png": "0d40478e17bcbe71e5c5d9d8bb9992c27453c2bf0e00ed3c1021ee2da3f09e7a",
+    "video-productions/handoff/11-15/demo-output.txt": "b870159c74dd0f75175b6cdf44ce0ca21ed9f61859cf2f6c74a42ee571ab5d4c",
+    "video-productions/handoff/11-15/media-verification.json": "1bbab8cfca1ab5af9b62a5aa13169e53b4a9b248813a88fc919521e4aa327d12",
+    "video-productions/handoff/11-15/mobile-breakeven.png": "1ad7ae3a1492e49efcfd59a3d4ae5c4d1ff415b08bdb36d92aa20b0a281c3f6a",
+    "video-productions/handoff/11-15/mobile-cta.png": "5854ad784abd963c932f75c9ff0dac2192e958570d744dac14d63185cfcb0c03",
+    "video-productions/handoff/11-15/mobile-hook.png": "5433806105bf927435db4cdef9c5b983fc8c329d258d8a02dde11f1c0224ab08",
+    "video-productions/handoff/11-15/mobile-layout.png": "d7450f4ce36f69fa24207b039abe35ca5af3ce3e721c1cdff956520d0dbaa6f0",
+    "video-productions/handoff/11-15/mobile-providers.png": "7c7ce984c4d1257a59f4efc76137e5922d58f717a5d68a04f038d019375961ae",
+    "video-productions/handoff/11-15/narration-source.vtt": "3f3549adc74a7d2013c9ddb0276641fd6937d535bd84025bb603a2ee6222ceac",
+    "video-productions/handoff/11-15/narration.ass": "8be9b9f567bce6dfc28b3e1ed8640a5dd62711305cced0ca5b7fbd6f61686234",
+    "video-productions/handoff/11-15/narration.txt": "aa90d79e7abff9f953aa5ea675f2d6de5c44c95d53c23f5db9fb1ca78fbaf822",
+    "video-productions/handoff/11-15/narration.vtt": "19a64a693df578a4dbd4d3fb5feb348f546d4005f38d38a130b669ec4907200f",
+    "video-productions/handoff/11-15/subtitle-contact.png": "d469cf7f7c10e22c96d06d3dc6d2ddd2050f6a4219713b7f5bf0dd3dc870c8f4",
+    "video-productions/handoff/11-15/timeline.json": "7e61fb710a690bd29d739be4860c412297b3686249f25b67c392eae56520cda1",
+    "video-productions/handoff/11-15/xiaohongshu-cover.png": "1bb436c2d6385f2c9dbf6491f6dd43a0e9f186c07462cdf8759fe63dabaa49aa",
+    "video-productions/tools/test_openmotion_1115.py": "c09587b58eb3c03090cee17da0e6fc0087ab7c14e9c83de9962efa501b0b8c16"
+  },
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-07 21:09 +08:00",
+    "title": "同样前缀，为什么每轮全价？",
+    "body_characters": 596,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#Prompt缓存",
+      "#深度学习",
+      "#LLMOps",
+      "#成本优化"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verified_in": "creator.xiaohongshu.com note-manager, 已发布 list",
+    "metrics_at_verification": {
+      "views": 0,
+      "comments": 0,
+      "likes": 0,
+      "favorites": 0,
+      "shares": 0
+    },
+    "review_state_at_verification": "审核中",
+    "method": "Creator web UI (publish/publish?target=video) driven in the user's Chrome session",
+    "verification": "publish/success URL reached; title present in the note-manager 已发布 list"
+  }
+}

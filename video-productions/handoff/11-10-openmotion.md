@@ -1,11 +1,10 @@
 # 11-10 Evaluation and Regression Testing — OpenMotion Handoff
 
 Status: delivered locally on 2026-12-01 as a standalone HyperFrames project with
-a review master and a captioned delivery. It is not published, committed,
-pushed, or included in a pull request. Full playback, listening review, and
+a review master and a captioned delivery. It was published to Xiaohongshu on 2026-12-01 22:48 (已发布 at verification); it is not committed, pushed, or included in a pull request. Full playback, listening review, and
 complete mobile-crop review remain open.
 
-Review flags: `published: false`, `full_playback_reviewed: false`,
+Review flags: `published: true`, `full_playback_reviewed: false`,
 `listening_reviewed: false`, `mobile_crop_reviewed: false`.
 
 ## 1. Project identity
@@ -278,11 +277,9 @@ SHA-256 `2f85260ed86b9835a79c511d13a0fc4c6c43aa57dcd410722d276fe63091130a`.
   (`https://edith.xiaohongshu.com/web_api/sns/v2/note`, HTTP 405,
   `REQUEST_BLOCKED`, `waf_agent_protection_triggered`), and the same rule
   governs this note. No evasion was attempted.
-- The episode is not published. The verification records keep
-  `published: false`.
-- To publish manually, upload `11-10_OpenMotion_subtitled.mp4` in the creator
-  platform with the prepared title, body, tags, and default first-frame cover.
-  Keep the published title within the 20-unit limit.
+- The episode was published on 2026-12-01 22:48 as `5 条输出，能证明模型没退化？`
+  and is in the note-manager 已发布 list (126 views, 2 likes at the 2026-12-07
+  re-check). The verification record now carries `publication.status: published`.
 
 ## 8. Reproduce
 

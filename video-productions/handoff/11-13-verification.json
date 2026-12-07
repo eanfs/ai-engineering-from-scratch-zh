@@ -1,0 +1,371 @@
+{
+  "episode": "11-13",
+  "title": "Production LLM Application",
+  "status": "DONE_WITH_CONCERNS",
+  "publication_status": "Published on 2026-12-04 23:21 +08:00 and verified in the note-manager published list (131 views, 2 likes, 4 favourites at verification; 已发布 at verification). Published through the creator web UI in Chrome; title and body were read back and matched before 发布 was clicked, and the publish flow reached its success page. No WAF block occurred.",
+  "prepared_xiaohongshu_title": "原型一下午，上线为什么崩？",
+  "review_boundaries": {
+    "published": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false,
+    "human_review_performed": false,
+    "automated_checks_are_human_review": false
+  },
+  "source_facts": {
+    "demo_executed": true,
+    "demo_command": "python3 phases/11-llm-engineering/13-production-app/code/production_app.py",
+    "demo_output": "video-productions/handoff/11-13/demo-output.txt",
+    "demo_output_sha256": "a133ff56a116f11504045472294ff010079f12336b31d2b0d87a0ea9fd7db4a1",
+    "provider": "locally simulated string responses; no provider SDK, network call, or external LLM API",
+    "normal_requests": [
+      {
+        "latency_ms": 104.35,
+        "cost_usd": 0.00088
+      },
+      {
+        "latency_ms": 178.76,
+        "cost_usd": 0.0008725
+      },
+      {
+        "latency_ms": 219.6,
+        "cost_usd": 0.000725
+      }
+    ],
+    "cache_hit": {
+      "latency_ms": 0.24,
+      "cost_usd": 0.0
+    },
+    "streamed_tokens": 61,
+    "guardrails": {
+      "injection": "blocked",
+      "pii_redacted": [
+        "ssn"
+      ],
+      "benign": "passed"
+    },
+    "ab_split": {
+      "v1_control_percent": 89.1,
+      "v2_variant_percent": 10.9
+    },
+    "cost_summary": {
+      "requests": 7,
+      "input_tokens": 184,
+      "output_tokens": 466,
+      "cost_usd": 0.00512,
+      "cache_hit_percent": 14.29
+    },
+    "health": {
+      "status": "healthy",
+      "requests": 8,
+      "eval_entries": 6
+    },
+    "load_test": {
+      "concurrency": 20,
+      "total_ms": 1600.55,
+      "average_latency_ms": 389.08,
+      "errors": 0
+    },
+    "final": {
+      "requests": 27,
+      "cost_usd": 0.02279,
+      "cache_hit_percent": 3.7
+    },
+    "brief_vs_live_discrepancies": {
+      "normal_latency_ms": {
+        "brief": [
+          "204.01",
+          "269.47",
+          "184.51"
+        ],
+        "live": [
+          "104.35",
+          "178.76",
+          "219.6"
+        ]
+      },
+      "normal_cost_usd": {
+        "brief": [
+          "0.00088",
+          "0.0008725",
+          "0.000725"
+        ],
+        "live": [
+          "0.00088",
+          "0.0008725",
+          "0.000725"
+        ],
+        "matches": true
+      },
+      "cache_hit_latency_ms": {
+        "brief": "0.12",
+        "live": "0.24"
+      },
+      "load_test_total_ms": {
+        "brief": "2080.92",
+        "live": "1600.55"
+      },
+      "load_test_average_ms": {
+        "brief": "423.99",
+        "live": "389.08"
+      },
+      "resolution": "Live output is authoritative. The demo uses unseeded random sleeps and injected failures, so timings vary between runs. Required hook, CTA, and boundary labels were preserved verbatim."
+    },
+    "boundary_labels": [
+      "LLM 响应是本地模拟，不是真实 provider",
+      "成本与延迟来自本地演示",
+      "20 并发负载测试是本机结果"
+    ],
+    "notes": [
+      "The seven-request cost summary and eight-request health check are different observation windows.",
+      "The six eval entries cannot establish model quality.",
+      "The 20-concurrent local load test does not establish production capacity, tail latency, or failover behavior."
+    ],
+    "deployment_checklist_items": 15,
+    "deployment_checklist_includes": [
+      "per-user rate limiting",
+      "semantic cache configured and tested",
+      "100-concurrent-user load-test acceptance"
+    ],
+    "load_qualifier_order": "The value sentence says 本机负载测试 before 1600.55; the required boundary label remains verbatim."
+  },
+  "timeline": {
+    "title_duration": 3.2,
+    "total_duration": 234.08,
+    "cue_count": 37,
+    "caption_offset": 3.2,
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 54.845,
+        "first_cue": 1,
+        "last_cue": 10
+      },
+      {
+        "id": "act2",
+        "start": 58.145,
+        "duration": 37.391,
+        "first_cue": 11,
+        "last_cue": 17
+      },
+      {
+        "id": "act3",
+        "start": 95.536,
+        "duration": 72.37,
+        "first_cue": 18,
+        "last_cue": 27
+      },
+      {
+        "id": "act4",
+        "start": 167.906,
+        "duration": 66.174,
+        "first_cue": 28,
+        "last_cue": 37
+      }
+    ],
+    "voice": {
+      "path": "assets/voice.wav",
+      "sha256": "59e42089ef1485521094fb99c9c232bafb4e8d09b9c9295abb4b55017c609054",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+15%",
+      "synthesis": "single Edge TTS call for review fix round 1; 3.2 s silent prefix",
+      "duration": 234.08
+    }
+  },
+  "delivery": {
+    "master": "video-productions/output/11-13_OpenMotion_v1.mp4",
+    "master_sha256": "4f170389ff9f45aef4e4d7e4873a22bfe22d345cfd6642da4a48f0e91cf34597",
+    "captioned": "video-productions/output/11-13_OpenMotion_subtitled.mp4",
+    "captioned_sha256": "ba6ce1ed4a98cc7eb6cf3bb74473c58eb91bdd651de7a4b9d3fa14d7a5fc7186",
+    "voice_sha256": "59e42089ef1485521094fb99c9c232bafb4e8d09b9c9295abb4b55017c609054",
+    "duration_seconds": 234.1,
+    "frames": 7023,
+    "authored_duration_seconds": 234.08,
+    "duration_drift_seconds": 0.01999999999998181,
+    "integrated_lufs": -18.41,
+    "true_peak_dbtp": -1.92
+  },
+  "checks": {
+    "hyperframes": {
+      "report": "video-productions/11-13_Production_App/.hyperframes/artifacts/checks/b95e609c-478e-4324-8c77-ba11756e79e7.json",
+      "sha256": "8395765bc17638468da07b8fa0e66dbb3711c13535845809083e6d131fb1d0ae",
+      "ok": true,
+      "browser_skipped": false,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "runtime_errors": 0,
+      "layout_errors": 0,
+      "contrast_checks": 67,
+      "contrast_passed": 67,
+      "craft_warnings": 34,
+      "craft_warning_codes": {
+        "dead_stretch": 29,
+        "text_below_floor": 5
+      },
+      "motion_enabled": false,
+      "motion_samples": 0,
+      "motion_note": "Motion analysis is disabled; zero findings are not evidence that motion was checked.",
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "note": "Motion analysis is disabled; zero findings are not evidence that motion was checked."
+      }
+    },
+    "media_verification": "video-productions/handoff/11-13/media-verification.json",
+    "full_decode_master": true,
+    "full_decode_captioned": true,
+    "audio_correlation_ok": true,
+    "contact_sheet_exact_tiles": true,
+    "automated_frame_inspection": "Title, act midpoint snapshots, hook bridge, complete 15-item checklist at 210 s, 14-frame master contact sheet, 12-frame subtitle contact sheet, Xiaohongshu cover, and six mobile crops inspected by the agent; not human review",
+    "hook_start_visibility": {
+      "method": "Count pixels with RGB luminance below 128 in the 608x150 hook region at x=656, y=180 on exact master frames",
+      "samples": [
+        {
+          "global_seconds": 3.3,
+          "dark_pixels": 12409
+        },
+        {
+          "global_seconds": 3.5,
+          "dark_pixels": 12409
+        },
+        {
+          "global_seconds": 3.85,
+          "dark_pixels": 12409
+        }
+      ],
+      "ok": true,
+      "human_review": false
+    }
+  },
+  "tests": {
+    "episode": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1113.py -v",
+      "result": "23/23 pass"
+    },
+    "shared_subtitles": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "result": "32/32 pass"
+    },
+    "shared_contact_sheet": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "result": "4/4 pass"
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "result": "pass"
+    }
+  },
+  "warnings": [
+    "34 non-blocking HyperFrames craft warnings: 28 dead_stretch and 5 text_below_floor.",
+    "HyperFrames motion analysis is disabled (samples=0); zero motion findings are not evidence that motion was checked.",
+    "Live latency, cache-hit latency, and load-test timings differ from the controller brief because the local demo uses unseeded random sleeps and injected failures.",
+    "Full playback, listening, and complete mobile-crop human review remain open.",
+    "libass resolved PingFang SC from local system fonts; another machine may produce different caption metrics unless a CJK font is bundled.",
+    "The initial 26-line narration draft failed the 34-40-line contract and was discarded; one final Edge TTS synthesis produced the delivered 36-line script."
+  ],
+  "versions": {
+    "hyperframes": "0.9.106",
+    "ffmpeg": "ffmpeg version 9.0.2-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "python": "3.14.6",
+    "tts_voice": "zh-CN-XiaoxiaoNeural",
+    "tts_rate": "+15%"
+  },
+  "artifacts": {
+    ".superpowers/sdd/2026-12-02-phase-11-11-17-openmotion/task-3-report.md": "d8ec4c8f249505028bec685c170b36ab95c7612802f0e7bfde4bf847314ecdb8",
+    "video-productions/11-13_Production_App/compositions/act1.html": "86e78ee6b5ccf8e6330fccbcffe2f845c2d18a7a8aae615a670ba429f77780e2",
+    "video-productions/11-13_Production_App/compositions/act2.html": "af299cdca4591c4671bea1149dbd22d077e65fda76fe03f641fa2f3bf6477bf0",
+    "video-productions/11-13_Production_App/compositions/act3.html": "c4299651a08220f0edaf0dfc7ca6586dfa1fceba80b808b8c5699b339ca3922b",
+    "video-productions/11-13_Production_App/compositions/act4.html": "a508e85bd668e4c3f3ff0ce826ba7afeafd15387a3414da3cbfd9eaa555a7f4f",
+    "video-productions/11-13_Production_App/compositions/title.html": "3042601032ef3a2082ca74128b04bdc1881da4c3cd2ec02295c8881dac258892",
+    "video-productions/11-13_Production_App/index.html": "72f690aa6ae72eac1fdee5c757dff1b4e1f7ee354212d5b4709d184ef7c52e7b",
+    "video-productions/handoff/11-13/contact-sheet.png": "c3b2e86c6cf954a8d641c639101cf5543cff55abcde63be668fbc3c4fb524a62",
+    "video-productions/handoff/11-13/cover.png": "2c343e4fc66a8b84d46596d7c3d94e7c0c3ed6397a5d51221afd94fa3fbdef3e",
+    "video-productions/handoff/11-13/demo-output.txt": "a133ff56a116f11504045472294ff010079f12336b31d2b0d87a0ea9fd7db4a1",
+    "video-productions/handoff/11-13/media-verification.json": "ed9a9cc02f6929f848d3bed9fac327e465419c10dd179b1f2deded62f206d447",
+    "video-productions/handoff/11-13/mobile-architecture.png": "429f91e7a82f4208b0dadd83c792a7df5d79d9b17d82d2411f478456ecd70c40",
+    "video-productions/handoff/11-13/mobile-checklist.png": "fc4bfd91e0b29b8e89b58c02dfe48e8dd6e01a6cfd18c1892cfef8f97fe31e11",
+    "video-productions/handoff/11-13/mobile-cta.png": "dc022489fc86f07499eab37479ddc9859e870412e01ed384dd14c5e3797adb93",
+    "video-productions/handoff/11-13/mobile-failures.png": "73f29ba4e5d8fd0a21b7a9a901f94742e5b5143f4b495a8b44bfefc29bc8cf4a",
+    "video-productions/handoff/11-13/mobile-hook.png": "83dec8c2150bba6c1c83dfe6e3e230f93c719a862c6be813e97b55cecd219b1e",
+    "video-productions/handoff/11-13/mobile-load.png": "1eaefb922ccfb56156a05eee1daec09a3318a73e7557b9aec7031a172e54db23",
+    "video-productions/handoff/11-13/narration-source.vtt": "0b8da15b997764f369efd8f3cb48448090bd6912ebfbb65623d0f3d0df3ee249",
+    "video-productions/handoff/11-13/narration.ass": "15b1c0122f1b3f009591028a294bebaa6cfc763b3c827ae179099c43019c166e",
+    "video-productions/handoff/11-13/narration.txt": "d3374a381ef6597ce7d95925434f58b8a97f1825d94037c990dcb339ca56a582",
+    "video-productions/handoff/11-13/narration.vtt": "4144bda395d9120251c2fd5335a25f11325d8608e2c25c88d2db2e4543d0c90d",
+    "video-productions/handoff/11-13/subtitle-contact.png": "5d4722cb2951e8330dea09b52c846e194bcdb1059f1c59f49afe34118480ab9a",
+    "video-productions/handoff/11-13/timeline.json": "8ebce73bc105b62d911f33976461d759d051deca44c75b494193303362049b4f",
+    "video-productions/handoff/11-13/xiaohongshu-cover.png": "d23ab7b24e38bf18c01a15141721cbfb1772c2a42c6b1caab37df6d472e3b589",
+    "video-productions/handoff/11-13-openmotion.md": "5ea87dd9a48987e261a5bcd3b10debe9891f08c27885d140ef63ae11e99d25cd",
+    "video-productions/tools/test_openmotion_1113.py": "ea502b6c0537cfcfcd2df24313bccf44e25c5314c95cb360099748adae3586d4"
+  },
+  "review_fix_rounds": [
+    {
+      "finding": "Initial RED contract run",
+      "fixes": [
+        "Corrected test timestamp end-fraction group from 7 to 8.",
+        "Aligned visual reveal beats with measured cue starts in acts 2, 3, and 4.",
+        "Kept three failure layers visible at the act midpoint.",
+        "Moved the six-sample evaluation caveat to the act that speaks it."
+      ]
+    },
+    {
+      "finding": "Review frame timing",
+      "fixes": [
+        "Moved the load mobile crop and contact-sheet sample to 186 s so the final cost is visible.",
+        "Measured hook visibility using RGB luminance rather than 16-bit grayscale bytes."
+      ]
+    }
+  ],
+  "human_review": false,
+  "review_fix_round_1": {
+    "finding": "Independent review: 2 Important + 2 Minor",
+    "important_fixes": [
+      "Restored all 15 course deployment items, numbered 01-15, in a legible three-column panel inside the 608 px safe column.",
+      "Rewrote narration lines 34-35 to walk through the complete grouped checklist, including the 100-concurrent-user acceptance item.",
+      "Moved 本机负载测试 into the load-value sentence before the first load-test number while preserving the required boundary label."
+    ],
+    "minor_fixes": [
+      "Corrected master byte count in the handoff to the current rendered file size.",
+      "Deferred caption-contrast styling as a series-wide decision; caption styling was not changed."
+    ],
+    "tests_added": [
+      "test_load_qualifier_precedes_first_load_number",
+      "test_complete_fifteen_item_deployment_checklist"
+    ],
+    "tts": "One Edge TTS synthesis for review fix round 1.",
+    "render_job_id": "5ed4740a-2c63-4c06-8dcd-e6e07312af4d",
+    "human_review": false
+  },
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-04 23:21 +08:00",
+    "title": "原型一下午，上线为什么崩？",
+    "body_characters": 506,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#LLMOps",
+      "#深度学习",
+      "#生产部署",
+      "#工程化"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verified_in": "creator.xiaohongshu.com note-manager, 已发布 list",
+    "metrics_at_verification": {
+      "views": 131,
+      "comments": 0,
+      "likes": 2,
+      "favorites": 4,
+      "shares": 0
+    },
+    "review_state_at_verification": "已发布",
+    "method": "Creator web UI (publish/publish?target=video) driven in the user's Chrome session",
+    "verification": "publish/success URL reached; title present in the note-manager 已发布 list"
+  }
+}

@@ -4,8 +4,25 @@
   "title": "Evaluation and Regression Testing",
   "project": "video-productions/11-10_Evaluation",
   "project_type": "standalone HyperFrames project using the established OpenMotion visual language",
-  "publication_status": "Delivered; not published. The same platform WAF rule that blocked the 11-09 publish attempt on 2026-12-01 governs this episode, so no automated publish was attempted; the package awaits a manual upload and publish.",
-  "publication": null,
+  "publication_status": "Published on 2026-12-01 22:48 and verified in the note-manager published list (126 views, 2 likes, 1 favourite at verification; 已发布 at verification). The publish went through the creator web UI in the user's Chrome session after the 2026-12-01 WAF block on automated attempts; title and body were verified before publish, and the title is present in the note-manager list. This record previously said 'not published' because the handoff was written before the platform list was re-checked.",
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-01 22:48 +08:00",
+    "title": "5 条输出，能证明模型没退化？",
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verified_in": "creator.xiaohongshu.com note-manager, 已发布 list",
+    "metrics_at_verification": {
+      "views": 126,
+      "comments": 0,
+      "likes": 2,
+      "favorites": 1,
+      "shares": 0
+    },
+    "review_state_at_verification": "已发布",
+    "method": "Creator web UI (publish/publish?target=video) in the user's Chrome session",
+    "verification": "Title present in the note-manager 已发布 list at 2026-12-07 re-check"
+  },
   "lesson_source": "phases/11-llm-engineering/10-evaluation/docs/zh.md",
   "demo_source": "phases/11-llm-engineering/10-evaluation/code/eval_framework.py",
   "source_facts": {
@@ -571,7 +588,7 @@
     "listening_reviewed": false,
     "mobile_crop_reviewed": false,
     "mobile_crop_spot_checks_reviewed": true,
-    "published": false,
+    "published": true,
     "committed": false,
     "pushed": false,
     "pull_request_created": false
