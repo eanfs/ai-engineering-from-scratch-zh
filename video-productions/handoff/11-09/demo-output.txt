@@ -1,0 +1,98 @@
+============================================================
+  Function Calling & Tool Use Demo
+============================================================
+
+--- Registered Tools ---
+  calculator: Evaluate a mathematical expression. Supports +, -, *, /, par...
+    params: ['expression', 'precision']
+  get_weather: Get current weather for a city. Returns temperature, conditi...
+    params: ['city', 'units']
+  web_search: Search the web for information. Returns a list of results wi...
+    params: ['query', 'max_results']
+  read_file: Read the contents of a file. Returns the file content, size,...
+    params: ['path']
+  run_code: Run a small Python snippet behind a static-analysis guard an...
+    params: ['code', 'language']
+
+--- Argument Validation ---
+  Valid call: VALID
+  Missing required arg: ERRORS: ['Missing required argument: city']
+  Invalid enum value: ERRORS: ["Argument 'units': 'kelvin' not in ['celsius', 'fahrenheit']"]
+  Wrong type (int for string): ERRORS: ["Argument 'expression': expected string, got int"]
+  Unknown tool: ERRORS: ['Unknown tool: unknown_tool']
+
+--- Tool Execution ---
+
+  calculator({"expression": "(10 + 5) * 3 / 2"})
+    -> {"result": 22.5, "expression": "(10 + 5) * 3 / 2"}
+    time: 0.03ms
+
+  get_weather({"city": "Tokyo"})
+    -> {"temp_c": 18, "condition": "cloudy", "humidity": 72, "wind_kph": 14, "city": "Tokyo"}
+    time: 0.0ms
+
+  get_weather({"city": "Mars"})
+    -> {"error": true, "message": "City 'Mars' not found.", "suggestions": [], "code": "CITY_NOT_FOUND"}
+    time: 0.0ms
+
+  web_search({"query": "python function calling"})
+    -> {"query": "python function calling", "results": [{"title": "OpenAI Function Calling Guide", "url": "
+    time: 0.0ms
+
+  read_file({"path": "data/config.json"})
+    -> {"path": "data/config.json", "content": "{\"model\": \"gpt-4o\", \"temperature\": 0.7, \"max_tokens\
+    time: 0.0ms
+
+  read_file({"path": "../etc/passwd"})
+    -> {"error": true, "message": "Path traversal not allowed.", "code": "FORBIDDEN"}
+    time: 0.0ms
+
+  run_code({"code": "result = sum(range(1, 101))"})
+    -> {"success": true, "result": 5050, "variables": {"result": "5050"}}
+    time: 0.06ms
+
+  run_code({"code": "import os; os.system('rm -rf /')"})
+    -> {"error": true, "message": "Forbidden operation: import is not allowed", "code": "SECURITY_VIOLATION
+    time: 0.02ms
+
+--- Full Function Calling Loop ---
+
+  User: What's the weather in Tokyo?
+    Tool: get_weather (0.0ms)
+    Result: {"temp_c": 18, "condition": "cloudy", "humidity": 72, "wind_kph": 14, "city": "Tokyo"}
+    Iterations: 1
+
+  User: Calculate (100 + 250) * 0.15
+    Tool: calculator (0.01ms)
+    Result: {"result": 52.5, "expression": "(100 + 250) * 0.15"}
+    Iterations: 1
+
+  User: Search for MCP protocol
+    Tool: web_search (0.0ms)
+    Result: {"query": "mcp protocol", "results": [], "total": 0}
+    Iterations: 1
+
+  User: Read the config file
+    Tool: read_file (0.0ms)
+    Result: {"path": "data/config.json", "content": "{\"model\": \"gpt-4o\", \"temperature\": 0.7, \"m
+    Iterations: 1
+
+  User: Run some Python code
+    Tool: run_code (0.02ms)
+    Result: {"success": true, "result": "Hello from the sandbox!", "variables": {"result": "Hello from
+    Iterations: 1
+
+  User: Tell me a joke
+    [No tool called -- direct response]
+    Iterations: 0
+
+--- Parallel Tool Calls ---
+  User: What's the weather in tokyo and london?
+  Tool calls made: 2
+    Tokyo: 18C, cloudy
+    London: 12C, rainy
+
+--- Security Checks ---
+  read_file(../../etc/passwd): BLOCKED
+  run_code(import subprocess; subprocess.run(['ls']): BLOCKED
+  calculator(__import__('os').system('ls')): BLOCKED

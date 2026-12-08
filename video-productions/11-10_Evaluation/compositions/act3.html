@@ -1,0 +1,67 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="45.490">
+    <div class="kicker">03 · 不确定性</div>
+
+    <div id="a103-width" class="card width-card">
+      <div class="label">90% 准确率下的 95% Wilson 区间</div>
+      <div id="a103-n50" class="width-row"><b>n = 50</b><span>17 个百分点宽</span></div>
+      <div id="a103-n200" class="width-row"><b>n = 200</b><span>8.4 个百分点宽</span></div>
+      <div id="a103-n1000" class="width-row"><b>n = 1000</b><span>3.7 个百分点宽</span></div>
+      <div id="a103-width-note" class="width-note">用例越多，区间越窄，才看得出小退化</div>
+    </div>
+
+    <div id="a103-ci" class="card ci-card">
+      <div class="label">演示 · 15 个分数</div>
+      <div class="ci-row"><b>bootstrap</b><span>[3.7333, 4.0667, 4.4000]</span></div>
+      <div id="a103-pass" class="ci-row"><b>通过率</b><span>12/15 = 80.0%</span></div>
+      <div id="a103-wilson" class="ci-row"><b>Wilson</b><span>[0.5481, 0.9295]</span></div>
+    </div>
+
+    <div class="conclusions">
+      <div id="a103-c1" class="conclusion">样本量决定这个分数能证明什么</div>
+      <div id="a103-c2" class="conclusion">小样本测不出小退化：这是统计，不是玄学</div>
+      <div id="a103-c3" class="conclusion">要让门禁可信，先把用例数量堆上去</div>
+    </div>
+
+    <div class="fade" id="a103-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 20px; }
+    .width-card { top: 70px; height: 460px; }
+    .width-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 18px 20px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .width-row b { font-family: "JetBrains Mono", monospace; font-size: 24px; color: #1757ac; }
+    .width-row span { font-size: 22px; font-weight: 700; }
+    .width-note { margin-top: 24px; text-align: center; font-size: 22px; line-height: 1.4; color: #555555; opacity: 0; }
+    .ci-card { top: 70px; height: 460px; }
+    .ci-row { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding: 14px 20px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; }
+    .ci-row b { font-family: "JetBrains Mono", monospace; font-size: 19px; color: #1757ac; }
+    .ci-row span { font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 800; }
+    #a103-pass, #a103-wilson { opacity: 0; }
+    .conclusions { position: absolute; left: 656px; width: 608px; top: 540px; }
+    .conclusion { max-width: 536px; margin: 0 auto 20px; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 700; color: #191919; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a103-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a103-width", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a103-n50", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 3.479);
+      tl.fromTo("#a103-n200", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 10.294);
+      tl.fromTo("#a103-n1000", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 14.011);
+      tl.fromTo("#a103-width-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 14.011);
+      tl.to("#a103-width", { opacity: 0, duration: 0.3 }, 16.900);
+      tl.fromTo("#a103-ci", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 17.163);
+      tl.fromTo("#a103-pass", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 24.653);
+      tl.fromTo("#a103-wilson", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 29.881);
+      tl.fromTo("#a103-c1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }, 34.772);
+      tl.fromTo("#a103-c2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }, 38.272);
+      tl.fromTo("#a103-c3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }, 42.218);
+      tl.to("#a103-fade", { opacity: 1, duration: 0.4 }, 45.201);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

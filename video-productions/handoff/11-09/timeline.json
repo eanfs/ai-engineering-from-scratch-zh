@@ -1,0 +1,50 @@
+{
+  "title_duration": 3.2,
+  "total_duration": 168.297,
+  "first_cue_start": 3.3,
+  "cue_count": 40,
+  "caption_offset": 3.2,
+  "voice": {
+    "path": "assets/voice.wav",
+    "sha256": "7b2d9d349e4ed441bd4ef5f57cefffd4bf4ed71da0c00d2000710bac3d6cce09",
+    "duration_seconds": 168.32,
+    "sample_rate": 48000,
+    "channels": 2,
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%"
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "label": "The model cannot act: five-step tool-call loop and the local decision simulation boundary",
+      "start": 3.3,
+      "first_cue": 1,
+      "last_cue": 11,
+      "duration": 41.095
+    },
+    {
+      "id": "act2",
+      "label": "Tool schema as a prompt and the five validation outcomes before execution",
+      "start": 44.395,
+      "first_cue": 12,
+      "last_cue": 20,
+      "duration": 34.033
+    },
+    {
+      "id": "act3",
+      "label": "Five local stub tools, measured execution results, and parallel weather calls",
+      "start": 78.428,
+      "first_cue": 21,
+      "last_cue": 29,
+      "duration": 43.891
+    },
+    {
+      "id": "act4",
+      "label": "Security blocks, structured-error recovery, five guardrails, and the comment CTA",
+      "start": 122.319,
+      "first_cue": 30,
+      "last_cue": 40,
+      "duration": 45.978
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "episode": "11-14",
+  "title": "Model Context Protocol",
+  "status": "DONE_WITH_CONCERNS",
+  "publication_status": "Published on 2026-12-04 23:21 +08:00 and verified in the note-manager published list (142 views, 4 likes, 4 favourites at verification; 已发布 at verification). Published through the creator web UI in Chrome; title and body were read back and matched before 发布 was clicked, and the publish flow reached its success page. No WAF block occurred.",
+  "prepared_xiaohongshu_title": "接十个工具，还要写十套胶水？",
+  "review_boundaries": {
+    "published": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false,
+    "human_review_performed": false,
+    "automated_checks_are_human_review": false
+  },
+  "source_facts": {
+    "demo_executed": true,
+    "demo_command": "python3 phases/11-llm-engineering/14-model-context-protocol/code/main.py",
+    "demo_output": "video-productions/handoff/11-14/demo-output.txt",
+    "demo_output_sha256": "315ac4e54b2aa753337a295e5ce6938a82e96f037e2e4c4cd008713f9a51ef34",
+    "provider": "local stdlib demo server over an in-memory transport; no provider SDK, network call, or external LLM API",
+    "protocol_version": "2026-07-28",
+    "server_name": "demo-server",
+    "tools": [
+      "add",
+      "delete_user"
+    ],
+    "destructive_tools": [
+      "delete_user"
+    ],
+    "add_result": {
+      "sum": 42
+    },
+    "add_call": "add(40, 2)",
+    "resource_uri": "config://app",
+    "resource_read": {
+      "env": "prod",
+      "region": "us-east-1"
+    },
+    "prompt_name": "code_review",
+    "prompt_render": "You are a senior Python reviewer. Review for correctness and style:",
+    "error_codes": {
+      "-32602": "Invalid Params",
+      "-32022": "UnsupportedProtocolVersionError",
+      "-32020": "HeaderMismatch"
+    },
+    "boundary_labels": [
+      "demo-server 是本地 stdlib 实现",
+      "serverInfo 是自报身份，不能用于安全决策",
+      "MCP 标准化通信，不决定模型调哪个工具"
+    ],
+    "notes": [
+      "The demo proves message round-trips, not that real tools, data sources, or a model are connected.",
+      "The demo uses an in-memory transport; HTTP headers and error paths still need separate verification.",
+      "serverInfo is self-reported identity and must not be used for security decisions.",
+      "MCP standardizes communication and does not decide which tool the model calls.",
+      "delete_user's destructive marker is a hint, not an approval mechanism."
+    ],
+    "meta_keys": [
+      "io.modelcontextprotocol/protocolVersion",
+      "io.modelcontextprotocol/clientCapabilities",
+      "io.modelcontextprotocol/clientInfo"
+    ],
+    "title_duration_seconds": 3.3
+  },
+  "timeline": {
+    "title_duration": 3.3,
+    "total_duration": 215.123,
+    "cue_count": 39,
+    "caption_offset": 3.2,
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 55.41,
+        "first_cue": 1,
+        "last_cue": 11
+      },
+      {
+        "id": "act2",
+        "start": 58.71,
+        "duration": 44.109,
+        "first_cue": 12,
+        "last_cue": 19
+      },
+      {
+        "id": "act3",
+        "start": 102.819,
+        "duration": 63.924,
+        "first_cue": 20,
+        "last_cue": 30
+      },
+      {
+        "id": "act4",
+        "start": 166.743,
+        "duration": 48.38,
+        "first_cue": 31,
+        "last_cue": 39
+      }
+    ],
+    "voice": {
+      "path": "assets/voice.wav",
+      "sha256": "691c547e1694508fdcca87d37d3bcedb04e31f5961c5dfbe1eb3e88111d8ce37",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+15%",
+      "synthesis": "Final selected single-pass Edge TTS output; initial truncated attempt discarded; 3.2 s silent prefix",
+      "duration": 215.144
+    }
+  },
+  "delivery": {
+    "master": "video-productions/output/11-14_OpenMotion_v1.mp4",
+    "master_sha256": "9b9f8061cbd526121ad14679e36a86264c8cc20835097166a05f38c111c5cb79",
+    "master_bytes": 8790857,
+    "captioned": "video-productions/output/11-14_OpenMotion_subtitled.mp4",
+    "captioned_sha256": "1e1a6f7fcf81115ae8fde304d7312c18476036e98bc7fcd4bebb64892cc66f0b",
+    "captioned_bytes": 8622258,
+    "voice_sha256": "691c547e1694508fdcca87d37d3bcedb04e31f5961c5dfbe1eb3e88111d8ce37",
+    "duration_seconds": 215.133333,
+    "frames": 6454,
+    "authored_duration_seconds": 215.123,
+    "voice_duration_seconds": 215.144,
+    "duration_drift_seconds": 0.010333,
+    "integrated_lufs": -18.5,
+    "true_peak_dbtp": -4.0,
+    "loudness_range_lu": 2.1,
+    "first_speech_seconds": 3.358437,
+    "subtitle_streams": 0,
+    "render_job_id": "06164231-8cc8-47e9-94ef-58558cd39082"
+  },
+  "checks": {
+    "hyperframes": {
+      "report": "video-productions/11-14_MCP/.hyperframes/artifacts/checks/2f4c1e7a-b6d8-4fb9-8196-c26807750c3c.json",
+      "sha256": "2165c0d94903dd1781279e2b9ba3663aab1645d946eb54a4acd7feb6ca5592bc",
+      "ok": true,
+      "browser_skipped": false,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "runtime_errors": 0,
+      "layout_errors": 0,
+      "contrast_checks": 80,
+      "contrast_passed": 80,
+      "craft_warnings": 37,
+      "craft_warning_codes": {
+        "dead_stretch": 32,
+        "text_below_floor": 5
+      },
+      "motion_enabled": false,
+      "motion_samples": 0,
+      "motion_note": "Motion analysis is disabled; zero findings are not evidence that motion was checked.",
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "note": "Motion analysis is disabled; zero findings are not evidence that motion was checked."
+      }
+    },
+    "media_verification": "video-productions/handoff/11-14/media-verification.json",
+    "full_decode_master": true,
+    "full_decode_captioned": true,
+    "audio_correlation_ok": true,
+    "contact_sheet_exact_tiles": true,
+    "automated_frame_inspection": "Title, act midpoint snapshots, hook bridge across 3.15-3.85 s, full namespaced _meta keys, 16-frame master contact sheet, 12-frame subtitle contact sheet, Xiaohongshu cover, and five mobile crops inspected by the agent; not human review",
+    "hook_start_visibility": {
+      "method": "Count pixels with RGB luminance below 128 in the 608x150 hook region at x=656, y=180 on exact master frames",
+      "samples": [
+        {
+          "global_seconds": 3.15,
+          "dark_pixels": 9101
+        },
+        {
+          "global_seconds": 3.25,
+          "dark_pixels": 9101
+        },
+        {
+          "global_seconds": 3.3,
+          "dark_pixels": 9101
+        },
+        {
+          "global_seconds": 3.5,
+          "dark_pixels": 9101
+        },
+        {
+          "global_seconds": 3.85,
+          "dark_pixels": 9101
+        }
+      ],
+      "ok": true,
+      "human_review": false
+    },
+    "inherited_layout_notes": [
+      "The .kicker labels at left:100px sit outside the primary 656..1264 column by design; they are inherited secondary labels and were not moved.",
+      "The five text_below_floor warnings are inherited 17-19 px auxiliary labels (title node caption, matrix header, act2 key-prefix note, act3 self-reported-name caption, act4 header key), not required facts.",
+      "White caption fill with a dark outline is unchanged; caption contrast is deferred as the established series-wide style decision."
+    ]
+  },
+  "tests": {
+    "episode": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1114.py -v",
+      "result": "21/21 pass"
+    },
+    "shared_subtitles": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "result": "32/32 pass"
+    },
+    "shared_contact_sheet": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "result": "4/4 pass"
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "result": "pass"
+    }
+  },
+  "warnings": [
+    "37 non-blocking HyperFrames craft warnings: 32 dead_stretch and 5 text_below_floor.",
+    "The five text_below_floor findings are inherited 17-19 px auxiliary labels, not required facts.",
+    "The .kicker at left:100px is an inherited secondary label outside the primary column; it was not moved.",
+    "HyperFrames motion analysis is disabled (samples=0); zero motion findings are not evidence that motion was checked.",
+    "White caption fill with a dark outline is unchanged; caption contrast is deferred as a series-wide style decision.",
+    "Full playback, listening, and complete mobile-crop human review remain open.",
+    "libass resolved PingFang SC from local system fonts; another machine may produce different caption metrics unless a CJK font is bundled."
+  ],
+  "versions": {
+    "hyperframes": "0.9.106",
+    "ffmpeg": "ffmpeg version 9.0.2-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "python": "3.14.6",
+    "tts_voice": "zh-CN-XiaoxiaoNeural",
+    "tts_rate": "+15%"
+  },
+  "artifacts": {
+    ".superpowers/sdd/2026-12-02-phase-11-11-17-openmotion/task-4-report.md": "46cc804104eadea30c2449d438c5c85fdd1b33d836e8ed921855eb105b410b2e",
+    "video-productions/11-14_MCP/assets/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+    "video-productions/11-14_MCP/compositions/act1.html": "632e5cedb5be1bd1dfd667331b78b06a5aa8e511c56e978fc797f827a1534b82",
+    "video-productions/11-14_MCP/compositions/act2.html": "1f2c02f0ccc82611b34b1328c436f3bf4a133feef8eaa01955b1d24744a842ae",
+    "video-productions/11-14_MCP/compositions/act3.html": "e426a645f37673290b08aae2c850c566ba266c9e5059132e3e0d0ca3e4678090",
+    "video-productions/11-14_MCP/compositions/act4.html": "79d4072b8965b6ac994505e94cdfe684d016e1556e5a82a311ac20b9d14ea94e",
+    "video-productions/11-14_MCP/compositions/title.html": "fca6f96ad4b40a723b1ff8a13f766c140c2c1ffb1935056c3603bebe9a33b7a1",
+    "video-productions/11-14_MCP/hyperframes.json": "e246f6b9fce32c6fcb0cff56198e5fe5105b1c2c4e138254732b6eb21ef37c7e",
+    "video-productions/11-14_MCP/index.html": "9ea1476e6dc1cc520ca1e6e52ba919c6c4b2bc7879549d992de5b73a5cc272ea",
+    "video-productions/handoff/11-14/contact-sheet.png": "d9e1b17bff69c4850907dfd426e3669c43568b3302dc6a2bd4505bf50cd799eb",
+    "video-productions/handoff/11-14/cover.png": "05e6c54d93a3dd819355b670f4e8e57daf02f2860f38c364771782f469c3c420",
+    "video-productions/handoff/11-14/demo-output.txt": "315ac4e54b2aa753337a295e5ce6938a82e96f037e2e4c4cd008713f9a51ef34",
+    "video-productions/handoff/11-14/media-verification.json": "928cd1191960af4bbc459704c87ed30e86be0a8f460dd6d13c1a368138156521",
+    "video-productions/handoff/11-14/mobile-cta.png": "34ca453a75fe07c845c0b6823fa4110b6199375f545031e42a1fb5486d065928",
+    "video-productions/handoff/11-14/mobile-demo.png": "085a22d5c2665b0a0308cb0cc6b54b62e76392fdfdfcb2f1b4756a56e7b9bc8e",
+    "video-productions/handoff/11-14/mobile-hook.png": "fc6381314fe30ecf83691f7a3d54cc60a4f8583970b697dc69b3b4c3e83b5460",
+    "video-productions/handoff/11-14/mobile-primitives.png": "3263ef49ed4c6a071c566fadcbc899ad7d9f5dddb1d2db3cb4989d5dc269ccd6",
+    "video-productions/handoff/11-14/mobile-stateless.png": "d54756b44786254ad60d5448dea3950268decb4c79224f402c4fe4d81e229567",
+    "video-productions/handoff/11-14/narration-source.vtt": "b58c17cc0dc765e331a9afc234004e5621883297189cf34bec96f98b81c7d873",
+    "video-productions/handoff/11-14/narration.ass": "f8aa41fc6738e13bc28fab8fc768550b4b1872e7e7467b4d3d5fde4b260a4f48",
+    "video-productions/handoff/11-14/narration.txt": "444684d44a7db8b114c83caf6dd836be032c0a1b8e55a20cb20ea32e3b280a7f",
+    "video-productions/handoff/11-14/narration.vtt": "0ef890cf77d6fac8df9e1d3aefe3e91f54b0490e6bac1110e90f201b755f09e5",
+    "video-productions/handoff/11-14/subtitle-contact.png": "4531edf4f45f1c1513b0c3cb9f8cd878f38962686ad3b67df89a990f2f9f90d1",
+    "video-productions/handoff/11-14/timeline.json": "b77287813e00cf53e86180f7c6e2edc8db193fbbc0b20ac062cef9d3fbe976db",
+    "video-productions/handoff/11-14/xiaohongshu-cover.png": "e9004aaac33b57b45328af4e92637dfc42c9661f35c18f8ddef6a8f2f9bee0a2",
+    "video-productions/handoff/11-14-openmotion.md": "bb4fc46750c6d255b67273226ce0be816f33ba9dcb04259509978c17b1fb2655",
+    "video-productions/tools/test_openmotion_1114.py": "d4889d4a74fc8f1e920a6cd2bd013b71bb96c78caaae29360225c8acc8b807d7"
+  },
+  "review_fix_rounds": [
+    {
+      "finding": "Continuation audit after the interrupted provider-429 session",
+      "fixes": [
+        "Verified the existing master, captioned delivery, voice WAV, and captions without re-rendering; current composition hashes match the rendered video-state hashes.",
+        "Regenerated the subtitle contact sheet from 16 frames at 1920x1080 to 12 frames at 1920x810 to match the series contract and the episode test.",
+        "Recaptured the mobile demo crop at 138 s so {\"sum\": 42} is fully revealed instead of mid-fade at 136 s.",
+        "Aligned the transport-boundary test assertion from 单独验证 to the delivered screen wording 另行验证; the required boundary labels were unchanged.",
+        "Re-ran the HyperFrames check result verification against the report that postdates the last composition edit."
+      ]
+    },
+    {
+      "finding": "Review round 1: 2 Important + 4 Minor",
+      "important_fixes": [
+        "act2 now shows the full namespaced _meta keys io.modelcontextprotocol/protocolVersion, io.modelcontextprotocol/clientCapabilities, and io.modelcontextprotocol/clientInfo; the two long keys wrap at the namespace slash and the episode test asserts all three full keys.",
+        "The title host and title composition now run to 3.3 s to match act1's 3.300 s start, so the hook remains visible continuously; hook samples at 3.15, 3.25, 3.3, 3.5, and 3.85 s all measure 9,101 dark pixels."
+      ],
+      "minor_fixes": [
+        "act3 screen wording returned to 单独验证 to match narration line 30; no TTS change.",
+        "Documented the left:100px .kicker as an inherited secondary label outside the primary column.",
+        "Documented the five text_below_floor warnings as inherited 17-19 px auxiliary labels.",
+        "Deferred caption white-fill contrast as the established series-wide style decision."
+      ],
+      "rebuild": "Both MP4s re-rendered and re-captioned; cover, Xiaohongshu cover, contact sheets, and five mobile crops regenerated.",
+      "tests_added": [
+        "act2 full namespaced key assertions in test_live_demo_output_matches_on_screen_facts",
+        "title host duration 3.3 assertion in test_measured_timeline_matches_root_compositions_and_wav"
+      ],
+      "render_job_id": "06164231-8cc8-47e9-94ef-58558cd39082",
+      "human_review": false
+    }
+  ],
+  "human_review": false,
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-04 23:21 +08:00",
+    "title": "接十个工具，还要写十套胶水？",
+    "body_characters": 572,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#MCP",
+      "#深度学习",
+      "#Agent",
+      "#工具调用"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verified_in": "creator.xiaohongshu.com note-manager, 已发布 list",
+    "metrics_at_verification": {
+      "views": 142,
+      "comments": 0,
+      "likes": 4,
+      "favorites": 4,
+      "shares": 1
+    },
+    "review_state_at_verification": "已发布",
+    "method": "Creator web UI (publish/publish?target=video) driven in the user's Chrome session",
+    "verification": "publish/success URL reached; title present in the note-manager 已发布 list"
+  }
+}

@@ -1,0 +1,81 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="45.978">
+    <div class="kicker">04 · 安全与恢复</div>
+
+    <div id="a94-blocked" class="card blocked-card">
+      <div class="label">演示拦下的三类操作</div>
+      <div id="a94-path" class="block-row"><b>read_file("../../etc/passwd")</b><span>FORBIDDEN · 路径穿越</span></div>
+      <div id="a94-import" class="block-row"><b>run_code("import os; ...")</b><span>SECURITY_VIOLATION</span></div>
+      <div id="a94-dunder" class="block-row"><b>calculator("__import__('os')...")</b><span>拒绝字符</span></div>
+      <div id="a94-ast" class="ast-label">静态 AST 检查是教学过滤，不是沙箱</div>
+      <div id="a94-prod" class="prod-note">生产环境要把不可信代码放进独立进程或容器</div>
+    </div>
+
+    <div id="a94-errors" class="card errors-card">
+      <div class="label">错误也是工具结果</div>
+      <div class="error-json">{"error": true,<br>"code": "CITY_NOT_FOUND",<br>"message": "City 'Mars' not found."}</div>
+      <div id="a94-recover" class="recover-label">结构化错误让模型自我修正</div>
+      <div class="recover-note">模型读到错误，改参数再试</div>
+    </div>
+
+    <div id="a94-rules" class="card rules-card">
+      <div class="label">课程的护栏 · 五条</div>
+      <div class="rule-row"><b>1</b><span>参数化操作，不拼原始 SQL</span></div>
+      <div class="rule-row"><b>2</b><span>函数白名单，只暴露必需的</span></div>
+      <div class="rule-row"><b>3</b><span>参数校验，类型、枚举、必填</span></div>
+      <div class="rule-row"><b>4</b><span>净化工具结果，过滤敏感数据</span></div>
+      <div class="rule-row"><b>5</b><span>调用预算，打断无限循环</span></div>
+    </div>
+
+    <div id="a94-cta" class="cta">你的 agent 最该先加哪道护栏：<br>白名单、参数校验，还是限流？<span>评论区选一个。</span></div>
+    <div id="a94-next" class="sub">下期：评估与回归门禁</div>
+    <div class="fade" id="a94-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .blocked-card { top: 70px; height: 640px; }
+    .block-row { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; padding: 15px 18px; border: 2px solid #dc3c3d; border-radius: 12px; background: #fff4f4; opacity: 0; }
+    .block-row b { font-family: "JetBrains Mono", monospace; font-size: 18px; line-height: 1.35; color: #191919; }
+    .block-row span { font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: #b42318; }
+    .ast-label { max-width: 536px; margin: 24px auto 0; text-align: center; font-size: 25px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .prod-note { margin-top: 16px; text-align: center; font-size: 22px; line-height: 1.4; color: #555555; opacity: 0; }
+    .errors-card { top: 110px; height: 560px; }
+    .error-json { margin-top: 16px; padding: 26px 28px; border: 3px solid #f47230; border-radius: 14px; background: #fff8e8; font-family: "JetBrains Mono", monospace; font-size: 22px; line-height: 1.55; color: #7a3b00; }
+    .recover-label { max-width: 536px; margin: 30px auto 0; text-align: center; font-size: 27px; line-height: 1.4; font-weight: 800; color: #006c10; opacity: 0; }
+    .recover-note { margin-top: 16px; text-align: center; font-size: 23px; color: #555555; }
+    .rules-card { top: 70px; height: 650px; }
+    .rule-row { display: flex; align-items: center; gap: 18px; margin-top: 15px; padding: 18px 20px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; }
+    .rule-row b { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #2E9E4F; color: #ffffff; font-family: "JetBrains Mono", monospace; font-size: 21px; }
+    .rule-row span { font-size: 22px; line-height: 1.4; font-weight: 600; }
+    .cta { position: absolute; left: 656px; top: 420px; width: 608px; text-align: center; font-size: 34px; line-height: 1.4; font-weight: 800; opacity: 0; z-index: 20; }
+    .cta span { display: block; margin-top: 16px; font-size: 35px; line-height: 1.35; color: #1757ac; }
+    .sub { position: absolute; left: 656px; top: 720px; width: 608px; text-align: center; font-size: 27px; line-height: 1.5; font-weight: 700; color: #006c10; opacity: 0; z-index: 20; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a94-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a94-blocked", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.fromTo("#a94-path", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 2.6);
+      tl.fromTo("#a94-import", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 7.1);
+      tl.fromTo("#a94-dunder", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 11.7);
+      tl.fromTo("#a94-ast", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 16.7);
+      tl.fromTo("#a94-prod", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 20.6);
+      tl.to("#a94-blocked", { opacity: 0, duration: 0.3 }, 24.6);
+      tl.fromTo("#a94-errors", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 24.9);
+      tl.fromTo("#a94-recover", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 29.0);
+      tl.to("#a94-errors", { opacity: 0, duration: 0.3 }, 31.5);
+      tl.fromTo("#a94-rules", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 31.8);
+      tl.to("#a94-rules", { opacity: 0, duration: 0.3 }, 38.9);
+      tl.fromTo("#a94-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 39.1);
+      tl.fromTo("#a94-next", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 44.4);
+      tl.to("#a94-cta, #a94-next", { opacity: 0, duration: 0.3 }, 45.4);
+      tl.to("#a94-fade", { opacity: 1, duration: 0.25 }, 45.4);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

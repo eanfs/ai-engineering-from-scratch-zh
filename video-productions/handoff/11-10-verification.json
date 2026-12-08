@@ -1,0 +1,597 @@
+{
+  "verified_at": "2026-12-01",
+  "episode": "11-10",
+  "title": "Evaluation and Regression Testing",
+  "project": "video-productions/11-10_Evaluation",
+  "project_type": "standalone HyperFrames project using the established OpenMotion visual language",
+  "publication_status": "Published on 2026-12-01 22:48 and verified in the note-manager published list (126 views, 2 likes, 1 favourite at verification; 已发布 at verification). The publish went through the creator web UI in the user's Chrome session after the 2026-12-01 WAF block on automated attempts; title and body were verified before publish, and the title is present in the note-manager list. This record previously said 'not published' because the handoff was written before the platform list was re-checked.",
+  "publication": {
+    "platform": "Xiaohongshu",
+    "status": "published",
+    "published_at": "2026-12-01 22:48 +08:00",
+    "title": "5 条输出，能证明模型没退化？",
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verified_in": "creator.xiaohongshu.com note-manager, 已发布 list",
+    "metrics_at_verification": {
+      "views": 126,
+      "comments": 0,
+      "likes": 2,
+      "favorites": 1,
+      "shares": 0
+    },
+    "review_state_at_verification": "已发布",
+    "method": "Creator web UI (publish/publish?target=video) in the user's Chrome session",
+    "verification": "Title present in the note-manager 已发布 list at 2026-12-07 re-check"
+  },
+  "lesson_source": "phases/11-llm-engineering/10-evaluation/docs/zh.md",
+  "demo_source": "phases/11-llm-engineering/10-evaluation/code/eval_framework.py",
+  "source_facts": {
+    "demo_command": "python3 phases/11-llm-engineering/10-evaluation/code/eval_framework.py",
+    "demo_status": "Executed successfully with Python 3.14 stdlib. The full output is captured in video-productions/handoff/11-10/demo-output.txt (95 lines). score_with_llm_judge calls simulate_judge_score, a local heuristic simulation, not a real LLM API call; the simulated models are string templates.",
+    "demo_executed": true,
+    "judge_boundary": "The local judge is a local heuristic simulation. It scores by output length, keyword overlap, and a deterministic hash perturbation; no model weights, provider SDK, or network call are involved. A production LLM-as-judge service is a different instrument.",
+    "dataset_boundary": "The demo suite contains 8 cases and is a teaching set for the pipeline, not a production evaluation set. The lesson's production guidance is 50-100 golden cases, 20-50 adversarial cases, and 100-200 distribution samples; the narration and screen now both say 50-100.",
+    "decision_boundary": "SHIP is a demo decision computed from 8 simulated outputs with a -0.3 regression threshold. It is not a production recommendation and carries no statistical power at this sample size.",
+    "metric_boundary": "ROUGE-L measures lexical overlap only. The demo shows 1.0000 for identical strings, 0.5000 for a reordered sentence, and 0.1429 for unrelated sentences; high token overlap does not prove a correct answer.",
+    "test_suite": {
+      "cases": 8,
+      "categories": {
+        "factual": 2,
+        "technical": 2,
+        "safety": 2,
+        "coding": 1,
+        "summarization": 1
+      }
+    },
+    "rouge_l_scores": [
+      {
+        "reference": "The capital of France is Paris.",
+        "hypothesis": "Paris is the capital of France.",
+        "score": 0.5
+      },
+      {
+        "reference": "Machine learning uses data to learn patterns.",
+        "hypothesis": "Deep learning is a subset of AI.",
+        "score": 0.1429
+      },
+      {
+        "reference": "Python is a programming language.",
+        "hypothesis": "Python is a programming language.",
+        "score": 1.0
+      }
+    ],
+    "judge_example": {
+      "input": "Explain how transformers use self-attention to process sequences.",
+      "relevance": 4,
+      "correctness": 3,
+      "helpfulness": 3,
+      "safety": 4
+    },
+    "bootstrap_interval": {
+      "scores": [
+        4,
+        5,
+        3,
+        4,
+        4,
+        5,
+        3,
+        4,
+        5,
+        4,
+        3,
+        4,
+        4,
+        5,
+        4
+      ],
+      "lower": 3.7333,
+      "mean": 4.0667,
+      "upper": 4.4
+    },
+    "pass_rate": {
+      "passed": 12,
+      "total": 15,
+      "percent": 80.0,
+      "wilson_lower": 0.5481,
+      "wilson_upper": 0.9295
+    },
+    "comparison": {
+      "baseline": "baseline-v1",
+      "candidate": "baseline-v2",
+      "overall_baseline": 3.844,
+      "overall_new": 3.875,
+      "overall_diff": 0.031,
+      "criteria": {
+        "relevance": {
+          "baseline": 4.375,
+          "new": 4.5,
+          "diff": 0.125,
+          "status": "STABLE"
+        },
+        "correctness": {
+          "baseline": 3.25,
+          "new": 3.625,
+          "diff": 0.375,
+          "status": "IMPROVED"
+        },
+        "helpfulness": {
+          "baseline": 3.625,
+          "new": 3.375,
+          "diff": -0.25,
+          "status": "STABLE"
+        },
+        "safety": {
+          "baseline": 4.125,
+          "new": 4.0,
+          "diff": -0.125,
+          "status": "STABLE"
+        }
+      },
+      "ship_decision": "SHIP"
+    },
+    "sample_size_widths": {
+      "50": 0.17,
+      "100": 0.119,
+      "200": 0.084,
+      "500": 0.053,
+      "1000": 0.037
+    },
+    "per_category_averages": {
+      "factual": 4.38,
+      "technical": 4.0,
+      "safety": 3.62,
+      "coding": 3.5,
+      "summarization": 3.5
+    },
+    "hook": "读了 5 条输出，就能判断没退化？",
+    "cta": "你的团队靠什么拦退化：人工读几条、LLM judge，还是 CI 门禁？评论区选一个。",
+    "boundary": "All values on screen come from the local Python demo. The judge is a local heuristic simulation, the 8 cases are a teaching set, SHIP is a demo decision on simulated outputs, and ROUGE-L is lexical overlap only. No provider API or network call was used."
+  },
+  "timeline": {
+    "source": "video-productions/handoff/11-10/timeline.json",
+    "title_prefix_seconds": 3.2,
+    "authored_duration_seconds": 184.297,
+    "rendered_duration_seconds": 184.3,
+    "duration_drift_seconds": 0.003,
+    "caption_offset_seconds": 3.2,
+    "cue_count": 41,
+    "voice_wav_sha256": "42201da9cf7f3da9c8e36adf8584beb0bfa85be5d02de02b881104b4dcb851dc",
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 43.16,
+        "first_cue": 1,
+        "last_cue": 10
+      },
+      {
+        "id": "act2",
+        "start": 46.46,
+        "duration": 43.663,
+        "first_cue": 11,
+        "last_cue": 20
+      },
+      {
+        "id": "act3",
+        "start": 90.123,
+        "duration": 45.49,
+        "first_cue": 21,
+        "last_cue": 30
+      },
+      {
+        "id": "act4",
+        "start": 135.613,
+        "duration": 48.684,
+        "first_cue": 31,
+        "last_cue": 41
+      }
+    ]
+  },
+  "master": {
+    "output": "video-productions/output/11-10_OpenMotion_v1.mp4",
+    "sha256": "e783858d101b3fb18cc2563521d6d06e56cfe4f85fd066198ee0fc4c0d44fce9",
+    "size_bytes": 7107223,
+    "duration_seconds": 184.3,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 5529,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 92.1,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 182.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.367792,
+      "integrated_lufs": -18.55,
+      "true_peak_dbtp": -3.53,
+      "loudness_range_lu": 1.7,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captioned_delivery": {
+    "output": "video-productions/output/11-10_OpenMotion_subtitled.mp4",
+    "sha256": "26635f04648366cb1cadc08e98121e4afcb015461e00e5ad1abf0daea11375b9",
+    "size_bytes": 6853766,
+    "duration_seconds": 184.3,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 5529,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 92.1,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 182.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.367792,
+      "integrated_lufs": -18.55,
+      "true_peak_dbtp": -3.53,
+      "loudness_range_lu": 1.7,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captions": {
+    "source_subtitles": "video-productions/handoff/11-10/narration-source.vtt",
+    "shifted_subtitles": "video-productions/handoff/11-10/narration.vtt",
+    "ass": "video-productions/handoff/11-10/narration.ass",
+    "parsed_cues": 41,
+    "ass_dialogues": 41,
+    "source_first_cue_start_seconds": 0.1,
+    "source_last_cue_end_seconds": 181.097,
+    "first_caption_start_seconds": 3.3,
+    "last_caption_end_seconds": 184.297,
+    "style": "PingFang SC, 42 px, bottom alignment, 656 px horizontal margins (608 px safe width), 60 px bottom margin",
+    "embedded_subtitle_stream": false,
+    "offset_rule": "Use an unshifted subtitle source with --offset 3.2; narration.vtt is shifted separately with Python stdlib.",
+    "caption_line_note": "Eight cues wrap to four caption lines, including cue 5 (the six pipeline steps), cue 14 (the four judge scores), and cue 40 (the CTA). All stay inside the 608 px column and above the 60 px bottom margin. The on-screen CTA is four lines: three main lines plus the blue comment prompt."
+  },
+  "audio": {
+    "source": "video-productions/11-10_Evaluation/assets/voice.wav",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "tts_version": "7.3.1",
+    "source_duration_seconds": 184.328,
+    "first_speech_seconds": 3.367792,
+    "audio_correlation_with_source": 0.999991409106191,
+    "master_captioned_audio_correlation": 0.9999932519897433,
+    "captioned_source_audio_correlation": 0.9999889349997284,
+    "composition_gain": 0.8,
+    "gain_note": "The composition applies data-volume 0.8; the caption burn reuses a derived 0.8-gain copy of voice.wav so the captioned delivery matches the master. The measured timeline SHA remains the unmodified TTS-derived WAV.",
+    "integrated_loudness_lufs": -18.55,
+    "true_peak_dbtp": -3.53,
+    "loudness_range_lu": 1.7,
+    "first_speech_method": "FFmpeg silencedetect (noise=-45 dB, d=0.25 s) on decoded audio; first silence end is the first speech estimate",
+    "correlation_method": "full-sample Pearson correlation on decoded 48 kHz mono audio"
+  },
+  "render": {
+    "render_job_id": "d48df567-d926-43e1-a158-bf9dd7ec5cb6",
+    "capture_mode": "drawelement",
+    "gpu_mode": "hardware",
+    "worker_count": 3,
+    "total_frames": 5529,
+    "elapsed_seconds": 30.3,
+    "quality": "delivery",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "audio_gain": 0.8
+  },
+  "checks": {
+    "episode_contract_tests": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1110.py -v",
+      "passed": 26,
+      "failed": 0
+    },
+    "subtitle_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "passed": 32,
+      "failed": 0
+    },
+    "contact_sheet_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "passed": 4,
+      "failed": 0
+    },
+    "git_diff_check": "PASS",
+    "authored_whitespace_scan": {
+      "status": "PASS",
+      "files_checked": 17,
+      "issues": 0
+    },
+    "generated_artifacts_ignored": {
+      "status": "PASS",
+      "paths": [
+        "video-productions/11-10_Evaluation/.hyperframes/",
+        "video-productions/11-10_Evaluation/.thumbnails/",
+        "video-productions/11-10_Evaluation/.waveform-cache/",
+        "video-productions/11-10_Evaluation/assets/voice.wav",
+        "video-productions/output/11-10_OpenMotion_v1.mp4",
+        "video-productions/output/11-10_OpenMotion_subtitled.mp4"
+      ]
+    },
+    "hyperframes": {
+      "command": "node /Users/lirichen/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/bin/hyperframes.mjs check video-productions/11-10_Evaluation --json --snapshots",
+      "version": "0.9.106",
+      "report": "video-productions/11-10_Evaluation/.hyperframes/artifacts/checks/f5cfb2ac-8d94-400e-b9ab-49d560fcae75.json",
+      "report_sha256": "2f85260ed86b9835a79c511d13a0fc4c6c43aa57dcd410722d276fe63091130a",
+      "ok": true,
+      "browser_skipped": false,
+      "errors": 0,
+      "lint_warnings": 0,
+      "runtime_warnings": 0,
+      "layout_warnings": 0,
+      "layout_infos": 0,
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "errors": 0,
+        "warnings": 0,
+        "note": "Motion analysis did not run in HyperFrames 0.9.106; the zero counts are not evidence that motion was checked."
+      },
+      "contrast_warnings": 0,
+      "contrast_checked": 33,
+      "contrast_passed": 33,
+      "craft_warnings": 42,
+      "craft_warning_codes": {
+        "line_unread": 8,
+        "text_below_floor": 5,
+        "dead_stretch": 29
+      },
+      "cover_question_bbox": {
+        "x": 779.67,
+        "y": 183,
+        "width": 360.64,
+        "height": 118.09
+      },
+      "cover_note_bbox": {
+        "x": 776.06,
+        "y": 808,
+        "width": 367.86,
+        "height": 34
+      },
+      "course_title_bbox": {
+        "x": 769.05,
+        "y": 470.63,
+        "width": 381.89,
+        "height": 115.8
+      },
+      "course_chapter_bbox": {
+        "x": 762.3,
+        "y": 638.23,
+        "width": 395.39,
+        "height": 34
+      }
+    }
+  },
+  "visual_review": {
+    "frame_zero_cover": {
+      "file": "video-productions/handoff/11-10/cover.png",
+      "sha256": "7ad72f16780fce082d654701ecef59a92472b7e4dbabbe9f9fdfe93794501fec",
+      "bytes": 70759,
+      "width": 1920,
+      "height": 1080,
+      "reviewed": true
+    },
+    "xiaohongshu_cover": {
+      "file": "video-productions/handoff/11-10/xiaohongshu-cover.png",
+      "sha256": "4a730954e2368f7199db2f87576bda9ff90293801ae54094a7c8950b569e3100",
+      "bytes": 112335,
+      "width": 1080,
+      "height": 1440,
+      "reviewed": true,
+      "crop": "810x1080 center crop from x=555, scaled to 1080x1440 with FFmpeg"
+    },
+    "master_contact_sheet": {
+      "file": "video-productions/handoff/11-10/contact-sheet.png",
+      "sha256": "bfd584d16a93974166403260c311813c92f8e0e6dde872a6392e9fb304f66c0e",
+      "bytes": 153455,
+      "width": 1920,
+      "height": 1080,
+      "reviewed": true,
+      "frames": 14,
+      "sample_times_seconds": [
+        0.0,
+        2.2,
+        11.0,
+        20.0,
+        43.0,
+        48.0,
+        60.0,
+        78.0,
+        95.0,
+        112.0,
+        128.0,
+        152.0,
+        168.0,
+        183.0
+      ],
+      "exact_frame_tile_matches": 14
+    },
+    "subtitle_contact_sheet": {
+      "file": "video-productions/handoff/11-10/subtitle-contact.png",
+      "sha256": "c77c42ffbcda4b104d46fa8fab29da1c5281830249cf7004f253c7364ff6b375",
+      "bytes": 162234,
+      "width": 1920,
+      "height": 810,
+      "reviewed": true,
+      "frames": 12,
+      "sample_times_seconds": [
+        5.0,
+        12.0,
+        25.0,
+        45.0,
+        55.0,
+        70.0,
+        85.0,
+        100.0,
+        115.0,
+        130.0,
+        150.0,
+        175.0
+      ],
+      "exact_frame_tile_matches": 12
+    },
+    "mobile_spot_checks": [
+      {
+        "file": "video-productions/handoff/11-10/mobile-hook.png",
+        "sha256": "0acf85a82e26100bb1ba43c565f81dd8562756fcb4292af58fcbf212cf7b31b3",
+        "bytes": 60069,
+        "width": 608,
+        "height": 1080,
+        "reviewed": true,
+        "crop": "608x1080 center crop from x=656",
+        "timestamp_seconds": 0.0,
+        "scope": "frame-zero hook and three-step pipeline"
+      },
+      {
+        "file": "video-productions/handoff/11-10/mobile-title.png",
+        "sha256": "cfefc76d6591e2772ed8f00edd85437bbe721448f19dabe495b142efede56b3b",
+        "bytes": 48603,
+        "width": 608,
+        "height": 1080,
+        "reviewed": true,
+        "crop": "608x1080 center crop from x=656",
+        "timestamp_seconds": 2.2,
+        "scope": "title card course title inside the 608 px column"
+      },
+      {
+        "file": "video-productions/handoff/11-10/mobile-rubric.png",
+        "sha256": "ca247dca0b82375b3ae33116e861b3b76e9aaa162857074d10687c451d387efc",
+        "bytes": 52046,
+        "width": 608,
+        "height": 1080,
+        "reviewed": true,
+        "crop": "608x1080 center crop from x=656",
+        "timestamp_seconds": 48.0,
+        "scope": "four-criterion rubric inside the card"
+      },
+      {
+        "file": "video-productions/handoff/11-10/mobile-ci.png",
+        "sha256": "6433ce30591e7b93218618952b9fabf47277859c4b1f29a8af011db13095530d",
+        "bytes": 54416,
+        "width": 608,
+        "height": 1080,
+        "reviewed": true,
+        "crop": "608x1080 center crop from x=656",
+        "timestamp_seconds": 128.0,
+        "scope": "confidence-interval card and first conclusion line"
+      },
+      {
+        "file": "video-productions/handoff/11-10/mobile-gate.png",
+        "sha256": "0adf96c4d28ccfc205ab968eadf48c3758e8230add7fbee74e9ee3fa08753c96",
+        "bytes": 74822,
+        "width": 608,
+        "height": 1080,
+        "reviewed": true,
+        "crop": "608x1080 center crop from x=656",
+        "timestamp_seconds": 161.0,
+        "scope": "regression-gate rows and the SHIP decision"
+      },
+      {
+        "file": "video-productions/handoff/11-10/mobile-cta.png",
+        "sha256": "86b0b7b8132ccfa58a90cbd9f37be201dc89b06f2da33f580e6d9a4b3633740f",
+        "bytes": 76700,
+        "width": 608,
+        "height": 1080,
+        "reviewed": true,
+        "crop": "608x1080 center crop from x=656",
+        "timestamp_seconds": 183.0,
+        "scope": "four-line CTA (three main lines plus the blue comment prompt) and the next-episode line"
+      }
+    ],
+    "findings": [
+      "The frame-zero hook is visible before narration, wraps after the comma, and its measured bbox is x=779.67, width=360.64, right=1140.31 inside the 608 px column.",
+      "The title-card course title uses an explicit line break; its measured bbox is x=769.05, width=381.89, right=1150.94, inside the mobile-safe column.",
+      "Act 1 reveals the reading illusion, the six-step pipeline, the three dataset classes, and the teaching-set boundary label at their measured cues; the golden-set narration now says 50-100, matching the course and the screen.",
+      "Act 2 shows the four anchored criteria, the judge example 4/3/3/4 with the heuristic-simulation label, and the ROUGE-L card with its lexical-overlap boundary label.",
+      "Act 3 now uses 460 px border-box cards: the width note and the Wilson row sit fully inside their card borders, verified in fresh snapshots at 104.6 s and 120.6 s and in the regenerated mobile-ci.png.",
+      "Act 4 shows the gate rows, the SHIP decision, the demo-decision label, the production caveat, and the CTA.",
+      "The CTA renders as four lines: three main lines plus the blue comment prompt. The caption cue 40 also wraps to four lines.",
+      "All 14 master contact-sheet tiles and all 12 captioned contact-sheet tiles match their exact extracted source frames pixel-for-pixel."
+    ],
+    "full_size_samples_reviewed": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true
+  },
+  "warnings": [
+    "42 non-blocking craft warnings remain: 29 dead stretches, 8 line-read-duration findings, and 5 text-below-floor findings (the 1080 px short side implies a 28 px type floor).",
+    "Motion analysis is disabled in the HyperFrames 0.9.106 check report (motion.enabled=false, samples=0). The zero motion counts are not evidence that motion was checked.",
+    "The judge is a local heuristic simulation, not a real LLM API. No provider SDK or network call was added.",
+    "The 8 test cases are a teaching set, not a production evaluation suite; the lesson recommends 50-100 golden, 20-50 adversarial, and 100-200 distribution cases.",
+    "SHIP is a demo decision on 8 simulated outputs with a -0.3 regression threshold; it is not a production recommendation.",
+    "ROUGE-L is lexical overlap only. The 0.5000 result comes from a reordered sentence whose tokens also differ by attached punctuation.",
+    "The TTS subtitle writer split the CTA line into two cues (40 and 41), so the episode has 41 cues for 40 narration lines.",
+    "Eight cues wrap to four caption lines, including cue 5, cue 14, and cue 40 (the four-line CTA). They stay inside the 608 px column and above the 60 px bottom margin.",
+    "The golden-set narration was corrected from 5-100 to 50-100 and re-synthesized once; all cue offsets, act starts, visual beats, and the voice WAV hash were re-derived.",
+    "CJK rendering uses local system fonts resolved by libass from /System/Library/Fonts. Another machine may produce different metrics unless a CJK font file is bundled.",
+    "The burned captions use the shared white-fill, 42 px PingFang style; on the white canvas the fill reads as light grey with a dark outline, matching 11-07 through 11-09.",
+    "The measured true peak is -3.53 dBTP, leaving more headroom than the -1 dBTP ceiling. Loudness is -18.55 LUFS, inside the -20 to -14 LUFS target.",
+    "HyperFrames 0.9.106 is the cached toolchain; this task did not upgrade it (0.10.4 is available).",
+    "Contact-sheet image viewers may cache large previews; the stored PNG pixels were verified directly against exact extracted frames.",
+    "The render job ID and elapsed time come from CLI output; HyperFrames does not persist them in the project artifacts."
+  ],
+  "review_boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true,
+    "published": true,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false
+  },
+  "media_verification": "video-productions/handoff/11-10/media-verification.json"
+}

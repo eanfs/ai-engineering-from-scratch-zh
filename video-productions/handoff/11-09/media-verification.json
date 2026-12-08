@@ -1,0 +1,333 @@
+{
+  "master": {
+    "path": "video-productions/output/11-09_OpenMotion_v1.mp4",
+    "bytes": 6956337,
+    "sha256": "3c05ade56ffc38e5d566477f1200625035b5e0ebf001ef60e4190ca2c10439a9",
+    "duration_seconds": 168.3,
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "decoded_frames": 5049
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "first_speech_seconds": 3.357479,
+      "integrated_lufs": -18.63,
+      "loudness_range_lu": 2.0,
+      "true_peak_dbtp": -3.94,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    },
+    "subtitle_streams": 0,
+    "full_decode": {
+      "ok": true,
+      "returncode": 0,
+      "stderr": ""
+    },
+    "seek_checks": [
+      {
+        "time": 0.0,
+        "ok": true,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "time": 84.2,
+        "ok": true,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "time": 166.5,
+        "ok": true,
+        "returncode": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "captioned": {
+    "path": "video-productions/output/11-09_OpenMotion_subtitled.mp4",
+    "bytes": 6517733,
+    "sha256": "74608a2d8e7c9050cafa8c9839c0d4e5c73ee5c407feb44802f6373049d0f393",
+    "duration_seconds": 168.3,
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "decoded_frames": 5049
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "first_speech_seconds": 3.357479,
+      "integrated_lufs": -18.63,
+      "loudness_range_lu": 2.0,
+      "true_peak_dbtp": -3.94,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    },
+    "subtitle_streams": 0,
+    "full_decode": {
+      "ok": true,
+      "returncode": 0,
+      "stderr": ""
+    },
+    "seek_checks": [
+      {
+        "time": 0.0,
+        "ok": true,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "time": 84.2,
+        "ok": true,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "time": 166.5,
+        "ok": true,
+        "returncode": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "audio_correlation": {
+    "master_vs_captioned": 0.9999932302793629,
+    "master_vs_source_wav": 0.9999907572157545,
+    "captioned_vs_source_wav": 0.9999897629800055,
+    "ok": true
+  },
+  "audio_correlation_method": "full-sample Pearson correlation on decoded 48 kHz mono audio",
+  "first_speech_method": "FFmpeg silencedetect (noise=-45 dB, d=0.25 s) on decoded audio; first silence end is the first speech estimate",
+  "ffmpeg_version": "ffmpeg version 9.0.2-https://www.martin-riedl.de",
+  "ffprobe_version": "ffprobe version 8.1.1",
+  "duration_seconds": 168.3,
+  "master_captioned_duration_delta_seconds": 0.0,
+  "captions": {
+    "source_subtitles": "video-productions/handoff/11-09/narration-source.vtt",
+    "shifted_subtitles": "video-productions/handoff/11-09/narration.vtt",
+    "ass": "video-productions/handoff/11-09/narration.ass",
+    "source_cues": 40,
+    "shifted_cues": 40,
+    "ass_dialogues": 40,
+    "first_caption_start_seconds": 3.3,
+    "last_caption_end_seconds": 168.297,
+    "style": "PingFang SC, 42 px, bottom alignment, 656 px horizontal margins (608 px safe width), 60 px bottom margin",
+    "embedded_subtitle_stream": false,
+    "offset_rule": "Use an unshifted subtitle source with --offset 3.2; narration.vtt is shifted separately with Python stdlib.",
+    "longest_caption_note": "Cues 22 (calculator, get_weather, web_search, read_file, run_code) and 38 (the five guardrails) wrap to five lines inside the 608 px column; cue 22 sits below the tools card and above the 60 px bottom margin."
+  },
+  "visual_artifacts": {
+    "cover": {
+      "file": "video-productions/handoff/11-09/cover.png",
+      "sha256": "d235564e9e3ed0f29ded9f022f8f3144758b983bb625d6efab1169249bb19a4c",
+      "bytes": 70434,
+      "width": 1920,
+      "height": 1080
+    },
+    "xiaohongshu_cover": {
+      "file": "video-productions/handoff/11-09/xiaohongshu-cover.png",
+      "sha256": "0c12cb3d3041b77518ee8dfbd307098577a5bea795f6bf8bf8aac643089e4003",
+      "bytes": 113743,
+      "width": 1080,
+      "height": 1440,
+      "crop": "810x1080 center crop from x=555, scaled to 1080x1440 with FFmpeg"
+    },
+    "master_contact_sheet": {
+      "file": "video-productions/handoff/11-09/contact-sheet.png",
+      "sha256": "2802bf215999659a0a505d75054598841a027554b7bf3a490fa3d40917147932",
+      "bytes": 170803,
+      "width": 1920,
+      "height": 1080,
+      "frames": 14,
+      "sample_times_seconds": [
+        0.0,
+        2.2,
+        10.0,
+        30.0,
+        39.0,
+        50.0,
+        76.0,
+        90.0,
+        100.0,
+        119.5,
+        128.0,
+        145.5,
+        156.0,
+        165.0
+      ],
+      "exact_frame_tile_matches": 14
+    },
+    "subtitle_contact_sheet": {
+      "file": "video-productions/handoff/11-09/subtitle-contact.png",
+      "sha256": "fe2db60a4f648468b1921d99cc3f6b10590bc3e45b7f35cd1d58afa413d827ee",
+      "bytes": 163547,
+      "width": 1920,
+      "height": 810,
+      "frames": 12,
+      "sample_times_seconds": [
+        5.0,
+        12.0,
+        25.0,
+        45.0,
+        60.0,
+        76.0,
+        90.0,
+        105.0,
+        120.0,
+        135.0,
+        150.0,
+        165.0
+      ],
+      "exact_frame_tile_matches": 12
+    },
+    "mobile_spot_checks": [
+      {
+        "file": "video-productions/handoff/11-09/mobile-hook.png",
+        "sha256": "1715af61f6b87d6bd0aade91fa7eaf72f045198b045c051577904e079dd48851",
+        "bytes": 59558,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 0.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "frame-zero hook and three-node flow"
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-title.png",
+        "sha256": "5f8f6fcc60980351f038ab682446f54be0b32290e692d41a0b0b58d8e9c22671",
+        "bytes": 57390,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 2.2,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "title card course title inside the 608 px column"
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-loop.png",
+        "sha256": "37661543943a8ab44755ecc861cdcf31d7c2af7353cf5cf7e5f9c3ef8fe63590",
+        "bytes": 87584,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 35.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "five-step loop and declaration note"
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-validation.png",
+        "sha256": "c3a338382d487559fb8a28982299ee75a3fe1d94a8ad976c7d02f5a360c872b0",
+        "bytes": 93657,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 76.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "five validation outcomes and the summary label"
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-parallel.png",
+        "sha256": "885f8bffe00de04494675d6cf4fd31981fae0197d7341bd48de8cf2e9d2b2c75",
+        "bytes": 62971,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 119.5,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "two parallel weather calls and the zero-tool joke row"
+      },
+      {
+        "file": "video-productions/handoff/11-09/mobile-cta.png",
+        "sha256": "adda08bdb62af9072c5a8752b6aec02086acee542f7954f715a13cabc49869ee",
+        "bytes": 50001,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 165.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "three-line comment CTA on the master"
+      }
+    ]
+  },
+  "render": {
+    "render_job_id": "e7136d65-727a-4b76-9b3a-ad848ac0f5ef",
+    "capture_mode": "drawelement",
+    "gpu_mode": "hardware",
+    "worker_count": 3,
+    "total_frames": 5049,
+    "elapsed_seconds": 36.5,
+    "quality": "delivery",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "audio_gain": 0.8
+  },
+  "hyperframes_check": {
+    "cli": "/Users/lirichen/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/bin/hyperframes.mjs",
+    "version": "0.9.106",
+    "report": "video-productions/11-09_Function_Calling/.hyperframes/artifacts/checks/13a1c817-9363-47e7-a278-e5191dd26a5b.json",
+    "report_sha256": "fc9d3822105993adbcbff09f9bae6a64a72d7b6439c497b4b409a4f2de5f2aca",
+    "ok": true,
+    "browserSkipped": false,
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "runtime_errors": 0,
+    "runtime_warnings": 0,
+    "layout_errors": 0,
+    "layout_warnings": 0,
+    "layout_infos": 0,
+    "motion_enabled": false,
+    "motion_samples": 0,
+    "motion_errors": 0,
+    "motion_warnings": 0,
+    "contrast_errors": 0,
+    "contrast_warnings": 0,
+    "contrast_checked": 41,
+    "contrast_passed": 41,
+    "craft_warnings": 31,
+    "craft_warning_codes": {
+      "line_unread": 6,
+      "text_below_floor": 5,
+      "dead_stretch": 20
+    },
+    "cover_question_bbox": {
+      "x": 779.67,
+      "y": 183,
+      "width": 360.64,
+      "height": 118.09
+    },
+    "cover_note_bbox": {
+      "x": 735.83,
+      "y": 808,
+      "width": 448.33,
+      "height": 34
+    },
+    "course_title_bbox": {
+      "x": 765.53,
+      "y": 469.27,
+      "width": 388.94,
+      "height": 115.79
+    },
+    "course_chapter_bbox": {
+      "x": 759.31,
+      "y": 636.86,
+      "width": 401.36,
+      "height": 34
+    },
+    "motion_note": "Motion analysis did not run in HyperFrames 0.9.106; the zero counts are not evidence of motion quality."
+  },
+  "boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true,
+    "published": true
+  },
+  "timeline_rendered_duration_delta_seconds": 0.003
+}

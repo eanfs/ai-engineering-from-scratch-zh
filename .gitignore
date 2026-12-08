@@ -125,6 +125,9 @@ video-productions/*/assets/sound.wav
 video-productions/*/assets/voice.words.json
 video-productions/*/index-*.png
 video-productions/*/.om/
+video-productions/*/.hyperframes/
+video-productions/*/.thumbnails/
+video-productions/*/.waveform-cache/
 
 # 逐笔手绘任务目录：插图、画风快照与合同文件入库，配音、配乐、渲染中间件与成片不入库。
 video-productions/handdraw-jobs/*/work/
