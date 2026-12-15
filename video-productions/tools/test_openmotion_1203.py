@@ -442,17 +442,19 @@ class OpenMotion1203Tests(unittest.TestCase):
         self.assertTrue(verification["hook_start_visibility"]["ok"])
         samples = [sample["global_seconds"] for sample in verification["hook_start_visibility"]["samples"]]
         self.assertIn(3.25, samples)
-        for flag in ("published", "full_playback_reviewed", "listening_reviewed", "mobile_crop_reviewed", "automated_checks_are_human_review"):
+        for flag in ("full_playback_reviewed", "listening_reviewed", "mobile_crop_reviewed", "automated_checks_are_human_review"):
             self.assertFalse(verification["boundaries"][flag])
+        self.assertTrue(verification["boundaries"]["published"])
 
     def test_episode_verification_contract(self):
         verification = json.loads((HANDOFF.parent / "12-03-verification.json").read_text())
         self.assertEqual(verification["episode"], "12-03")
         self.assertEqual(verification["prepared_xiaohongshu_title"], XHS_TITLE)
-        self.assertIn("not published", verification["publication_status"].lower())
-        self.assertFalse(verification["publication_status"].lower().startswith("published on"))
-        for flag in ("published", "full_playback_reviewed", "listening_reviewed", "mobile_crop_reviewed", "committed", "pushed", "pull_request_created", "human_review_performed", "automated_checks_are_human_review"):
+        for flag in ("full_playback_reviewed", "listening_reviewed", "mobile_crop_reviewed", "committed", "pushed", "pull_request_created", "human_review_performed", "automated_checks_are_human_review"):
             self.assertFalse(verification["review_boundaries"][flag])
+        self.assertTrue(verification["review_boundaries"]["published"])
+        self.assertEqual(verification["publication"]["status"], "published")
+        self.assertEqual(verification["publication"]["title"], XHS_TITLE)
         facts = verification["source_facts"]
         self.assertTrue(facts["demo_executed"])
         runtime = facts["runtime"].lower()

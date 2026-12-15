@@ -300,7 +300,7 @@
   "human_review": false
  },
  "boundaries": {
-  "published": false,
+  "published": true,
   "full_playback_reviewed": false,
   "listening_reviewed": false,
   "mobile_crop_reviewed": false,

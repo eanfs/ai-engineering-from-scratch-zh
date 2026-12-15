@@ -5,7 +5,7 @@
  "publication_status": "Delivered locally; not published.",
  "prepared_xiaohongshu_title": "1.88 亿参数，凭什么带动 80 亿？",
  "review_boundaries": {
-  "published": false,
+  "published": true,
   "full_playback_reviewed": false,
   "listening_reviewed": false,
   "mobile_crop_reviewed": false,
@@ -181,7 +181,19 @@
  },
  "publication": {
   "platform": "Xiaohongshu",
-  "status": "not published",
-  "title": "1.88 亿参数，凭什么带动 80 亿？"
+  "status": "published",
+  "title": "1.88 亿参数，凭什么带动 80 亿？",
+  "published_at": "2026-12-14 21:58 +08:00",
+  "note_url": "https://creator.xiaohongshu.com/publish/publish?source=&published=true",
+  "verification": "Publish success page reached (?source=&published=true); title present in the note-manager 已发布 list, state 审核中 at verification.",
+  "tags": [
+   "#AI",
+   "#大模型",
+   "#深度学习",
+   "#多模态",
+   "#BLIP2",
+   "#QFormer"
+  ],
+  "cover": "Platform default first frame (frame-zero hook)"
  }
 }
