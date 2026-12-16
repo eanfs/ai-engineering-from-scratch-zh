@@ -1,0 +1,400 @@
+{
+  "generatedAt": "2026-10-14T09:42:19.702Z",
+  "fingerprints": {
+    "ai-engineering-zh/episodes/03-01/deck.ts": {
+      "hash": "d8e802341fd4",
+      "loc": 26,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/03-01/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/03-02/deck.ts": {
+      "hash": "b3a3e40f62ba",
+      "loc": 25,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/03-02/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/03-03/deck.ts": {
+      "hash": "b3a3e40f62ba",
+      "loc": 25,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/03-03/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/07-01/deck.ts": {
+      "hash": "d8e802341fd4",
+      "loc": 26,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/07-01/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/07-02/deck.ts": {
+      "hash": "32ccb60b46e2",
+      "loc": 24,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/07-02/evidence/check_attention.py": {
+      "hash": "7e776207c6b0",
+      "loc": 22,
+      "exports": 0
+    },
+    "ai-engineering-zh/episodes/07-02/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/07-03/deck.ts": {
+      "hash": "65259892b273",
+      "loc": 199,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/07-03/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/14-01/deck.ts": {
+      "hash": "5627d5fd1939",
+      "loc": 79,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/14-01/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/14-02/deck.ts": {
+      "hash": "4fbbb1e5082d",
+      "loc": 70,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/14-02/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/14-03/deck.ts": {
+      "hash": "8025f1be375f",
+      "loc": 22,
+      "exports": 1
+    },
+    "ai-engineering-zh/episodes/14-03/src/activation.ts": {
+      "hash": "d6a2735b94bb",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/packages/board-kit/src/camera.ts": {
+      "hash": "6e35802d34a5",
+      "loc": 88,
+      "exports": 7
+    },
+    "ai-engineering-zh/packages/board-kit/src/components.ts": {
+      "hash": "553430515020",
+      "loc": 38,
+      "exports": 5
+    },
+    "ai-engineering-zh/packages/board-kit/src/deck-entry.ts": {
+      "hash": "f45cf604a5cb",
+      "loc": 4,
+      "exports": 0
+    },
+    "ai-engineering-zh/packages/board-kit/src/deck.ts": {
+      "hash": "5744a34508f1",
+      "loc": 122,
+      "exports": 12
+    },
+    "ai-engineering-zh/packages/board-kit/src/index.ts": {
+      "hash": "2299dd202284",
+      "loc": 5,
+      "exports": 1
+    },
+    "ai-engineering-zh/packages/board-kit/src/layout.ts": {
+      "hash": "79803d06d67d",
+      "loc": 49,
+      "exports": 4
+    },
+    "ai-engineering-zh/packages/board-kit/src/package.ts": {
+      "hash": "0d51cdb3bdf1",
+      "loc": 117,
+      "exports": 1
+    },
+    "ai-engineering-zh/packages/board-kit/src/primitives.ts": {
+      "hash": "c04604fbbbad",
+      "loc": 124,
+      "exports": 5
+    },
+    "ai-engineering-zh/packages/board-kit/src/render.ts": {
+      "hash": "c50d5e81f2f4",
+      "loc": 92,
+      "exports": 3
+    },
+    "ai-engineering-zh/packages/board-kit/src/theme.ts": {
+      "hash": "aaac8f6a3a43",
+      "loc": 14,
+      "exports": 4
+    },
+    "ai-engineering-zh/packages/board-kit/test/camera.test.ts": {
+      "hash": "92a70edc79ed",
+      "loc": 71,
+      "exports": 0
+    },
+    "ai-engineering-zh/packages/board-kit/test/components.test.ts": {
+      "hash": "2a9adfacbccb",
+      "loc": 63,
+      "exports": 0
+    },
+    "ai-engineering-zh/packages/board-kit/test/deck.test.ts": {
+      "hash": "ac765a1a4374",
+      "loc": 91,
+      "exports": 0
+    },
+    "ai-engineering-zh/packages/board-kit/test/layout.test.ts": {
+      "hash": "14a01d8c59ea",
+      "loc": 84,
+      "exports": 0
+    },
+    "ai-engineering-zh/packages/board-kit/test/primitives.test.ts": {
+      "hash": "b942a9ffabd8",
+      "loc": 111,
+      "exports": 0
+    },
+    "ai-engineering-zh/packages/doubao-speech/src/activation.js": {
+      "hash": "3aa37ee21208",
+      "loc": 38,
+      "exports": 0
+    },
+    "ai-engineering-zh/packages/doubao-speech/src/provider.js": {
+      "hash": "5d176b2de52c",
+      "loc": 55,
+      "exports": 6
+    },
+    "ai-engineering-zh/tools/cosy_tts.py": {
+      "hash": "72e0a22983e3",
+      "loc": 133,
+      "exports": 5
+    },
+    "ai-engineering-zh/tools/dub.py": {
+      "hash": "4c32d330ff6b",
+      "loc": 200,
+      "exports": 7
+    },
+    "ai-engineering-zh/tools/package-batch.py": {
+      "hash": "20f8c73ad4bf",
+      "loc": 37,
+      "exports": 0
+    },
+    "ai-engineering-zh/tools/prepare-silent.mjs": {
+      "hash": "b8090a2b5314",
+      "loc": 80,
+      "exports": 1
+    },
+    "ai-engineering-zh/tools/preview-canvas.mjs": {
+      "hash": "5a50ae544997",
+      "loc": 222,
+      "exports": 0
+    },
+    "ai-engineering-zh/tools/validate-delivery.py": {
+      "hash": "9c4aaac04372",
+      "loc": 53,
+      "exports": 0
+    },
+    "ai-engineering-zh/tools/volc_tts.py": {
+      "hash": "eef3e523e83c",
+      "loc": 349,
+      "exports": 7
+    },
+    "self-attention-whiteboard/assemble_cosy.py": {
+      "hash": "a271d6075bb0",
+      "loc": 61,
+      "exports": 2
+    },
+    "self-attention-whiteboard/assemble_qwen.py": {
+      "hash": "55aa92913349",
+      "loc": 85,
+      "exports": 7
+    },
+    "self-attention-whiteboard/author.py": {
+      "hash": "6363c80c5c9e",
+      "loc": 29,
+      "exports": 0
+    },
+    "self-attention-whiteboard/deployment/cosyvoice3/download_model.py": {
+      "hash": "c3b4010c7b96",
+      "loc": 24,
+      "exports": 1
+    },
+    "self-attention-whiteboard/deployment/cosyvoice3/download_wetext.py": {
+      "hash": "c3b4010c7b96",
+      "loc": 24,
+      "exports": 1
+    },
+    "self-attention-whiteboard/deployment/cosyvoice3/patch_for_shared_gpu.py": {
+      "hash": "8cc8af95ff35",
+      "loc": 19,
+      "exports": 0
+    },
+    "self-attention-whiteboard/deployment/cosyvoice3/server.py": {
+      "hash": "7c9b81ce6871",
+      "loc": 68,
+      "exports": 10
+    },
+    "self-attention-whiteboard/deployment/cosyvoice3/transcribe_paragraphs.py": {
+      "hash": "4daec3e1e105",
+      "loc": 13,
+      "exports": 0
+    },
+    "self-attention-whiteboard/deployment/cosyvoice3/verify_service.py": {
+      "hash": "6894c199a401",
+      "loc": 36,
+      "exports": 1
+    },
+    "self-attention-whiteboard/deployment/fish-speech-s2/download_model.py": {
+      "hash": "34365a2ed925",
+      "loc": 18,
+      "exports": 1
+    },
+    "self-attention-whiteboard/deployment/fish-speech-s2/multi_gpu.py": {
+      "hash": "96d8fb49b75d",
+      "loc": 70,
+      "exports": 1
+    },
+    "self-attention-whiteboard/deployment/fish-speech-s2/serve.py": {
+      "hash": "e0ab5fd5dd64",
+      "loc": 21,
+      "exports": 0
+    },
+    "self-attention-whiteboard/deployment/fish-speech-s2/test_service.py": {
+      "hash": "85b103750e87",
+      "loc": 26,
+      "exports": 0
+    },
+    "self-attention-whiteboard/deployment/migration-71/cosy/verify_service.py": {
+      "hash": "6894c199a401",
+      "loc": 36,
+      "exports": 1
+    },
+    "self-attention-whiteboard/deployment/migration-71/fish/serve.py": {
+      "hash": "61260add5186",
+      "loc": 21,
+      "exports": 0
+    },
+    "self-attention-whiteboard/deployment/migration-71/fish/shared_gpu.py": {
+      "hash": "5673708e2b8b",
+      "loc": 61,
+      "exports": 1
+    },
+    "self-attention-whiteboard/deployment/migration-71/fish/test_service.py": {
+      "hash": "85b103750e87",
+      "loc": 26,
+      "exports": 0
+    },
+    "self-attention-whiteboard/deployment/qwen3-tts/download.py": {
+      "hash": "a05d7089b33d",
+      "loc": 38,
+      "exports": 2
+    },
+    "self-attention-whiteboard/deployment/qwen3-tts/server.py": {
+      "hash": "0ef516483b6a",
+      "loc": 125,
+      "exports": 11
+    },
+    "self-attention-whiteboard/deployment/qwen3-tts/test_server.py": {
+      "hash": "a23669668ae4",
+      "loc": 49,
+      "exports": 2
+    },
+    "self-attention-whiteboard/evidence/canvas-revision-source/render-before-cosy.ts": {
+      "hash": "5b78cee1473f",
+      "loc": 93,
+      "exports": 3
+    },
+    "self-attention-whiteboard/evidence/canvas-revision-source/render-before-title.ts": {
+      "hash": "5d7851b10807",
+      "loc": 102,
+      "exports": 3
+    },
+    "self-attention-whiteboard/evidence/canvas-revision-source/render-before.ts": {
+      "hash": "7d3e14c8484b",
+      "loc": 49,
+      "exports": 3
+    },
+    "self-attention-whiteboard/export_cosy.py": {
+      "hash": "42037a001ad2",
+      "loc": 10,
+      "exports": 1
+    },
+    "self-attention-whiteboard/make_voice.py": {
+      "hash": "dd40034f7789",
+      "loc": 22,
+      "exports": 0
+    },
+    "self-attention-whiteboard/master_cosy.py": {
+      "hash": "2b41aa719754",
+      "loc": 31,
+      "exports": 0
+    },
+    "self-attention-whiteboard/master_qwen.py": {
+      "hash": "2b41aa719754",
+      "loc": 31,
+      "exports": 0
+    },
+    "self-attention-whiteboard/packages/cosy-speech/src/activation.js": {
+      "hash": "3aa37ee21208",
+      "loc": 38,
+      "exports": 0
+    },
+    "self-attention-whiteboard/packages/cosy-speech/src/provider.js": {
+      "hash": "49ff172e1615",
+      "loc": 33,
+      "exports": 4
+    },
+    "self-attention-whiteboard/packages/doubao-speech/src/activation.js": {
+      "hash": "3aa37ee21208",
+      "loc": 38,
+      "exports": 0
+    },
+    "self-attention-whiteboard/packages/doubao-speech/src/provider.js": {
+      "hash": "5d176b2de52c",
+      "loc": 55,
+      "exports": 6
+    },
+    "self-attention-whiteboard/packages/qwen-speech/src/activation.js": {
+      "hash": "3aa37ee21208",
+      "loc": 38,
+      "exports": 0
+    },
+    "self-attention-whiteboard/packages/qwen-speech/src/provider.js": {
+      "hash": "19cf3ee4a854",
+      "loc": 34,
+      "exports": 4
+    },
+    "self-attention-whiteboard/packages/whiteboard/src/activation.ts": {
+      "hash": "ef744320f778",
+      "loc": 110,
+      "exports": 3
+    },
+    "self-attention-whiteboard/packages/whiteboard/src/render.ts": {
+      "hash": "06c244d34ab5",
+      "loc": 105,
+      "exports": 3
+    },
+    "self-attention-whiteboard/self_attention.py": {
+      "hash": "bf20ece3729e",
+      "loc": 72,
+      "exports": 4
+    }
+  }
+}

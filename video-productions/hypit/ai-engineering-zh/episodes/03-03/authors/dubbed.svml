@@ -1,0 +1,60 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="media" from="@hypit/media@1"/>
+<import as="pipeline" from="@hypit/media-pipeline@1"/>
+<import as="audio" from="@hypit/audio-track@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-03-03@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="6652f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<media:Audio id="narration" src="../assets/narration-dubbed.wav"/>
+<pipeline:Normalize id="voice" source={narration} video="none" audio="default" span-authority="audio" clock={clock}/>
+<audio:Track id="voice-track" timeline={program.timeline}><audio:Item source={voice.media} during="program" playback="once"/></audio:Track>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="从零实现反向传播" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="反向传播只跑一次前向、一次反向，就把这 236 万个梯度全部算出来。"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="283f" text="一个 768 输入、3072 输出的隐藏层，一共 2,359,296 个权重。它这次预测错了。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="530f" text="想知道是哪些权重造成的错，逐个微调再前向一次，需要 236 万次前向传播。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="728f" text="扰动法：把一个权重挪一点点，再跑一次前向，看损失是涨还是跌。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="881f" text="它能给出这一个权重的梯度，但要对每个参数重复同样的过程。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1012f" text="乘上几千个训练步、几百万个样本，这条路在时间上直接不可行。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1163f" text="一次前向传播会构建一张计算图：节点是操作，边正向携带数值。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1313f" text="反向时同一条边倒着走，携带的是梯度，而不是数值。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1441f" text="每个节点只做一件事：接过上游梯度，乘上自己的局部导数，再往下传。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="1609f" text="若 y 等于 f(g(x))，那么 dy/dx 等于 f′(g(x)) 乘 g′(x)：沿链把导数乘起来。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="1828f" text="网络里这条链就是从输入到损失的一串操作，每一层都为链贡献一项。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="1979f" text="反向传播不是新数学，它就是链式法则被系统地作用在这张图上。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2131f" text="加法是分配器：两个输入各自拿到输出的全部梯度，不做缩放。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2274f" text="乘法做交换：a 拿到 b 的值乘输出梯度，b 拿到 a 的值乘输出梯度。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="2445f" text="sigmoid 的导数是 s 乘 (1 减 s)，最大值 0.25，而 s 在前向里已经算过了。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="2656f" text="一个 Value 可能同时被用在多个操作里，比如 x 同时进入两条路径。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="2804f" text="它的梯度是所有路径贡献之和，所以要累加，而不是覆盖。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="2937f" text="少写这个加号，梯度会悄悄偏小，训练看起来只是学得慢一点。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="3087f" text="反向传播前先做拓扑排序：每个节点都排在它依赖的节点之后。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="3226f" text="沿这个顺序反向遍历，节点只有在梯度被完全累加后才会往下传。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="3375f" text="我们的实现递归建序，再对 reversed(topo) 逐个调用 _backward。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="3541f" text="前向必须存下 z、a 和每一层的输入，反向要用它们算局部导数。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="3698f" text="这就是反向传播的核心权衡：用内存里的激活值，换一次传播的时间。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="3852f" text="不做这个交换，就得回到 236 万次前向传播那条老路上去。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="3994f" text="前向：z1 等于 W1x 加 b1，a1 是 sigmoid(z1)，z2 是 W2a1 加 b2，损失是 (a2 减 y) 的平方。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="4334f" text="反向从 dL/da2 等于 2(a2 减 y) 出发，乘上 sigmoid 导数得到 dL/dz2。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="4561f" text="再往左：dL/dW2 等于 dL/dz2 乘 a1，dL/da1 等于 dL/dz2 乘 W2，最后得到 dL/dW1。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="4881f" text="sigmoid 的导数最大是 0.25，每穿过一层，梯度最多乘一次 0.25。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="5044f" text="五层之后只剩千分之一，十层之后只剩百万分之一。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="5167f" text="反向传播本身没有错，错的是它要穿过的那些饱和层——这是下一课的伏笔。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="5340f" text="实跑 2-4-1 网络训练 XOR：损失从 1.067385 一路降到 0.003385。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="5552f" text="四个输出 0.0251、0.9677、0.9796、0.0286，全部判定正确。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="5753f" text="换成 2-8-1 学圆形：第 0 轮损失 17.1256、准确率 70%，第 1800 轮准确率 100%。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="6034f" text="前向存值，反向传梯度；每个节点乘上自己的局部导数，再往下传。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="6188f" text="累加、拓扑序、存中间值，这三件事撑起了整个训练循环。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="6331f" text="把这张速查卡截图存下来，下次手写反向传播可以直接对照。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/><film:Track source={voice-track.audio}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+</svml>

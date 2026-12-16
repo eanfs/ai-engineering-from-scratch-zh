@@ -1,0 +1,18 @@
+{
+  "slug": "07-03",
+  "phase": "07-transformers-deep-dive",
+  "lesson": "03-multi-head-attention",
+  "title": "多头注意力",
+  "chapter": "第 07 章 · Transformer 深入",
+  "tier": "T-L",
+  "reason": "T-L 12 场正文 + 1 场开场回顾。回顾场复述第 01 课的串行深度与第 02 课的 Q/K/V 流水线，并以“上一课试了两个头却没回答为什么”提问，直接引出本集问题。正文按「问题 → 为什么 → 原理」排：s02–s04 立问题，s05–s08 回答为什么拆开能解决，s09–s11 给出三步解法，s12–s13 收代价与钩子。",
+  "sceneCount": 13,
+  "source": "phases/07-transformers-deep-dive/03-multi-head-attention/docs/zh.md",
+  "code": "phases/07-transformers-deep-dive/03-multi-head-attention/code/main.py",
+  "sourceCommit": "8f29083d9e9f98ba26cf9573ce4fae8ef9c37f2f",
+  "targetDurationSeconds": 360,
+  "narrationEvents": 39,
+  "audio": true,
+  "previewMode": "dubbed",
+  "hook": "开场先回顾第 01、02 课（串行深度随长度增长；Q/K/V 流水线），再提问“为什么需要多头”。接着立问题：the cat sat on the mat 一句里同时有四种关系要问；一个头只输出一张注意力矩阵，每行过 softmax 后和为 1，所以一行注意力是零和的。原理留到最后（s09–s11 的三步解法）。"
+}

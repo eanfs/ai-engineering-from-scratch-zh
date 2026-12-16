@@ -1,0 +1,14 @@
+{
+  "slug": "07-02",
+  "phase": "07",
+  "lesson": "02-self-attention-from-scratch",
+  "tier": "T-L",
+  "reason": "从零实现缩放点积与多头注意力",
+  "sceneCount": 12,
+  "source": "phases/07-transformers-deep-dive/02-self-attention-from-scratch/docs/zh.md",
+  "code": "phases/07-transformers-deep-dive/02-self-attention-from-scratch/code/self_attention.py",
+  "sourceCommit": "dfe59e1866026356ed6c1b9efd52e7dd244fa30a",
+  "title": "从零实现 Self-Attention",
+  "audioMode": "none",
+  "targetDurationSeconds": 330
+}

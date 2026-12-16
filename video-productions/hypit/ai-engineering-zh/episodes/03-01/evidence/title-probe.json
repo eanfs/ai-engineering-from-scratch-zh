@@ -1,0 +1,17 @@
+{
+  "format": "hypit.cli-build@1",
+  "build": {
+    "id": "bld_20261010T145310862Z_CF0613A209",
+    "targets": [
+      "probe.video"
+    ],
+    "work": {
+      "state": "done",
+      "outcome": "complete"
+    },
+    "result": {
+      "state": "complete",
+      "outputCount": 4
+    }
+  }
+}

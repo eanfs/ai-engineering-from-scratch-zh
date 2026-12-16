@@ -1,0 +1,55 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-11-02@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="5568f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="少样本与思维链" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="你的数学辅导应用上线了，用户发来一道题：商店有四十八个苹果，周一卖了三分之一，周二卖了剩下的四分之一，还剩多少？"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="389f" text="模型脱口而出：二十七。错了，答案是二十四。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="490f" text="你的第一反应是：要不要换个更贵的模型？"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="596f" text="同事路过看了一眼，说先别换模型，在提示词后面加五个字试试。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="736f" text="让我们一步步思考，英文就是 Let's think step by step。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="923f" text="同一个模型，同样的温度，它先算出十六，再算三十二减八，给出二十四。答对了。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1116f" text="这不是错觉。小学数学基准 GSM8K，八千五百道题上实测。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1255f" text="不加这句，GPT-4o 答对七十八；加上，九十一；再配几个例题，九十五。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1428f" text="同一个模型，同样的成本，差的只是五个字。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="1540f" text="标准提示下，模型要把全部推理压进一次前向传播的隐藏状态里。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="1679f" text="让它一步步思考，是把中间计算写成 token，摆在纸面上。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="1818f" text="每一步写下来的数字，都是下一步的上下文。它是在真的算，不是在猜。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="1987f" text="另一个杠杆是例题。与其描述输出格式，不如直接给三个例子。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2122f" text="简单任务上例题可有可无，差不到两个点；多步推理上能提十到二十五个点。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="2285f" text="模型在例子上做模式匹配，比解读抽象指令可靠得多。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="2416f" text="不是随便抓几个就行。三条原则：语义上离这道题近、覆盖所有答案类别、难度匹配。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="2598f" text="最优数量三到五个：少于三个提不出模式，多于五个收益递减还占上下文。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="2756f" text="挑得好，比换模型便宜得多。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="2834f" text="o3、DeepSeek R1 这类推理模型，内部已经跑过思维链，答案之前先自己想一遍。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="3041f" text="再给它们加这句是多余的，有时还帮倒忙。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="3132f" text="先分清手上的模型是哪一类，再决定加不加。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="3244f" text="一步步思考也不是万无一失，单条推理路径仍然可能算错。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="3368f" text="那就采样五条路径，对最终答案做多数表决：四条算出二十四，一条算出二十七，取二十四。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="3565f" text="错误在表决里相互抵消，代价是五倍的 token。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="3696f" text="再进一步，把推理展开成一棵树：每一层生成几个候选想法，评估打分，剪掉差的分支。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="3883f" text="这更像人在草稿纸上涂改，而不是一口气写到底。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="3989f" text="每个分支都要一次模型调用，成本最高，留给最难的问题。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="4129f" text="简单的事实回忆、单步分类，思维链是纯浪费。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="4230f" text="每次查询多出五十到两百个 token 的推理开销，高吞吐任务上就是白花的钱。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="4412f" text="判断标准很简单：这道题分几步？两步以上才值得。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="4538f" text="零样本一倍 token 七十八；加思维链三倍九十一；配例题五倍九十五；五路表决十五倍九十六。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="4759f" text="性价比的拐点在第三档：五倍 token 换十七个点。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="4884f" text="再往上加，每多一倍 token 只换来一两个点。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="5015f" text="回到开头：四十八个苹果，卖了三分之一再卖四分之一，还剩二十四。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="5164f" text="模型没变，变的是你递给它的那张草稿纸。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="5255f" text="你的场景里，加这五个字是赚还是亏？评论区聊聊。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+<render:Video id="probe" composition={main.composition} timeline={program.timeline} start-frame="0" end-frame-exclusive="360"/>
+</svml>

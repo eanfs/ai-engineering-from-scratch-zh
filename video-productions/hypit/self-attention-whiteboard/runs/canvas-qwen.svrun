@@ -1,0 +1,7 @@
+<?svml using="@hypit/run-markup@1"?>
+<svrun version="1">
+  <author source="../authors/main-qwen.svml"/>
+  <target output="final.video"/>
+  <build-record id="accepted-qwen-voice" build="bld_20261009T052614173Z_D28AC8D1DE" output="voice.media"/>
+  <satisfy output="voice.media" candidate="accepted-qwen-voice"/>
+</svrun>

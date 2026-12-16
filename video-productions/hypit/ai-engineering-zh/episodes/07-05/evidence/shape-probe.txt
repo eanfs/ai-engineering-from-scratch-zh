@@ -1,0 +1,5 @@
+swiglu_block_params: 640
+relu_block_params:   512
+attn_4d2: 256 ffn_swiglu_3dh: 384 ffn_relu_2dh: 256
+cross_scores_shape: (5, 6)
+decoder_self_scores_shape: (5, 5)

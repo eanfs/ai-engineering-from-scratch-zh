@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "03-01",
+    "duration": 364.46,
+    "expected": 364.46,
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 12.1
+  },
+  {
+    "slug": "07-01",
+    "duration": 366.46,
+    "expected": 366.46,
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 12.8
+  },
+  {
+    "slug": "14-01",
+    "duration": 256.75,
+    "expected": 256.75,
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 9.3
+  },
+  {
+    "slug": "03-02",
+    "duration": 369.62,
+    "expected": 369.62,
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 13.0
+  },
+  {
+    "slug": "07-02",
+    "duration": 359.21,
+    "expected": 359.21,
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 12.7
+  },
+  {
+    "slug": "14-02",
+    "duration": 260.62,
+    "expected": 260.62,
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 9.7
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "slug": "07-04",
+  "phase": "07-transformers-deep-dive",
+  "lesson": "04-positional-encoding",
+  "title": "位置编码",
+  "chapter": "第 07 章 · Transformer 深入",
+  "tier": "T-L",
+  "reason": "12 场正文，T-L 档。结构：封面立题 → s01 钩子+提问 → s02 问题代价 → s03 总览三方案 → s04–s05 正弦及边界 → s06–s08 RoPE 与缩放 → s09 ALiBi → s10 选型 → s11 回顾三方案 → s12 收束+互动。",
+  "sceneCount": 12,
+  "source": "phases/07-transformers-deep-dive/04-positional-encoding/docs/zh.md",
+  "code": "phases/07-transformers-deep-dive/04-positional-encoding/code/main.py",
+  "sourceCommit": "8f29083d9e9f98ba26cf9573ce4fae8ef9c37f2f",
+  "targetDurationSeconds": 360,
+  "narrationEvents": 36,
+  "audio": false,
+  "previewMode": "silent",
+  "hook": "封面用「位置编码 / 没有它，注意力对顺序一无所知」立题，s01 用打乱的 the cat sat on the mat 提出「注意力怎么知道谁在前谁在后」，s11–s12 回顾三种方案并邀请观众在评论区报出自己模型用的方案。"
+}

@@ -1,0 +1,18 @@
+=== full transformer forward pass ===
+source shape:           (6, 8)
+encoder output shape:   (6, 8)
+target shape:           (5, 8)
+decoder output shape:   (5, 8)
+
+first 3 cells of encoder output:
+  +0.263  -1.338  -0.318  -0.039
+  +0.442  -1.696  +1.820  -0.824
+  +0.139  -1.107  +0.876  -1.022
+
+first 3 cells of decoder output:
+  +0.578  -1.118  +2.352  -1.453
+  -0.231  -1.505  +0.736  -1.752
+  +1.638  -2.015  +0.222  -0.162
+
+stack: 2-layer encoder + 2-layer decoder, pre-norm, RMSNorm, SwiGLU.
+this is the 2026 block skeleton (minus RoPE).

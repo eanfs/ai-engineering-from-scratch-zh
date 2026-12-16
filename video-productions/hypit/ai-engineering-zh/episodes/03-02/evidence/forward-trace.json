@@ -1,0 +1,20 @@
+{
+  "input": [
+    0,
+    1
+  ],
+  "hidden_z": [
+    10,
+    10
+  ],
+  "hidden_activation": [
+    0.9999546021312976,
+    0.9999546021312976
+  ],
+  "output_z": 9.998184085251907,
+  "output": [
+    0.999954519621495
+  ],
+  "forward_keeps_parameters": true,
+  "parameter_count": 9
+}

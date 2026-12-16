@@ -1,0 +1,18 @@
+{
+  "slug": "03-03",
+  "phase": "03-deep-learning-core",
+  "lesson": "03-backpropagation",
+  "title": "从零实现反向传播",
+  "chapter": "第 03 章 · 深度学习核心",
+  "tier": "T-L",
+  "reason": "自动微分引擎、计算图、链式法则、拓扑排序、梯度消失、XOR 与圆分类实跑，需要 12 个连续场景。",
+  "sceneCount": 12,
+  "source": "phases/03-deep-learning-core/03-backpropagation/docs/zh.md",
+  "code": "phases/03-deep-learning-core/03-backpropagation/code/main.py",
+  "sourceCommit": "970bb2166b8d73ef5a2ffcbe7d55e2b149e0809c",
+  "targetDurationSeconds": 330,
+  "narrationEvents": 36,
+  "audio": true,
+  "previewMode": "dubbed",
+  "hook": "235 万次前向传播，还是一次反向传播——开场用 2,359,296 这个真实参数量做钩子。"
+}

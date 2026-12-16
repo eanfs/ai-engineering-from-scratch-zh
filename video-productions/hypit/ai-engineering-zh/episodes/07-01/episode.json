@@ -1,0 +1,21 @@
+{
+  "slug": "07-01",
+  "phase": "07",
+  "lesson": "01-why-transformers",
+  "tier": "T-L",
+  "reason": "动手构建含三个测量步骤",
+  "sceneCount": 12,
+  "source": "phases/07-transformers-deep-dive/01-why-transformers/docs/zh.md",
+  "code": "phases/07-transformers-deep-dive/01-why-transformers/code/main.py",
+  "sourceCommit": "dfe59e1866026356ed6c1b9efd52e7dd244fa30a",
+  "createdAt": "2026-10-10",
+  "title": "为什么需要 Transformer",
+  "targetDurationSeconds": [
+    240,
+    360
+  ],
+  "audioMode": "none",
+  "timingStatus": "provisional reading schedule",
+  "deliveryVersion": "silent-v2",
+  "openingTitleSeconds": 5
+}

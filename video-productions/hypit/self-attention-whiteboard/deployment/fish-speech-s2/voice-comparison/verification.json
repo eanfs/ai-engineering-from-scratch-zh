@@ -1,0 +1,41 @@
+[
+  {
+    "name": "gentle-female",
+    "reference_model": "Qwen3-TTS-1.7B-CustomVoice",
+    "reference_voice": "serena",
+    "instructions": "温柔亲切的年轻女声，轻柔自然，语速稍慢，像耐心陪伴朋友学习，避免夸张和播音腔。",
+    "model": "fishaudio/s2-pro",
+    "text": "你好，今天我们一起理解自注意力。读一句话时，每个词都会关注其他词，判断哪些信息对自己更重要。接下来，我们一步一步，把这个过程变成可以运行的代码。",
+    "generation_seconds": 45.16,
+    "duration_seconds": 17.786485260770974,
+    "sample_rate": 44100,
+    "peak": 0.282958984375,
+    "finite": true
+  },
+  {
+    "name": "intellectual-female",
+    "reference_model": "Qwen3-TTS-1.7B-CustomVoice",
+    "reference_voice": "vivian",
+    "instructions": "知性成熟的女声，平静从容，清晰温暖，语速适中，像专业老师自然讲解，避免活泼夸张和广告腔。",
+    "model": "fishaudio/s2-pro",
+    "text": "你好，今天我们一起理解自注意力。读一句话时，每个词都会关注其他词，判断哪些信息对自己更重要。接下来，我们一步一步，把这个过程变成可以运行的代码。",
+    "generation_seconds": 32.99,
+    "duration_seconds": 16.439727891156462,
+    "sample_rate": 44100,
+    "peak": 0.35888671875,
+    "finite": true
+  },
+  {
+    "name": "natural-male",
+    "reference_model": "Qwen3-TTS-1.7B-CustomVoice",
+    "reference_voice": "aiden",
+    "instructions": "自然温暖的成年男声，用标准普通话轻松讲解，语速适中，像耐心的老师面对面交流，避免播音腔。",
+    "model": "fishaudio/s2-pro",
+    "text": "你好，今天我们一起理解自注意力。读一句话时，每个词都会关注其他词，判断哪些信息对自己更重要。接下来，我们一步一步，把这个过程变成可以运行的代码。",
+    "generation_seconds": 28.38,
+    "duration_seconds": 14.257052154195012,
+    "sample_rate": 44100,
+    "peak": 0.45556640625,
+    "finite": true
+  }
+]

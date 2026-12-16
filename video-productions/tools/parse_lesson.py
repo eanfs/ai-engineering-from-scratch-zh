@@ -4,7 +4,7 @@ import json, os, re, sys
 
 slug, work = sys.argv[1], sys.argv[2]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-EPISODES = os.environ.get("DASHI_EPISODES", os.path.join(ROOT, "hypit-productions", "ai-engineering-zh", "episodes"))
+EPISODES = os.environ.get("DASHI_EPISODES", os.path.join(ROOT, "video-productions", "hypit", "ai-engineering-zh", "episodes"))
 LESSON = os.path.join(EPISODES, slug, "lesson.json")
 data = json.load(open(LESSON, encoding="utf-8"))
 lines_all = [l for sc in data for l in sc["lines"]]

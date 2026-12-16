@@ -1,0 +1,29 @@
+{
+  "name": "ai-engineering-zh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hypit": "hypit",
+    "test": "node --test packages/board-kit/test/*.test.ts"
+  },
+  "dependencies": {
+    "@hypit/hypit": "0.2.17",
+    "@production/board-kit": "file:packages/board-kit",
+    "@production/doubao-speech": "file:packages/doubao-speech",
+    "@production/ep-03-01": "file:episodes/03-01",
+    "@production/ep-03-02": "file:episodes/03-02",
+    "@production/ep-03-03": "file:episodes/03-03",
+    "@production/ep-07-01": "file:episodes/07-01",
+    "@production/ep-07-02": "file:episodes/07-02",
+    "@production/ep-07-03": "file:episodes/07-03",
+    "@production/ep-14-01": "file:episodes/14-01",
+    "@production/ep-14-02": "file:episodes/14-02",
+    "@production/ep-14-03": "file:episodes/14-03",
+    "@production/ep-07-04": "file:episodes/07-04",
+    "@production/ep-00-01": "file:episodes/00-01",
+    "@production/ep-11-01": "file:episodes/11-01",
+    "@production/ep-11-02": "file:episodes/11-02",
+    "@production/ep-07-05": "file:episodes/07-05"
+  }
+}

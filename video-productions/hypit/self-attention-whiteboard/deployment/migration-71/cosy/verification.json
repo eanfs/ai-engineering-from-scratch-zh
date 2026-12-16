@@ -1,0 +1,13 @@
+{
+  "unauthorized": 401,
+  "invalid_voice": 422,
+  "blank": 422,
+  "too_long": 422,
+  "busy": 429,
+  "synthesis": 200,
+  "elapsed_seconds": 26.08,
+  "headers": {
+    "x-audio-duration": "28.32",
+    "x-generation-seconds": "26.042"
+  }
+}

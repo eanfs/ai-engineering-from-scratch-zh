@@ -1,0 +1,25 @@
+# phases/14-agent-engineering/03-reflexion-verbal-rl/code/main.py
+
+======================================================================
+REFLEXION — pick three ints in [1..9] summing to 20
+Phase 14, Lesson 03
+======================================================================
+
+BASELINE (no episodic memory)
+------------------------------------------------------------
+  trial 1: [1, 2, 3] sum=6 delta=-14 ... -> sum 6 is 14 short; pick larger values
+  trial 2: [1, 2, 3] sum=6 delta=-14 ... -> sum 6 is 14 short; pick larger values
+  trial 3: [1, 2, 3] sum=6 delta=-14 ... -> sum 6 is 14 short; pick larger values
+  trial 4: [1, 2, 3] sum=6 delta=-14 ... -> sum 6 is 14 short; pick larger values
+  final: failed at trial 4
+
+REFLEXION (episodic memory on)
+------------------------------------------------------------
+  trial 1: [1, 2, 3] sum=6 delta=-14 ... -> sum 6 is 14 short; pick larger values
+  trial 2: [5, 6, 7] sum=18 delta=-2 ... -> sum 18 is 2 short; pick larger values
+  trial 3: [6, 7, 7] sum=20 delta=+0 OK  -> succeeded
+  final: success at trial 3
+
+baseline used 4 trials; reflexion used 3.
+Without a reflection in the prompt, the scripted actor never adapts.
+With one reflection, the actor corrects; with two, it converges.

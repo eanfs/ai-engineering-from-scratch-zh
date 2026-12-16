@@ -1,0 +1,35 @@
+# Hypit 本地运行状态与构建结果：体积大且可重建（参考工程实测 1.4G）
+**/.hypit/
+**/node_modules/
+
+# 生成产物与交付成片
+**/output/
+**/references/
+**/__pycache__/
+**/.venv*/
+__pycache__/
+
+# 音频与视频：可从句稿 + 配音构建重建，不入库
+**/*.wav
+**/*.mp3
+**/*.mp4
+**/*.mov
+**/*.m4a
+**/*.tar.gz
+
+# 临时与本地文件
+.DS_Store
+*.log
+.env
+.env.*
+**/*.aiff
+**/*.aif
+**/*.flac
+**/*.ogg
+**/*.opus
+
+# doubao tts clip cache (regenerable)
+ai-engineering-zh/tools/tts-cache/
+
+# npm 本地缓存
+**/.npm-cache/

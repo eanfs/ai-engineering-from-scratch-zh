@@ -1,0 +1,11 @@
+assertDeck PASS
+9 scenes / 27 events / camera.local.z=9
+s01: 136 chars; beats 0,1,2; heading drawn
+s02: 137 chars; beats 0,1,2; heading drawn
+s03: 132 chars; beats 0,1,2; heading drawn
+s04: 134 chars; beats 0,1,2; heading drawn
+s05: 136 chars; beats 0,1,2; heading drawn
+s06: 137 chars; beats 0,1,2; heading drawn
+s07: 135 chars; beats 0,1,2; heading drawn
+s08: 143 chars; beats 0,1,2; heading drawn
+s09: 136 chars; beats 0,1,2; heading drawn

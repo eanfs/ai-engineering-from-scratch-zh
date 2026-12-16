@@ -1,0 +1,51 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="media" from="@hypit/media@1"/>
+<import as="pipeline" from="@hypit/media-pipeline@1"/>
+<import as="audio" from="@hypit/audio-track@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-14-03@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="4585f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<media:Audio id="narration" src="../assets/narration-dubbed.wav"/>
+<pipeline:Normalize id="voice" source={narration} video="none" audio="default" span-authority="audio" clock={clock}/>
+<audio:Track id="voice-track" timeline={program.timeline}><audio:Item source={voice.media} during="program" playback="once"/></audio:Track>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="Reflexion：言语强化学习" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="打开情景记忆之后：第 2 次 [5,6,7] 和 18，第 3 次 [6,7,7] 和 20，成功。"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="379f" text="唯一的区别是：失败之后，多存了一句用自然语言写的反思。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="504f" text="实跑：基线连试四次都交 [1,2,3]，和是 6，离目标 20 差 14——它从不改变。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="733f" text="标准强化学习要修一个失败模式，得再跑上千次试验、算梯度、更新权重。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="898f" text="生产环境里的 agent，不可能为每一次失败都准备一份训练预算。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1017f" text="Reflexion 换了个问题：要是 agent 只是想一想为什么失败，再试一次呢？"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1174f" text="Actor 按 ReAct 循环产出轨迹，Evaluator 给这条轨迹打分。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1309f" text="Self-Reflector 在失败之后写一段自然语言反思，说明错在哪里。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1447f" text="反思进入情景记忆，被前置到下一次试验的提示里。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="1569f" text="标量评估器：外部二值信号，测试通过或失败，最简单也最强。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="1725f" text="启发式评估器：预定义的失败特征，比如连续两次同一动作就标记卡住。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="1884f" text="自评评估器：让模型给自己的轨迹打分，没有标准答案时才用。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2029f" text="第 1 次 [1,2,3] 和为 6，反思写着：差了 14，要挑更大的值。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2218f" text="第 2 次 [5,6,7] 和为 18，反思写着：还差 2，再调大一点。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="2400f" text="第 3 次 [6,7,7] 和为 20 成功；整个过程权重一个都没动。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="2595f" text="自然语言是足够丰富的媒介，能在多次运行之间承载「我学到了什么」。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="2736f" text="Letta 的 sleep-time compute、Claude Code 的 CLAUDE.md learnings 都是同一模式。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="2901f" text="反思被外化成可复用的上下文，于是可持续地改进下一次尝试。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="3054f" text="如果第一次就成功，或者失败来自外部——网络挂了、工具坏了——反思帮不上忙。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="3215f" text="最危险的是反思变成迷信：为一次偶发的不稳定运行存下一套叙事。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="3368f" text="判断标准：清晰的失败信号、可复现的任务类别、够用的动作预算。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="3524f" text="反思越攒越多，有些已经过时甚至错误，缓冲区也随之变慢。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="3672f" text="缓解办法：周期性压实、给反思加生存时间，或交给独立的清理 agent。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="3830f" text="实跑里的情景缓冲区是一个有界列表，装满了就淘汰最老的条目。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="3985f" text="失败、评估、反思、存入情景记忆，下一次带着它重试。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="4133f" text="没有梯度，没有权重更新，只有一段自然语言在试验之间流动。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="4269f" text="先想清楚你的失败信号是什么，再决定要不要给 Agent 加反思。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/><film:Track source={voice-track.audio}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+</svml>

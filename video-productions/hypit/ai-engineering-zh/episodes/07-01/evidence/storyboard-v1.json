@@ -1,0 +1,74 @@
+{
+  "format": "hypit.video-cli-snapshot@1",
+  "source": "http://localhost:5189/__studio/document",
+  "endpoint": "hyperframes.local",
+  "use": "@hypit/provider-hyperframes-local",
+  "pricing": {
+    "kind": "local"
+  },
+  "frames": [
+    {
+      "frame": 565,
+      "seconds": 23.541666666666668,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000000565.png"
+    },
+    {
+      "frame": 1167,
+      "seconds": 48.625,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000001167.png"
+    },
+    {
+      "frame": 1761,
+      "seconds": 73.375,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000001761.png"
+    },
+    {
+      "frame": 2397,
+      "seconds": 99.875,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000002397.png"
+    },
+    {
+      "frame": 3021,
+      "seconds": 125.875,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000003021.png"
+    },
+    {
+      "frame": 3667,
+      "seconds": 152.79166666666666,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000003667.png"
+    },
+    {
+      "frame": 4321,
+      "seconds": 180.04166666666666,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000004321.png"
+    },
+    {
+      "frame": 4953,
+      "seconds": 206.375,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000004953.png"
+    },
+    {
+      "frame": 5585,
+      "seconds": 232.70833333333334,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000005585.png"
+    },
+    {
+      "frame": 6222,
+      "seconds": 259.25,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000006222.png"
+    },
+    {
+      "frame": 6889,
+      "seconds": 287.0416666666667,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000006889.png"
+    },
+    {
+      "frame": 7556,
+      "seconds": 314.8333333333333,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/frame-000007556.png"
+    }
+  ],
+  "grids": [
+    "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/07-01/evidence/storyboard-v1/grid-001.jpg"
+  ]
+}

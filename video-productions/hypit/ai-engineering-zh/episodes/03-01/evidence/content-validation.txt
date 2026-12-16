@@ -1,0 +1,19 @@
+03-01 content validation
+assertDeck: PASS
+scenes: 12
+events: 36
+s01: beats 0,1,2; labels 6; minimum font 30
+s02: beats 0,1,2; labels 7; minimum font 30
+s03: beats 0,1,2; labels 7; minimum font 30
+s04: beats 0,1,2; labels 8; minimum font 28
+s05: beats 0,1,2; labels 13; minimum font 26
+s06: beats 0,1,2; labels 7; minimum font 28
+s07: beats 0,1,2; labels 12; minimum font 26
+s08: beats 0,1,2; labels 11; minimum font 26
+s09: beats 0,1,2; labels 7; minimum font 28
+s10: beats 0,1,2; labels 9; minimum font 28
+s11: beats 0,1,2; labels 8; minimum font 26
+s12: beats 0,1,2; labels 8; minimum font 29
+Long code lines checked against 1040px text area; diagram bounds checked by source.
+Boundary: this validates source structure and text anchors, not full rendered-video readability.
+Audio skipped per latest user request; no external audio calls were made.

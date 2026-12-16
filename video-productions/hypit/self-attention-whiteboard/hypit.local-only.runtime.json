@@ -1,0 +1,19 @@
+{
+  "format": "hypit.runtime-local@1",
+  "dataRoot": ".hypit/runtimes/local",
+  "credentials": {},
+  "endpoints": {
+    "media.local": {
+      "use": "@hypit/provider-media-local"
+    },
+    "hyperframes.local": {
+      "use": "@hypit/provider-hyperframes-local",
+      "config": {
+        "workers": 2,
+        "browserCapacity": 2,
+        "defaultConcurrency": 1,
+        "browserVersion": "152.0.7977.30"
+      }
+    }
+  }
+}

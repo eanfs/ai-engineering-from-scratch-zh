@@ -1,0 +1,28 @@
+[Unit]
+Description=Qwen3-TTS 1.7B CustomVoice (GPU 1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/project/qwen3-tts
+Environment=CUDA_VISIBLE_DEVICES=GPU-96876f4f-2ab3-09f0-1e98-67154b6caace
+Environment=HF_HOME=/home/project/qwen3-tts/cache
+Environment=TMPDIR=/home/project/qwen3-tts/tmp
+Environment=NUMBA_CACHE_DIR=/home/project/qwen3-tts/cache/numba
+Environment=PYTHONUNBUFFERED=1
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+Environment=OMP_NUM_THREADS=4
+ExecStart=/home/project/qwen3-tts/venv/bin/uvicorn server:app --host 172.16.12.71 --port 8096 --workers 1 --no-access-log
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=300
+TimeoutStopSec=180
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/project/qwen3-tts
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

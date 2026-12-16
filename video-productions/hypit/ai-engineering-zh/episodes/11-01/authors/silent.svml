@@ -1,0 +1,55 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-11-01@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="4152f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="提示词工程" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="你在对话框里敲下这句话：给我写一封营销邮件。"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="226f" text="回车之后，它开始写，写得很快，写了三百字。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="326f" text="你看完，一句话也用不上。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="400f" text="全是「引领行业」「赋能未来」这种话。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="486f" text="没有具体的产品名，没有数字，没有一个能落地的主张。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="606f" text="你重写了三遍，越改越烦。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="679f" text="停下来想一想：这句话里有什么信息？"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="761f" text="只有一个任务——写营销邮件。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="828f" text="没有身份，没有受众，没有标准。它只能往中间猜。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="954f" text="这次你多写了一句：你是一名资深 B2B 文案。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="1064f" text="后面补上受众：B 轮公司的工程经理。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="1151f" text="同一个模型，同一句话，只是前面多了十几个字。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="1272f" text="这次它写的是具体的痛点，不是形容词。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="1358f" text="它知道受众是谁，所以知道该讲什么、不该讲什么。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="1469f" text="差的不是模型，是你给的信息量。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="1556f" text="模型是拿海量文本训出来的，里面既有新手也有专家。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="1672f" text="「你是个助手」激活的是中间那一堆，平均水平。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="1777f" text="「你是 Stripe 专攻支付的资深后端工程师」，激活的是一个狭窄、高质量的角落。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="1990f" text="笼统的身份，采样是一片宽而平的分布。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="2076f" text="具体的身份，采样收成一个尖峰。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="2148f" text="同一个模型，采样区域不同，质量就不同。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="2255f" text="写到「你是量子引力弦拓扑全球第一的专家」，它就开始一本正经地胡说。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="2413f" text="因为那个交叉点上几乎没有训练文本，它只能编。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="2519f" text="甜区是：领域具体，但语料充足。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="2606f" text="受众写清楚，字数定死，语气定调。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="2683f" text="要求它给一个具体指标，结尾只留一个行动号召。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="2789f" text="每加一条，它的选择空间就小一分，落到你要的那个上的概率就大一分。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="2958f" text="第一层是身份与规则，写在 system 里，跨轮次持续。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="3092f" text="第二层是这一次的任务，写在 user 里，每轮都变。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="3217f" text="第三层是约束：格式、示例、护栏，决定输出能不能直接用。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="3362f" text="建一组用例，每个都写清楚期望输出。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="3444f" text="改一次提示词就跑一遍，看分数涨了还是跌了。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="3545f" text="没有测试集，你改提示词全靠感觉。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="3637f" text="提示词工程不是找咒语，是把随口一句写成分层的指令。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="3757f" text="身份定方向，任务定内容，约束定质量。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="3844f" text="这三层写清楚，同一个模型的输出会完全不一样。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+<render:Video id="probe" composition={main.composition} timeline={program.timeline} start-frame="0" end-frame-exclusive="360"/>
+</svml>

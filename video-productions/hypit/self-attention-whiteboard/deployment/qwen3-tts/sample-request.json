@@ -1,0 +1,8 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "input": "问题叫 Query，标签叫 Key，内容叫 Value。先计算 Q 乘 K 的转置，再做 softmax，最后对 V 加权求和。",
+  "voice": "Serena",
+  "language": "Chinese",
+  "instructions": "像一位有耐心的工程师在白板旁讲解，清晰自然，语速适中。英文术语发音准确，句间适当停顿。",
+  "response_format": "wav"
+}

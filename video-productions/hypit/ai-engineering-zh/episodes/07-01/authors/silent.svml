@@ -1,0 +1,55 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-07-01@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="7920f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="为什么需要 Transformer" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="读到一句长句的结尾，你可能还要回头找开头的主语。模型怎样把相隔很远的词联系起来，又不用一路等待？"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="327f" text="循环神经网络选择逐个读取，把已经看过的信息交给一个隐藏状态，再让这个状态传到下一个位置。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="517f" text="这一集我们画出等待发生在哪里，再运行课程代码，看注意力改变了哪些依赖，也付出了什么代价。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="722f" text="先看最小的循环单元。当前输入和上一刻的隐藏状态一起进入函数，算出这一刻的新状态，再继续传递。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="921f" text="因此第四步还没算完，第五步就缺少一个必要输入。这里的箭头表示计算依赖，不只是阅读的先后顺序。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1119f" text="每一步内部的矩阵计算仍然能够并行，不同样本也能组成批次；被限制的是同一序列上的状态递推。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1324f" text="把四个状态扩成一千零二十四个，最关键的变化不是纸上画了多少格，而是必须连续等待多少次。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1510f" text="这条最长的计算依赖链叫串行深度。普通循环沿位置递推，深度随序列长度增长，更多核心不能抹去依赖。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1713f" text="注意力把不同位置之间的比较组织成矩阵运算，允许一起计算；这是每层的结构优势，不是整网瞬间完成。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="1931f" text="运行课程脚本，先看依赖深度表。六十四个元素的循环深度是六十四，树形归约深度是六，数字来自本次输出。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="2142f" text="长度变成四千零九十六时，表中分别是四千零九十六和十二。每轮合并更大范围，所以归约深度按对数增长。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="2349f" text="这里计算的是理想依赖图，不是显卡计时。表头写着加速比，但它只是深度的比值，不能当作实测训练提速。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2572f" text="少等待不等于少做所有工作。顺序求和与树形求和都要合并元素，但可以把树上互不依赖的分支同时处理。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2775f" text="课程还验证了十六项前缀和：两种实现没有一处差异，最后结果都是一百二十，这才是在比较相同输出。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="2973f" text="代码中的并行扫描有四轮依赖，实际仍用普通循环执行，而且重复做了更多加法；依赖深度与总工作量要分开。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="3200f" text="接着看这台机器的实际计时。十万个元素，递推用了一点零四毫秒，求平均用零点一六毫秒，均取三次中的最短值。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="3420f" text="一百万个元素时，两列变成十点五二和一点六五毫秒。输入扩大十倍，两条曲线的耗时都大致跟着增长。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="3619f" text="但两段函数的数学结果不同，内置求和也减少了解释器开销。这是普通处理器上的玩具测量，不是注意力硬件测速。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="3854f" text="再看信息如何通过网络。经典编码器若只把最后一个固定宽度的状态交给解码器，整句内容都要经过这个出口。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="4066f" text="句子变长，出口不会自动变宽。模型必须在有限表示中保留后续任务需要的信息，长句因此更容易丢掉细节。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="4273f" text="这个瓶颈针对只传最后状态的设计。带注意力的循环模型也能读取多个编码状态，并不一定要完全丢掉循环。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="4495f" text="假设开头的书与结尾的评价互相关联，循环网络需要把相关信息沿中间状态一路传递，越远经过的变换越多。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="4702f" text="反向传播也要经过这些变换，梯度可能消失或爆炸。门控结构能够缓解问题，却没有取消逐步传递的路径。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="4905f" text="完整自注意力让这两个位置在一层中直接交换信息，图上的路径缩短了；但连上线并不意味着模型已经学会关联。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="5136f" text="现在给每个位置一个查询，让它与其他位置的键比较，再把对应的值按权重汇合，得到这个位置的新表示。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="5339f" text="所有位置的查询可以组成矩阵，一起完成比较和汇合。在同一层内，不必等前一个位置先生成隐藏状态。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="5537f" text="这说的是已知输入上的计算。自回归生成下一个词时，仍要等待前面的输出，而且需要掩码阻止偷看未来。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="5756f" text="直接连接带来新的账单。四个位置产生十六个配对，八个位置产生六十四个，长度翻倍，配对数变成四倍。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="5958f" text="朴素实现显式保存分数矩阵，存储随长度平方增长；分块算法能避免完整物化，但精确全注意力仍有二次计算量。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="6174f" text="因此架构选择要看任务。循环式状态适合持续更新有限记忆，全注意力适合直接混合上下文，吞吐和资源需要实测。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="6410f" text="动手时先运行课程的主脚本，把深度表、计时表和前缀和检查一起保存。这里实际只有一个脚本，包含三组实验。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="6625f" text="再修改输入长度，先确认同类函数输出正确，再比较计时。不要把递推的加权累积和求平均当成同一个数学任务。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="6841f" text="若要验证显卡加速，还得实现可比较的模型，统一输入与精度，并处理预热和同步；当前实验只负责解释依赖结构。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="7077f" text="回到整张白板，循环把状态逐步传下去，串行深度随长度增长；注意力让位置直接交互，支持每层的批量计算。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="7288f" text="路径更短并不是没有成本，完整配对带来平方级计算。固定状态、直接访问与资源开销，构成今天看见的主要权衡。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="7508f" text="现在你能区分依赖深度、运算总量和真实耗时了。下一步亲自运行代码，再学习查询、键和值怎样算出注意力权重。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+<render:Video id="probe" composition={main.composition} timeline={program.timeline} start-frame="0" end-frame-exclusive="360"/>
+</svml>

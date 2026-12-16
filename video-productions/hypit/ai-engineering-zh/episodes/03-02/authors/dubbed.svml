@@ -1,0 +1,60 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="media" from="@hypit/media@1"/>
+<import as="pipeline" from="@hypit/media-pipeline@1"/>
+<import as="audio" from="@hypit/audio-track@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-03-02@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="8871f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<media:Audio id="narration" src="../assets/narration-dubbed.wav"/>
+<pipeline:Normalize id="voice" source={narration} video="none" audio="default" span-authority="audio" clock={clock}/>
+<audio:Track id="voice-track" timeline={program.timeline}><audio:Item source={voice.media} during="program" playback="once"/></audio:Track>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="多层网络与前向传播" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="上一课的感知机只能用一条直线做分类。今天的问题是：把它们接成多层以后，新的表达能力到底从哪里来？"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="333f" text="先让第一层把原始输入变成一组新特征，再让下一层组合这些特征。同一组数字，就能得到另一种表示。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="547f" text="我们会从零写出层和网络，追踪每一步的形状，再用真实代码验证异或。今天先完成计算，还不更新任何参数。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="789f" text="看这个二、三、一结构：左边两个节点存放输入，中间三个神经元生成隐藏表示，右边一个神经元给出结果。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="1009f" text="这里是全连接层，每个隐藏神经元都接收两个输入。三条不同的权重向量，让相同输入产生三个不同的输出。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1243f" text="输入节点不计算，隐藏层和输出层才执行乘、加和激活。隐藏并不神秘，只是这些中间值没有直接写在样本标签里。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1507f" text="先放大隐藏层中的一个神经元。它把两个输入分别乘上权重，求和后加上自己的偏置，再经过激活函数。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1737f" text="另外两个神经元重复同样的操作，但使用各自的参数。把三个结果收集起来，就得到长度为三的输出向量。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1960f" text="因此，一层既保存参数，也负责计算。课程里的 Layer 类，把权重矩阵和偏置向量放在一起，方便整层复用。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="2198f" text="这里的激活函数是西格莫伊德。它把负数推向零，把正数推向一，输入零时输出零点五，曲线连续而平滑。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="2433f" text="如果层与层之间没有非线性，连续的矩阵乘法和加偏置，还能合并成一次同类变换，单纯堆层并不够。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="2644f" text="加入非线性后，后一层组合的就不再是原始输入的简单线性变换。这才给多层网络表达复杂关系的机会。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2871f" text="本集统一把输入看成列向量。两个输入进入三个神经元，权重就有三行两列，每一行保存一个神经元的权重。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="3107f" text="三乘二的矩阵乘长度二的向量，得到长度三的结果。再加长度三的偏置，逐项激活，形状仍然是三。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="3333f" text="输出层接收三个数，只有一个神经元，所以权重是一行三列。记住：行数看本层，列数看上一层。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="3570f" text="现在把整条路径连起来。输入先经过第一层的矩阵乘、偏置和激活，生成隐藏向量，再交给第二层继续计算。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="3809f" text="课程的 Network 类保存一个层列表，用 current 接住每层的结果。下一次循环，就把它作为下一层的输入。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="4012f" text="整个过程只读取参数，不会根据答案修改权重。看到模型输出数字，只能说明完成了前向计算，不能说明它已经学会。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="4269f" text="打开代码，forward 先保存 last_input，再逐个遍历权重矩阵的行。每一行都对应一个神经元的计算。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="4500f" text="它用 zip 配对权重和输入，求出点积，加上对应的 biases，再把激活结果追加到 last_output 里。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="4713f" text="这个教学实现没有主动检查形状，而且 zip 会截断较长的列表。所以排查维度必须提前做，不能只等待程序报错。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="4959f" text="接下来构建二、二、一网络。隐藏层的两个神经元，分别用较大的正权重和负权重，近似实现或门与与非门。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="5201f" text="输出层把两个隐藏结果再组合起来，近似实现与门。我们把这些权重直接填入 Layer，然后交给 Network 串联。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="5419f" text="这是一组手工选好的参数，目的在于验证结构和前向传播。它没有经历训练，也不能把手工成功说成自动学习成功。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="5672f" text="输入零和一时，隐藏层的两个分数都等于十。实际运行后，两项激活值都约为零点九九九九五五。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="5890f" text="输出层接收这两个数，继续加权、加偏置和激活。最终输出也约为零点九九九九五五，按零点五的阈值判为一。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="6142f" text="四种输入全部运行，输出依次接近零、一、一、零，异或四项全对。这里展示的是课程代码的真实结果，保留六位小数。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="6436f" text="再看圆形任务：原点为中心，半径零点五。代码生成两百个点，其中三十五个在圆内，一百六十五个在圆外。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="6672f" text="数据种子固定为四十二，参数种子固定为七。随机二、八、一网络只分对三十五个点，准确率为百分之十七点五。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="6929f" text="总猜圆外就能达到百分之八十二点五，反而更高。前向传播已经跑通，但这次参数没有学好分类，需要后续的训练。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="7164f" text="每个全连接层的权重数，是输入数乘神经元数；再加上每个神经元一个偏置，就得到这一层的参数总数。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="7382f" text="二、三、一网络，隐藏层六个权重加三个偏置，输出层三个权重加一个偏置，总共十三个，实跑结果一致。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="7651f" text="同样计算，二、二、一有九个参数，二、八、一有三十三个。参数数量描述模型规模，却不能单独保证预测正确。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="7937f" text="回看整张图：每层先做加权求和，加偏置，再做非线性激活。一层的输出，就是下一层继续处理的输入。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="8166f" text="我们已经核对维度，追踪隐藏值，用手工参数解决异或，也看见随机圆分类的失败。计算和学习，现在可以清楚区分。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="8417f" text="下一步，亲手搭一个二、四、二、一网络，打印每层输出和参数量。下一课再让误差沿计算图回传，真正更新这些参数。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/><film:Track source={voice-track.audio}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+</svml>

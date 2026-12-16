@@ -1,0 +1,60 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="media" from="@hypit/media@1"/>
+<import as="pipeline" from="@hypit/media-pipeline@1"/>
+<import as="audio" from="@hypit/audio-track@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/whiteboard@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="8172f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<media:Audio id="narration" src="../assets/narration-cosy-master.wav"/>
+<pipeline:Normalize id="voice" source={narration} video="none" audio="default" span-authority="audio" clock={clock}/>
+<audio:Track id="voice-track" timeline={program.timeline}><audio:Item source={voice.media} during="program" playback="once"/></audio:Track>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="从零实现 Self-Attention" during="program">
+<board:Event id="question-0" scene="question" beat="0" at="0f" text="读一句话时，一个词的意思，往往要看其他词。循环神经网络逐步传递信息，距离越远，信息越可能被挤在有限的状态里。"/>
+<board:Event id="question-1" scene="question" beat="1" at="278f" text="自注意力换了个办法：让每个位置直接查看整段序列，再决定从哪里取信息。它也可以关注自己。"/>
+<board:Event id="question-2" scene="question" beat="2" at="483f" text="今天我们从零搭出这个过程。不调用现成的注意力层，只用矩阵乘法、一个 softmax，和一次加权求和。"/>
+<board:Event id="lookup-0" scene="lookup" beat="0" at="721f" text="想象你走进一间资料室。你带着一个问题，每份资料都有标签，也有真正的内容。"/>
+<board:Event id="lookup-1" scene="lookup" beat="1" at="878f" text="问题叫 Query，标签叫 Key，内容叫 Value。问题和标签比较，得到匹配分数。"/>
+<board:Event id="lookup-2" scene="lookup" beat="2" at="1053f" text="普通查找只返回一个精确命中。注意力则把所有内容按权重混合：更匹配的信息，占比更大。"/>
+<board:Event id="qkv-0" scene="qkv" beat="0" at="1284f" text="把四个词的向量叠在一起，得到输入矩阵 X。这里用四行、八列，分别表示四个位置和八个特征。"/>
+<board:Event id="qkv-1" scene="qkv" beat="1" at="1551f" text="同一个 X，分别乘上三个可学习矩阵，得到 Q、K、V。Q 和 K 的最后一维必须相同，才能做点积。"/>
+<board:Event id="qkv-2" scene="qkv" beat="2" at="1776f" text="这就是 self 的含义：三个视角都来自同一段输入。权重矩阵需要通过训练学习，并不是给每个词手工贴标签。"/>
+<board:Event id="scores-0" scene="scores" beat="0" at="2045f" text="现在，让第一个 Query 和每一个 Key 做点积。一行分数就出来了。再对其余位置重复。"/>
+<board:Event id="scores-1" scene="scores" beat="1" at="2199f" text="把所有比较合并起来，就是 Q 乘 K 的转置。四个位置产生四乘四的分数矩阵。"/>
+<board:Event id="scores-2" scene="scores" beat="2" at="2355f" text="行表示谁在提问，列表示看向谁。注意，分数还不是概率，也还没有用到 Value。"/>
+<board:Event id="scale-0" scene="scale" beat="0" at="2559f" text="维度变大，点积的波动通常也变大。在分量近似独立、方差为一的假设下，点积的方差随维度增长。"/>
+<board:Event id="scale-1" scene="scale" beat="1" at="2807f" text="所以，我们把分数除以 Key 维度的平方根。这里维度是四，就除以二。"/>
+<board:Event id="scale-2" scene="scale" beat="2" at="2976f" text="这能缓解 softmax 过早变得极端，帮助保持有用的梯度。它是一种尺度控制，并不是把分数直接变成概率。"/>
+<board:Event id="softmax-0" scene="softmax" beat="0" at="3221f" text="接着按行做 softmax。以三个分数二、一、零为例，权重大约是零点六六五、零点二四五、零点零九零。"/>
+<board:Event id="softmax-1" scene="softmax" beat="1" at="3498f" text="数值实现时，先减去每行最大值，再求指数，最后除以这一行的指数之和。减去最大值，不改变结果。"/>
+<board:Event id="softmax-2" scene="softmax" beat="2" at="3735f" text="每行的权重都非负，而且总和为一。大的分数拿到更多份额，小的分数通常也不会完全消失。"/>
+<board:Event id="values-0" scene="values" beat="0" at="3960f" text="有了权重，才轮到 Value 出场。把每一份内容乘上对应权重，再加起来。"/>
+<board:Event id="values-1" scene="values" beat="1" at="4116f" text="矩阵形式就是权重矩阵乘 V。四个位置、每份内容三维，最后输出仍有四行，每行三维。"/>
+<board:Event id="values-2" scene="values" beat="2" at="4349f" text="因此，Query 和 Key 决定从哪里取，Value 决定取到什么。完整公式，就是缩放、softmax，再乘 V。"/>
+<board:Event id="code-0" scene="code" beat="0" at="4573f" text="把图翻译成代码。先算三个投影，再计算 Q 乘 K 的转置，除以维度的平方根。"/>
+<board:Event id="code-1" scene="code" beat="1" at="4754f" text="然后减去行最大值、求指数、逐行归一化。最后乘 V，同时返回输出和权重，方便检查。"/>
+<board:Event id="code-2" scene="code" beat="2" at="4965f" text="这里演示不带批次维度的二维矩阵。如果加入批次或多个头，要交换最后两个轴，不能直接把所有轴倒过来。"/>
+<board:Event id="check-0" scene="check" beat="0" at="5233f" text="随机生成输入和投影矩阵，我们已经能画出注意力热力图，并检查输出形状、每行权重和是否正确。"/>
+<board:Event id="check-1" scene="check" beat="1" at="5486f" text="但随机初始化不代表模型理解了句子。某个格子颜色深，只说明这次计算的权重大，不能解读成学会了语法。"/>
+<board:Event id="check-2" scene="check" beat="2" at="5734f" text="真正有用的投影来自训练。而且注意力权重本身，也不是一个词为什么影响预测的完整解释。"/>
+<board:Event id="mask-0" scene="mask" beat="0" at="5954f" text="默认情况下，每个位置都能看见整段输入。自回归生成需要加一条规则：只能看当前和更早的位置。"/>
+<board:Event id="mask-1" scene="mask" beat="1" at="6181f" text="在 softmax 之前，把矩阵右上角的未来位置设成负无穷。取指数后，这些位置的权重就变成零。"/>
+<board:Event id="mask-2" scene="mask" beat="2" at="6390f" text="保留对角线，意味着可以看自己。不要把整行全部屏蔽，否则普通 softmax 会产生无效数值。"/>
+<board:Event id="heads-0" scene="heads" beat="0" at="6621f" text="一个头只有一套投影视角。多头注意力把特征拆成几组，让每一组并行执行刚才的完整计算。"/>
+<board:Event id="heads-1" scene="heads" beat="1" at="6843f" text="例如模型维度八、两个头，每个头四维。各头分别算出结果，再拼接，最后乘输出投影矩阵。"/>
+<board:Event id="heads-2" scene="heads" beat="2" at="7083f" text="不同的投影允许不同的信息组合，但不能预先断言某个头一定负责语法或指代。它们的作用仍然需要训练和分析。"/>
+<board:Event id="recap-0" scene="recap" beat="0" at="7368f" text="现在回到整张图。输入产生 Q、K、V；Q 和 K 打分，除以维度平方根，按行做 softmax。"/>
+<board:Event id="recap-1" scene="recap" beat="1" at="7618f" text="权重与 V 加权汇合，得到每个位置的新表示。需要生成时加因果掩码，需要更多视角时使用多头。"/>
+<board:Event id="recap-2" scene="recap" beat="2" at="7829f" text="你已经实现了自注意力的核心前向计算。完整 Transformer 还需要位置信息、残差连接、归一化和前馈网络。下一步，运行代码，亲自检查这张矩阵。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/><film:Track source={voice-track.audio}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+</svml>

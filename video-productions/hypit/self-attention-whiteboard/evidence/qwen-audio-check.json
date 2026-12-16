@@ -1,0 +1,254 @@
+[
+  {
+    "segment": "check-0",
+    "duration": 9.68,
+    "peak_db": -10.089438455699515,
+    "rms_db": -25.45386396141371,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "check-1",
+    "duration": 10.56,
+    "peak_db": -7.5013522080063115,
+    "rms_db": -25.767211767406547,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "check-2",
+    "duration": 8.48,
+    "peak_db": -7.704897307572982,
+    "rms_db": -25.833875551369204,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "code-0",
+    "duration": 7.36,
+    "peak_db": -7.356708727953811,
+    "rms_db": -26.729698851798847,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "code-1",
+    "duration": 8.64,
+    "peak_db": -12.312588650652433,
+    "rms_db": -28.880694170594783,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "code-2",
+    "duration": 10.0,
+    "peak_db": -7.103230436568597,
+    "rms_db": -23.88088222797763,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "heads-0",
+    "duration": 8.64,
+    "peak_db": -10.470307704815403,
+    "rms_db": -29.930205717394728,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "heads-1",
+    "duration": 7.68,
+    "peak_db": -8.736962692086534,
+    "rms_db": -25.443945287197142,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "heads-2",
+    "duration": 10.96,
+    "peak_db": -12.277652898625359,
+    "rms_db": -27.4437874429429,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "lookup-0",
+    "duration": 8.16,
+    "peak_db": -9.40566973788979,
+    "rms_db": -26.286030874898493,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "lookup-1",
+    "duration": 8.16,
+    "peak_db": -5.778031622366132,
+    "rms_db": -23.802665987767252,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "lookup-2",
+    "duration": 7.92,
+    "peak_db": -7.834578570393643,
+    "rms_db": -26.878538507470836,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "mask-0",
+    "duration": 10.8,
+    "peak_db": -8.894945504804884,
+    "rms_db": -28.368460084795494,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "mask-1",
+    "duration": 9.2,
+    "peak_db": -10.714390085948649,
+    "rms_db": -26.986436115979853,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "mask-2",
+    "duration": 9.28,
+    "peak_db": -4.164213975161585,
+    "rms_db": -25.257996183930857,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "qkv-0",
+    "duration": 9.6,
+    "peak_db": -7.127284424907447,
+    "rms_db": -25.488322307227897,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "qkv-1",
+    "duration": 9.92,
+    "peak_db": -7.710047553581017,
+    "rms_db": -25.70627678779315,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "qkv-2",
+    "duration": 10.88,
+    "peak_db": -12.516242691061004,
+    "rms_db": -28.808161124084847,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "question-0",
+    "duration": 11.84,
+    "peak_db": -9.85548346011981,
+    "rms_db": -26.58113209607756,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "question-1",
+    "duration": 8.8,
+    "peak_db": -5.63080962943875,
+    "rms_db": -27.4426899065924,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "question-2",
+    "duration": 11.92,
+    "peak_db": -8.847835479417638,
+    "rms_db": -26.041670548552883,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "recap-0",
+    "duration": 16.08,
+    "peak_db": -8.559049251109084,
+    "rms_db": -27.98401300577551,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "recap-1",
+    "duration": 9.92,
+    "peak_db": -5.720481740780459,
+    "rms_db": -24.045029706700358,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "recap-2",
+    "duration": 15.04,
+    "peak_db": -8.285058981887456,
+    "rms_db": -25.749051978563983,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "scale-0",
+    "duration": 13.04,
+    "peak_db": -7.966225371116657,
+    "rms_db": -26.98228929762541,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "scale-1",
+    "duration": 6.16,
+    "peak_db": -7.346821544600425,
+    "rms_db": -23.657936386104854,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "scale-2",
+    "duration": 8.4,
+    "peak_db": -9.001886673395056,
+    "rms_db": -25.88800936169691,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "scores-0",
+    "duration": 7.68,
+    "peak_db": -11.340739383622338,
+    "rms_db": -27.369684813073576,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "scores-1",
+    "duration": 7.84,
+    "peak_db": -7.481257601847609,
+    "rms_db": -26.183374546482085,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "scores-2",
+    "duration": 8.72,
+    "peak_db": -8.401426707993082,
+    "rms_db": -26.10212040118155,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "softmax-0",
+    "duration": 9.68,
+    "peak_db": -7.136924702964821,
+    "rms_db": -24.86781258292597,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "softmax-1",
+    "duration": 10.72,
+    "peak_db": -9.337055531162235,
+    "rms_db": -26.291561660280557,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "softmax-2",
+    "duration": 8.48,
+    "peak_db": -9.68567870598118,
+    "rms_db": -25.726427802489233,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "values-0",
+    "duration": 5.76,
+    "peak_db": -10.772831952433034,
+    "rms_db": -26.924097587595398,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "values-1",
+    "duration": 8.48,
+    "peak_db": -10.23978805700423,
+    "rms_db": -26.2416415370365,
+    "clipped_samples": 0
+  },
+  {
+    "segment": "values-2",
+    "duration": 10.4,
+    "peak_db": -8.126881424088596,
+    "rms_db": -24.566688185262933,
+    "clipped_samples": 0
+  }
+]

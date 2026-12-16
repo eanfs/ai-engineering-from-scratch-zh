@@ -1,0 +1,16 @@
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+GPU-26ce8ce1-d6e8-1fbb-8d0a-2a6bcc4ec900, 1467155, /usr/lib/ollama/llama-server, 836 MiB
+GPU-26ce8ce1-d6e8-1fbb-8d0a-2a6bcc4ec900, 3160637, /usr/lib/ollama/llama-server, 6326 MiB
+GPU-a8ff55cb-7f77-6448-b94b-52c702d3aa34, 3160637, /usr/lib/ollama/llama-server, 6408 MiB
+GPU-a8ff55cb-7f77-6448-b94b-52c702d3aa34, 1019081, /home/project/fish-speech-s2/src/.venv/bin/python, 2784 MiB
+GPU-8abae810-c4fe-b748-f7bf-5ae02cc2ebe1, 3160637, /usr/lib/ollama/llama-server, 6302 MiB
+GPU-8abae810-c4fe-b748-f7bf-5ae02cc2ebe1, 1019081, /home/project/fish-speech-s2/src/.venv/bin/python, 2784 MiB
+GPU-85dda451-b8ee-a0c4-cef2-e8bf461ab8e5, 3160637, /usr/lib/ollama/llama-server, 6288 MiB
+GPU-85dda451-b8ee-a0c4-cef2-e8bf461ab8e5, 178077, /home/project/cosyvoice3/venv/bin/python, 1988 MiB
+GPU-75771f8c-4480-658e-6bca-a7cdba52060c, 3160637, /usr/lib/ollama/llama-server, 6420 MiB
+GPU-75771f8c-4480-658e-6bca-a7cdba52060c, 1019081, /home/project/fish-speech-s2/src/.venv/bin/python, 2784 MiB
+GPU-423b97d3-1ef2-fd09-20e2-0036b4f6fd27, 3160637, /usr/lib/ollama/llama-server, 6288 MiB
+GPU-423b97d3-1ef2-fd09-20e2-0036b4f6fd27, 1019081, /home/project/fish-speech-s2/src/.venv/bin/python, 2012 MiB
+GPU-ab5c816d-0f56-6a05-a7b3-a2f1b0b91f01, 3160637, /usr/lib/ollama/llama-server, 6314 MiB
+GPU-ab5c816d-0f56-6a05-a7b3-a2f1b0b91f01, 1019081, /home/project/fish-speech-s2/src/.venv/bin/python, 2148 MiB
+GPU-2f1afed0-2db2-9eb0-ab60-13d70f5cd9b5, 3160637, /usr/lib/ollama/llama-server, 7002 MiB

@@ -1,0 +1,21 @@
+{
+  "slug": "14-01",
+  "phase": "14-agent-engineering",
+  "lesson": "01-the-agent-loop",
+  "tier": "T-M",
+  "reason": "观察、执行与结果回流的九场景机制演示",
+  "sceneCount": 9,
+  "source": "phases/14-agent-engineering/01-the-agent-loop/docs/zh.md",
+  "code": "phases/14-agent-engineering/01-the-agent-loop/code/main.py",
+  "sourceCommit": "7f343576d4dee5c1dfea2b2f41230cbe4aebc507",
+  "title": "Agent 循环：观察、思考、行动",
+  "durationTargetSeconds": [
+    180,
+    240
+  ],
+  "eventCount": 27,
+  "audioMode": "none",
+  "deliveryVersion": "silent-v2",
+  "timingStatus": "provisional reading schedule",
+  "openingTitleSeconds": 5
+}

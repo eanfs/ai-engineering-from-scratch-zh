@@ -1,0 +1,32 @@
+{
+  "video": "episodes/00-01/output/00-01-dubbed.mp4",
+  "durationSeconds": 153.958333,
+  "width": 1280,
+  "height": 720,
+  "fps": "24/1",
+  "frames": 3695,
+  "codec": "h264",
+  "decode": "passed",
+  "sampleTimes": [
+    2.5,
+    14.128,
+    25.074,
+    37.724,
+    50.158,
+    60.336,
+    72.914,
+    84.892,
+    95.502,
+    106.232,
+    117.634,
+    131.196,
+    142.886,
+    151.95833333333334
+  ],
+  "audioStreams": 1,
+  "subtitleStreams": 0,
+  "siblingSubtitles": [],
+  "narration": true,
+  "timing": "real narration timeline",
+  "bytes": 8465791
+}

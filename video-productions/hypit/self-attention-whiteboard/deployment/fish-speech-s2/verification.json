@@ -1,0 +1,17 @@
+{
+  "unauthenticated_status": 401,
+  "health": {
+    "status": "ok"
+  },
+  "status": 200,
+  "content_type": "audio/wav",
+  "generation_seconds": 22.74,
+  "sample_rate": 44100,
+  "duration_seconds": 8.962902494331066,
+  "peak": 0.88330078125,
+  "finite": true,
+  "text": "你好，这是语音测试。今天，我们一起理解自注意力，让复杂的知识变得清楚、自然。",
+  "device": "cuda, physical GPUs 5/1/2/4/6",
+  "model": "fishaudio/s2-pro",
+  "voice": "unconditioned, seed 42"
+}

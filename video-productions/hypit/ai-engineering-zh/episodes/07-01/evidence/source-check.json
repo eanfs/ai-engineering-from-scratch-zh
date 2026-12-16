@@ -1,0 +1,15 @@
+{
+  "format": "hypit.cli-check@1",
+  "sourceKind": "run",
+  "ok": true,
+  "run": "episodes/07-01/runs/silent.svrun",
+  "author": "episodes/07-01/authors/silent.svml",
+  "frontend": "@hypit/run-markup@1",
+  "targetCount": 1,
+  "targets": [
+    "final.video"
+  ],
+  "candidates": 0,
+  "satisfactions": 0,
+  "historicalOutputCount": 0
+}

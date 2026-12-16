@@ -1,0 +1,18 @@
+{
+  "slug": "07-05",
+  "phase": "07-transformers-deep-dive",
+  "lesson": "05-full-transformer",
+  "title": "完整的 Transformer",
+  "chapter": "第 07 章 · Transformer 深入",
+  "tier": "T-L",
+  "reason": "13 场（12 场正文 + 1 场开场回顾），T-L 档。结构：封面立题 → s01 回顾 07-02/03/04 并提问 → s02 六部件（一个入口 + 三个能力 + 两个深度守卫）→ s03 残差流 → s04/s05 两种 block → s06 cross-attention 非方阵 → s07 pre/post-norm → s08 2026 零件升级 → s09 SwiGLU 参数账 → s10 参数量账 → s11 三种架构选型 → s12 回顾 → s13 收束+互动。",
+  "sceneCount": 13,
+  "source": "phases/07-transformers-deep-dive/05-full-transformer/docs/zh.md",
+  "code": "phases/07-transformers-deep-dive/05-full-transformer/code/main.py",
+  "sourceCommit": "323dd341643ffaef45bc26975b6196416c4ca505",
+  "targetDurationSeconds": 387,
+  "narrationEvents": 39,
+  "audio": false,
+  "previewMode": "silent",
+  "hook": "封面用「完整的 Transformer / 注意力是主角，其余都是让你能叠深的脚手架」立题，s01 回顾前三课的三块拼图——Q/K/V 三个投影、多头拆成的并行关系组、位置编码补上的顺序——拼成一个注意力层，抛出「一层注意力怎么往上叠几十层不崩」，s12–s13 回顾六部件与两种 block 并邀请观众猜「只留编码器、不要解码器会学到什么」。"
+}

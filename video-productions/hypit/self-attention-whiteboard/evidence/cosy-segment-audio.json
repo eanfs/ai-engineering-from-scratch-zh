@@ -1,0 +1,74 @@
+[
+  {
+    "scene": "qkv",
+    "seconds": 31.04,
+    "peak_dbfs": -0.56,
+    "clipped": 0
+  },
+  {
+    "scene": "heads",
+    "seconds": 30.48,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "scores",
+    "seconds": 20.8,
+    "peak_dbfs": -1.22,
+    "clipped": 0
+  },
+  {
+    "scene": "recap",
+    "seconds": 32.48,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "softmax",
+    "seconds": 30.12,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "code",
+    "seconds": 26.84,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "check",
+    "seconds": 29.4,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "scale",
+    "seconds": 26.92,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "question",
+    "seconds": 29.4,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "lookup",
+    "seconds": 22.8,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "values",
+    "seconds": 24.92,
+    "peak_dbfs": -0.09,
+    "clipped": 0
+  },
+  {
+    "scene": "mask",
+    "seconds": 27.12,
+    "peak_dbfs": -1.04,
+    "clipped": 0
+  }
+]

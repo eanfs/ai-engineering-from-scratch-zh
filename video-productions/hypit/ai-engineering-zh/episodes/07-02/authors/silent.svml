@@ -1,0 +1,55 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-07-02@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="7920f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="从零实现 Self-Attention" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="一句话里的词并不孤立，读到一个位置时，经常需要参考别处的信息。怎样让模型自己决定参考谁？"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="313f" text="自注意力为每个位置生成一组权重，再按这些权重混合整段输入的信息，得到这个位置新的表示。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="501f" text="今天只用课程里的数组运算，把投影、打分、缩放和汇合逐步接起来，再检查真实代码的输出。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="701f" text="想象一次资料查找，你带着问题，资料有用于匹配的标签，也有真正要带走的内容，这三者各有职责。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="899f" text="查询向量叫做 Query，键向量叫做 Key，值向量叫做 Value，查询和键比较，决定各份内容的份额。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1127f" text="它不是选中一个条目的硬查找，而是将多个值加权混合。这里的类比用于理解计算，不是人工设置语义标签。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1353f" text="课程实际脚本使用六个位置，每个输入十六维。把它们叠成六行十六列的矩阵，再分别乘三个投影矩阵。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1554f" text="查询和键都投影到八维，才能进行点积；值在本次实验里也是八维，但一般并不要求它与查询维度相同。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1756f" text="三个投影都来自同一个输入，这就是自注意力中的自身。投影参数初始化以后，还需要通过训练学习有用的表示。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="1991f" text="第一个查询与六个键分别做点积，就得到第一行分数。其余查询重复同样的计算，形成六乘六的矩阵。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="2188f" text="矩阵表达式是查询乘键的转置，行代表发起查询的位置，列代表被参考的位置，方向不能互相混淆。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="2381f" text="分数此时还不是概率，也没有汇合任何内容。我们先整理查询与键的匹配关系，值向量要稍后才会参与。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2598f" text="维度增加时，点积的波动可能扩大。在分量近似独立、均值为零且方差为一的假设下，点积方差随维度增长。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2809f" text="所以将分数除以键维度的平方根。本次键有八维，就除以根号八，先控制尺度，再把分数交给归一化函数。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="3015f" text="缩放能够缓解权重过早集中到单个位置，帮助保持有用的梯度，但不是保证训练成功，也不会直接产生概率。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="3241f" text="每行先减去本行最大值，再求指数，最后除以该行的指数之和。减去同一个常数不会改变最终的权重。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="3438f" text="实际脚本输入二、一、零点一，得到约零点六五九、零点二四二四和零点零九八六，总和是一。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="3622f" text="减最大值主要防止指数溢出；非负且行和为一是检查重点。别把全矩阵混在一起归一化，否则每个位置失去独立分布。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="3866f" text="现在轮到内容向量出场。把每个值向量乘上对应权重，再相加，这就得到发起查询的那个位置的新表示。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="4068f" text="权重矩阵六乘六，值矩阵六乘八，两者相乘得到六乘八的输出。位置数量保留，输出宽度由值的维度决定。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="4274f" text="因此查询和键负责决定从哪里取，值负责提供取到什么。每行使用自己的权重，整段输入就得到六个不同的信息组合。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="4517f" text="课程的核心函数先计算查询乘键的转置，除以根号维度，再调用稳定的归一化函数，最后用权重乘值。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="4715f" text="同时返回输出和权重，才能检查形状与每行权重和。当前代码接收二维矩阵，直接转置在这里才符合预期。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="4921f" text="加入批次或多头维度以后，应交换最后两个轴，不能把所有轴一起倒过来。先确认形状，再扩展实现范围。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="5142f" text="实际运行固定种子的课程脚本，第一行权重依次约为零点一七六、零点二九九、零点一二七等六个数。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="5340f" text="热力图越深表示本次权重越大，但输入嵌入和投影都只是随机初始化，没有训练过，不能据此宣称学会语法。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="5550f" text="单头输出确实是六乘八，各行权重和通过检查。这些证据验证前向计算的结构，不等于验证模型具有语言能力。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="5781f" text="默认的双向自注意力允许看到整段输入。用于预测下一个词时，当前位置只能参考自己以及更早的位置。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="5982f" text="做法是在归一化之前，把右上角的未来位置设成负无穷，取指数后权重就变成零，对角线仍然保留。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="6175f" text="这是本课的扩展练习，原脚本没有掩码参数。我们另做确定性检查，验证未来权重为零，也避免屏蔽整行。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="6397f" text="课程代码还实现了两个注意力头，每个头各自从十六维输入投影出八维查询、键和值，并独立执行同一套计算。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="6612f" text="两份六乘八的输出沿最后一维拼接，变成六乘十六，再乘输出投影矩阵，得到本次实跑的六乘十六结果。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="6814f" text="多个头允许学习不同的信息组合，但不能事先指定某个头专管语法。代码用循环演示各头，实际并行需要批量实现。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="7053f" text="回顾这条流水线，同一输入生成查询、键和值；查询与键打分并缩放，再逐行归一化，最后汇合值。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="7246f" text="需要自回归预测时加入因果掩码，需要更多投影视角时使用多头。每一步都能通过矩阵形状和简单性质检查。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="7456f" text="现在运行课程代码，再修改输入或添加掩码，观察权重和输出。完整的 Transformer 还需要位置、残差、归一化与前馈网络。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+<render:Video id="probe" composition={main.composition} timeline={program.timeline} start-frame="0" end-frame-exclusive="360"/>
+</svml>

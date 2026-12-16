@@ -1,0 +1,17 @@
+03-02 assertDeck PASS
+12 scenes / 36 events
+chapter: 第 03 章 · 深度学习核心
+330-second silent preview content
+s01: title drawn; beats 0,1,2; min-font 28; chars 143
+s02: title drawn; beats 0,1,2; min-font 28; chars 147
+s03: title drawn; beats 0,1,2; min-font 29; chars 145
+s04: title drawn; beats 0,1,2; min-font 28; chars 138
+s05: title drawn; beats 0,1,2; min-font 29; chars 135
+s06: title drawn; beats 0,1,2; min-font 29; chars 157
+s07: title drawn; beats 0,1,2; min-font 26; chars 165
+s08: title drawn; beats 0,1,2; min-font 26; chars 156
+s09: title drawn; beats 0,1,2; min-font 28; chars 145
+s10: title drawn; beats 0,1,2; min-font 28; chars 149
+s11: title drawn; beats 0,1,2; min-font 28; chars 143
+s12: title drawn; beats 0,1,2; min-font 29; chars 151
+Structure and text anchors checked. Rendered-video visual inspection remains with main agent.

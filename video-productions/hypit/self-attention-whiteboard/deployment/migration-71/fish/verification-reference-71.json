@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "text": "你好，今天我们一起理解自注意力，让复杂的知识变得清楚、自然。",
+  "voice": "gentle-female synthetic reference",
+  "sample_rate": 44100,
+  "duration_seconds": 7.291065759637188,
+  "generation_seconds": 20.51,
+  "finite": true,
+  "peak": 0.33056640625
+}

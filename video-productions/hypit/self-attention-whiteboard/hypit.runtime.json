@@ -1,0 +1,50 @@
+{
+  "format": "hypit.runtime-local@1",
+  "dataRoot": ".hypit/runtimes/local",
+  "credentials": {
+    "platform": {
+      "use": "@hypit/credential-store-platform"
+    }
+  },
+  "endpoints": {
+    "media.local": {
+      "use": "@hypit/provider-media-local"
+    },
+    "hyperframes.local": {
+      "use": "@hypit/provider-hyperframes-local",
+      "config": {
+        "workers": 2,
+        "browserCapacity": 2,
+        "defaultConcurrency": 1,
+        "browserVersion": "152.0.7977.30"
+      }
+    },
+    "doubao.default": {
+      "use": "@production/doubao-speech",
+      "config": {
+        "apiKey": {
+          "store": "platform",
+          "key": "volcengine.doubao.default"
+        }
+      }
+    },
+    "qwen.remote": {
+      "use": "@production/qwen-speech",
+      "config": {
+        "apiKey": {
+          "store": "platform",
+          "key": "qwen.tts.dev71"
+        }
+      }
+    },
+    "cosy.remote": {
+      "use": "@production/cosy-speech",
+      "config": {
+        "apiKey": {
+          "store": "platform",
+          "key": "cosyvoice.tts.dev182"
+        }
+      }
+    }
+  }
+}

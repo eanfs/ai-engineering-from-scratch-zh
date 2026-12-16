@@ -1,0 +1,18 @@
+{
+  "slug": "14-03",
+  "phase": "14-agent-engineering",
+  "lesson": "03-reflexion-verbal-rl",
+  "title": "Reflexion：言语强化学习",
+  "chapter": "第 14 章 · 智能体工程",
+  "tier": "T-M",
+  "reason": "三组件、三种评估器、实跑轨迹、泛化与失效边界、记忆腐烂，需要 9 个连续场景。",
+  "sceneCount": 9,
+  "source": "phases/14-agent-engineering/03-reflexion-verbal-rl/docs/zh.md",
+  "code": "phases/14-agent-engineering/03-reflexion-verbal-rl/code/main.py",
+  "sourceCommit": "970bb2166b8d73ef5a2ffcbe7d55e2b149e0809c",
+  "targetDurationSeconds": 225,
+  "narrationEvents": 27,
+  "audio": true,
+  "previewMode": "dubbed",
+  "hook": "基线连试 4 次都不改答案，Reflexion 第 3 次就成功——开场用实跑对比做钩子。"
+}

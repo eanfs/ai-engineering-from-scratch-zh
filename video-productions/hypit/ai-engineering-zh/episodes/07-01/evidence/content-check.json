@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "sceneCount": 12,
+  "eventCount": 36,
+  "scenes": [
+    {
+      "id": "s01",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 136
+    },
+    {
+      "id": "s02",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 136
+    },
+    {
+      "id": "s03",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 137
+    },
+    {
+      "id": "s04",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 145
+    },
+    {
+      "id": "s05",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 142
+    },
+    {
+      "id": "s06",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 148
+    },
+    {
+      "id": "s07",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 145
+    },
+    {
+      "id": "s08",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 145
+    },
+    {
+      "id": "s09",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 140
+    },
+    {
+      "id": "s10",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 148
+    },
+    {
+      "id": "s11",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 151
+    },
+    {
+      "id": "s12",
+      "lines": 3,
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "characters": 151
+    }
+  ]
+}

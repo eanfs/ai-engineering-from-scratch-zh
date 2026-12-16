@@ -1,0 +1,94 @@
+Codemap diff report
+generated: 2026-10-14T09:42:19.697Z
+root: .
+baseline: 2026-10-14T09:40:51.707Z
+
+source files now:    79
+source files before: 79
+total considered:    79
+added: 0  removed: 0  changed: 0  unchanged: 79
+diff: 0/79 = 0.00%
+
+threshold(30%): within limit
+gate result: PASS
+
+UNCHANGED (79):
+  ai-engineering-zh/episodes/03-01/deck.ts
+  ai-engineering-zh/episodes/03-01/src/activation.ts
+  ai-engineering-zh/episodes/03-02/deck.ts
+  ai-engineering-zh/episodes/03-02/src/activation.ts
+  ai-engineering-zh/episodes/03-03/deck.ts
+  ai-engineering-zh/episodes/03-03/src/activation.ts
+  ai-engineering-zh/episodes/07-01/deck.ts
+  ai-engineering-zh/episodes/07-01/src/activation.ts
+  ai-engineering-zh/episodes/07-02/deck.ts
+  ai-engineering-zh/episodes/07-02/evidence/check_attention.py
+  ai-engineering-zh/episodes/07-02/src/activation.ts
+  ai-engineering-zh/episodes/07-03/deck.ts
+  ai-engineering-zh/episodes/07-03/src/activation.ts
+  ai-engineering-zh/episodes/14-01/deck.ts
+  ai-engineering-zh/episodes/14-01/src/activation.ts
+  ai-engineering-zh/episodes/14-02/deck.ts
+  ai-engineering-zh/episodes/14-02/src/activation.ts
+  ai-engineering-zh/episodes/14-03/deck.ts
+  ai-engineering-zh/episodes/14-03/src/activation.ts
+  ai-engineering-zh/packages/board-kit/src/camera.ts
+  ai-engineering-zh/packages/board-kit/src/components.ts
+  ai-engineering-zh/packages/board-kit/src/deck-entry.ts
+  ai-engineering-zh/packages/board-kit/src/deck.ts
+  ai-engineering-zh/packages/board-kit/src/index.ts
+  ai-engineering-zh/packages/board-kit/src/layout.ts
+  ai-engineering-zh/packages/board-kit/src/package.ts
+  ai-engineering-zh/packages/board-kit/src/primitives.ts
+  ai-engineering-zh/packages/board-kit/src/render.ts
+  ai-engineering-zh/packages/board-kit/src/theme.ts
+  ai-engineering-zh/packages/board-kit/test/camera.test.ts
+  ai-engineering-zh/packages/board-kit/test/components.test.ts
+  ai-engineering-zh/packages/board-kit/test/deck.test.ts
+  ai-engineering-zh/packages/board-kit/test/layout.test.ts
+  ai-engineering-zh/packages/board-kit/test/primitives.test.ts
+  ai-engineering-zh/packages/doubao-speech/src/activation.js
+  ai-engineering-zh/packages/doubao-speech/src/provider.js
+  ai-engineering-zh/tools/cosy_tts.py
+  ai-engineering-zh/tools/dub.py
+  ai-engineering-zh/tools/package-batch.py
+  ai-engineering-zh/tools/prepare-silent.mjs
+  ai-engineering-zh/tools/preview-canvas.mjs
+  ai-engineering-zh/tools/validate-delivery.py
+  ai-engineering-zh/tools/volc_tts.py
+  self-attention-whiteboard/assemble_cosy.py
+  self-attention-whiteboard/assemble_qwen.py
+  self-attention-whiteboard/author.py
+  self-attention-whiteboard/deployment/cosyvoice3/download_model.py
+  self-attention-whiteboard/deployment/cosyvoice3/download_wetext.py
+  self-attention-whiteboard/deployment/cosyvoice3/patch_for_shared_gpu.py
+  self-attention-whiteboard/deployment/cosyvoice3/server.py
+  self-attention-whiteboard/deployment/cosyvoice3/transcribe_paragraphs.py
+  self-attention-whiteboard/deployment/cosyvoice3/verify_service.py
+  self-attention-whiteboard/deployment/fish-speech-s2/download_model.py
+  self-attention-whiteboard/deployment/fish-speech-s2/multi_gpu.py
+  self-attention-whiteboard/deployment/fish-speech-s2/serve.py
+  self-attention-whiteboard/deployment/fish-speech-s2/test_service.py
+  self-attention-whiteboard/deployment/migration-71/cosy/verify_service.py
+  self-attention-whiteboard/deployment/migration-71/fish/serve.py
+  self-attention-whiteboard/deployment/migration-71/fish/shared_gpu.py
+  self-attention-whiteboard/deployment/migration-71/fish/test_service.py
+  self-attention-whiteboard/deployment/qwen3-tts/download.py
+  self-attention-whiteboard/deployment/qwen3-tts/server.py
+  self-attention-whiteboard/deployment/qwen3-tts/test_server.py
+  self-attention-whiteboard/evidence/canvas-revision-source/render-before-cosy.ts
+  self-attention-whiteboard/evidence/canvas-revision-source/render-before-title.ts
+  self-attention-whiteboard/evidence/canvas-revision-source/render-before.ts
+  self-attention-whiteboard/export_cosy.py
+  self-attention-whiteboard/make_voice.py
+  self-attention-whiteboard/master_cosy.py
+  self-attention-whiteboard/master_qwen.py
+  self-attention-whiteboard/packages/cosy-speech/src/activation.js
+  self-attention-whiteboard/packages/cosy-speech/src/provider.js
+  self-attention-whiteboard/packages/doubao-speech/src/activation.js
+  self-attention-whiteboard/packages/doubao-speech/src/provider.js
+  self-attention-whiteboard/packages/qwen-speech/src/activation.js
+  self-attention-whiteboard/packages/qwen-speech/src/provider.js
+  self-attention-whiteboard/packages/whiteboard/src/activation.ts
+  self-attention-whiteboard/packages/whiteboard/src/render.ts
+  self-attention-whiteboard/self_attention.py

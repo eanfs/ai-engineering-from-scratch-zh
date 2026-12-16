@@ -1,0 +1,18 @@
+{
+  "slug": "00-01",
+  "phase": "00-philosophy",
+  "lesson": "00-philosophy",
+  "title": "造一个 AI 同事",
+  "chapter": "第 00 章 · 理念",
+  "tier": "T-S",
+  "reason": "12 场正文，T-S 档（理念集，仅约 2 分 18 秒）。结构：封面立题 → s01 钩子（第一天接活、两周后静音）→ s02 第一原则 → s03 注意力预算 → s04 按注意力评判 → s05 被请求才行动 → s06 只说三次 → s07 一次一个问题 → s08 按影响停止 → s09 诚实报告 → s10 只做减法 → s11 窄范围开始 → s12 收束+互动。",
+  "sceneCount": 12,
+  "source": "docs/00-理念.md（本仓 docs/ 下的 000 文档；视频工程在 video-productions/doc-videos/00-philosophy）",
+  "code": null,
+  "sourceCommit": null,
+  "targetDurationSeconds": 138,
+  "narrationEvents": 36,
+  "audio": false,
+  "previewMode": "silent",
+  "hook": "封面直接立题，s01 用「第一天接十个任务、两周后所有人静音」抛出现象，s02 给出唯一原则「尽可能少占用人的注意力，尽可能多地提供价值」，末页请观众在评论区说出可以交给 AI 同事的那件事。"
+}

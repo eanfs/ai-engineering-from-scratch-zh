@@ -1,0 +1,7 @@
+<?svml using="@hypit/run-markup@1"?>
+<svrun version="1">
+<author source="../authors/main.svml"/>
+<target output="final.video"/>
+<build-record id="accepted-voice" build="bld_20261009T020558111Z_413306265D" output="voice.media"/>
+<satisfy output="voice.media" candidate="accepted-voice"/>
+</svrun>

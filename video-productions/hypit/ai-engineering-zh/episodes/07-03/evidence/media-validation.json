@@ -1,0 +1,33 @@
+{
+  "video": "episodes/07-03/output/07-03-dubbed.mp4",
+  "durationSeconds": 307.083333,
+  "width": 1280,
+  "height": 720,
+  "fps": "24/1",
+  "frames": 7370,
+  "codec": "h264",
+  "decode": "passed",
+  "sampleTimes": [
+    2.5,
+    30.36,
+    53.13,
+    68.46,
+    89.39,
+    110.68,
+    131.45,
+    150.98,
+    174.15,
+    202.4,
+    227.53,
+    249.5,
+    273.55,
+    295.36,
+    305.0833333333333
+  ],
+  "audioStreams": 1,
+  "subtitleStreams": 0,
+  "siblingSubtitles": [],
+  "narration": true,
+  "timing": "real narration timeline",
+  "bytes": 10257524
+}

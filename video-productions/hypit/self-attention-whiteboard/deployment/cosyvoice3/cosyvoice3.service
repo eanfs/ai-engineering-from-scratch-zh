@@ -1,0 +1,29 @@
+[Unit]
+Description=CosyVoice 3 authenticated speech synthesis
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=cosyvoice
+Group=cosyvoice
+WorkingDirectory=/home/project/cosyvoice3/src
+Environment=CUDA_VISIBLE_DEVICES=3
+Environment=PYTHONPATH=/home/project/cosyvoice3/src:/home/project/cosyvoice3/src/third_party/Matcha-TTS
+Environment=HF_HOME=/home/project/cosyvoice3/state/huggingface
+Environment=XDG_CACHE_HOME=/home/project/cosyvoice3/state/cache
+Environment=NUMBA_CACHE_DIR=/home/project/cosyvoice3/state/numba
+Environment=OMP_NUM_THREADS=4
+Environment=HF_HUB_OFFLINE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/project/cosyvoice3/venv/bin/uvicorn server:app --app-dir /home/project/cosyvoice3 --host 172.16.12.182 --port 8097 --workers 1 --no-access-log
+Restart=on-failure
+RestartSec=15
+TimeoutStartSec=300
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=false
+ReadWritePaths=/home/project/cosyvoice3/state
+UMask=0077
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,51 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="media" from="@hypit/media@1"/>
+<import as="pipeline" from="@hypit/media-pipeline@1"/>
+<import as="audio" from="@hypit/audio-track@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-14-02@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="6255f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<media:Audio id="narration" src="../assets/narration-dubbed.wav"/>
+<pipeline:Normalize id="voice" source={narration} video="none" audio="default" span-authority="audio" clock={clock}/>
+<audio:Track id="voice-track" timeline={program.timeline}><audio:Item source={voice.media} during="program" playback="once"/></audio:Track>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="ReWOO 与规划执行" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="上一集的循环会根据观察决定下一步；但结构化任务的工具和依赖常常已经明确，不必每次都重新安排。"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="337f" text="例如先查首都，再查这座城市的人口，最后取整；能不能先画好步骤，把执行与最后的答案组合分开？"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="535f" text="这就是本集的问题：用显式计划组织工具调用，减少重复上下文，同时弄清静态计划失去哪些灵活性。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="773f" text="规划器先把问题拆成带依赖的步骤；执行器按计划取得证据，求解器再结合问题、计划与证据组织答案。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="1009f" text="这三种职责可以由不同组件承担，不意味着必须调用三个模型；工具执行本身也不一定需要模型参与。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1217f" text="课程用脚本规划器、普通函数和模板求解器演示这种分工，验证的是数据如何流动，没有真实模型请求。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1446f" text="课程代码的计划有三个节点：查法国首都得到第一份证据，再查人口得到第二份，最后把人口取整。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1670f" text="第二步的参数引用第一份证据，第三步引用第二份；箭头表示必须先获得什么，不能任意交换顺序。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1887f" text="无依赖的节点才有并行机会；本例三步形成一条链，而且当前执行器逐个运行，没有实现并行调度。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="2110f" text="计划中的引用只是占位符，执行时才能绑定真实返回值；例如人口查询中的第一份证据，被替换为巴黎。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="2333f" text="本地模拟查询接着返回一千一百二十万的示例字符串，取整函数提取数字，再输出一千一百万。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="2539f" text="这些数字来自固定的模拟表，只用于检查引用解析与数据传递，既不是在线检索，也不是当前人口结论。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2767f" text="执行器先检查哪些节点的依赖已经满足，按拓扑顺序排列；即使输入顺序反了，也要先执行被依赖的节点。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2981f" text="如果一轮检查后没有任何节点能推进，说明存在循环依赖或缺失引用；课程代码会抛出明确的运行错误。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="3192f" text="工具不存在则返回错误字符串，两类失败发生在不同层：前者是计划结构，后者是具体工具执行。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="3414f" text="交替式循环常把先前轨迹反复带入后续请求；分开规划与执行，可以让工具阶段不必反复携带整段推理。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="3642f" text="课程用字符数作粗略对照：这次运行的两组计数分别是八百七十三和四百九十五，比例约一点七六。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="3859f" text="这不是实际计费的词元数，也不是通用加速倍数；是否节省，要在真实任务、接口与相同质量标准下测量。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="4083f" text="静态计划在看到工具结果之前已经确定，遇到无结果或错误时，不会天然生成一个新的正确方案。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="4278f" text="本例的求解器只把证据填入模板，即使看到了错误，也没有自主降级或补救能力，需要额外实现判断。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="4483f" text="把执行反馈送回重规划器，可以修改剩余步骤；这就是计划后执行的一种扩展，而不是本集代码已有功能。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="4712f" text="如果下一步必须看刚发生的结果，交替式循环更容易表达；工具与依赖事先清楚时，可以优先考虑显式计划。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="4937f" text="当部分执行后需要修订方案，可以加入重规划；网页长任务还涉及计划训练与环境反馈，不能只增加步骤数。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="5164f" text="从能完成任务的简单结构开始，再用错误记录、质量和开销决定是否升级，避免为了模式名称增加复杂度。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="5390f" text="回看整张图：先生成计划，检查依赖，绑定证据引用，执行工具，再把证据交给求解器组织最终答案。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="5621f" text="这次离线实验验证了三步依赖链，也验证了乱序输入能排序、循环与缺失引用会失败，边界是清楚的。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="5837f" text="接下来运行课程代码，试着加入独立节点或错误工具；先观察执行轨迹，再决定是否需要并行或重规划。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/><film:Track source={voice-track.audio}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+</svml>

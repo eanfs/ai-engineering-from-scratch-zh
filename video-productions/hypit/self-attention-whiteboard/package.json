@@ -1,0 +1,12 @@
+{
+  "name": "self-attention-whiteboard",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@production/whiteboard": "file:packages/whiteboard",
+    "@production/doubao-speech": "file:packages/doubao-speech",
+    "@production/qwen-speech": "file:packages/qwen-speech",
+    "@production/cosy-speech": "file:packages/cosy-speech"
+  }
+}

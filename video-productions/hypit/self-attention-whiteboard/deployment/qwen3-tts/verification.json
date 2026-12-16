@@ -1,0 +1,36 @@
+{
+  "server": "172.16.12.71",
+  "port": 8096,
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "gpu": "Tesla T4 GPU 1",
+  "precision": "float16",
+  "attention": "sdpa",
+  "service": "qwen3-tts.service",
+  "enabled": true,
+  "active": true,
+  "health": "ready",
+  "unit_tests_passed": 5,
+  "unauthenticated_status": 401,
+  "concurrent_request_status": 429,
+  "sample": {
+    "voice": "Serena",
+    "text_characters": 64,
+    "duration_seconds": 11.44,
+    "generation_seconds": 25.05,
+    "sample_rate": 24000,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "decode": "passed"
+  },
+  "existing_services": {
+    "comfyui": "active",
+    "uocr": "running",
+    "comfyui_transformers": "5.15.1"
+  },
+  "limitations": [
+    "No perceptual listening review by the assistant",
+    "GPU 1 shared with existing ComfyUI workload",
+    "Dedicated venv depends on existing base Torch environment",
+    "Full video narration has not yet been replaced"
+  ]
+}

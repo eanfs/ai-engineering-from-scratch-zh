@@ -1,0 +1,34 @@
+{
+  "format": "hypit.video-cli-snapshot@1",
+  "source": "http://localhost:5187/__studio/document",
+  "endpoint": "hyperframes.local",
+  "use": "@hypit/provider-hyperframes-local",
+  "pricing": {
+    "kind": "local"
+  },
+  "frames": [
+    {
+      "frame": 60,
+      "seconds": 2.5,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/03-01/evidence/preview-v2/frame-000000060.png"
+    },
+    {
+      "frame": 480,
+      "seconds": 20,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/03-01/evidence/preview-v2/frame-000000480.png"
+    },
+    {
+      "frame": 1560,
+      "seconds": 65,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/03-01/evidence/preview-v2/frame-000001560.png"
+    },
+    {
+      "frame": 3120,
+      "seconds": 130,
+      "path": "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/03-01/evidence/preview-v2/frame-000003120.png"
+    }
+  ],
+  "grids": [
+    "/Users/lirichen/Work/GithubRepo/ai-engineering-from-scratch-zh/hypit-productions/ai-engineering-zh/episodes/03-01/evidence/preview-v2/grid-001.jpg"
+  ]
+}

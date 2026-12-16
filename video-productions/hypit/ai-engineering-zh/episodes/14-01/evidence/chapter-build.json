@@ -1,0 +1,19 @@
+{
+  "format": "hypit.cli-build@1",
+  "build": {
+    "id": "bld_20261010T145323764Z_DC5A7C3946",
+    "targets": [
+      "final.video"
+    ],
+    "work": {
+      "state": "working",
+      "requests": {
+        "total": 3,
+        "completed": 0
+      }
+    },
+    "result": {
+      "state": "missing"
+    }
+  }
+}

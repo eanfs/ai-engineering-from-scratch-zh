@@ -1,0 +1,55 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-03-01@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="7920f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="感知机" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="机器怎么学会该用哪种变换？先从一个最小的问题开始：给它两个输入，让它判断，这次应该输出零，还是一。"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="336f" text="感知机把输入乘上权重，加上偏置，再做一次判断。它的学习，就是根据预测错误，反复调整这些数字。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="539f" text="今天我们先拆开这个决策，再用逻辑门实际训练。最后看清它为什么学不会异或，以及多一层能改变什么。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="762f" text="看这张计算图，两个输入分别沿着自己的连接前进。每条连接带着一个权重，它决定这一路输入怎样影响总分。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="979f" text="所有贡献汇合后，再加上一个偏置。最后经过激活函数，连续的分数变成零或一，这才是感知机的预测。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1182f" text="这里的神经元是一段数学计算，不是在模拟完整的大脑。我们可以逐项检查它的输入、参数和输出。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1391f" text="用一组手算参数看得更清楚。两个权重都取一，偏置取负零点五；输入一和零，加权求和就是一。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1581f" text="再加上负零点五，最终分数是零点五。偏置改变判断门槛，即使两个输入都为零，它仍然会参与计算。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1780f" text="这组参数只是演示计算，不是训练结果。稍后我们会从全零参数出发，让代码自己找到或门的一组解。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="1994f" text="分数算完以后，阶跃函数只检查一件事：它是否大于或等于零？满足条件就输出一，否则输出零。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="2184f" text="注意等号的位置。分数恰好等于零，也会被判为一；因此最初权重和偏置全为零时，所有样本都预测成一。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="2391f" text="这条规则非常简单，却也很生硬。分数发生小变化时，输出常常不变，跨过零点才会突然跳到另一侧。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2605f" text="把两个输入放到平面上，分数等于零的位置连成一条直线。线两侧分别得到不同判断，这就是决策边界。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2808f" text="改变权重可以改变直线的方向，改变偏置可以让直线平移。图中两条线是参数变化的示意，不是训练轨迹。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="3016f" text="如果两类点能被一条直线分开，就叫线性可分。交错分布的两类点可能做不到，再怎么转动直线也不够。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="3234f" text="训练时，先用目标答案减去预测值，得到误差。预测正确时误差为零，权重和偏置都保持原样。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="3420f" text="预测为零、目标为一时，误差为正。每个权重加上学习率乘误差再乘对应输入，偏置加上学习率乘误差。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="3623f" text="所以权重并不是一律增大：更新方向还取决于输入的正负。学习率控制步幅，而这次更新会移动决策边界。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="3846f" text="或门的四个样本很好检查：只有两个输入都是零，答案才是零；其余三种情况，答案都是一。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="4027f" text="实际运行课程代码，第四轮检测到没有错误。学到的两个权重都是零点一，偏置是负零点一，四个样本全对。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="4239f" text="这证明这组参数实现了或门。注意有些样本分数恰好为零，仍然输出一，和我们前面的阶跃规则一致。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="4453f" text="异或换了一种分布：两个输入不同才输出一，相同则输出零。画出来后，同类点分别落在正方形的对角线上。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="4665f" text="单条直线无法把这两组对角点分开。这叫线性不可分，是模型表达能力的限制，不能靠多训练几轮来解决。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="4872f" text="课程代码训练一千轮后仍未收敛，四个样本只有两个正确。这次运行展示了失败，而几何关系解释了失败原因。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="5104f" text="现在让两个隐藏神经元分别计算或门和与非门。它们看到相同输入，却把输入转换成两种不同的中间特征。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="5311f" text="输出层再对这两个特征做与运算。这样就保留了至少一个输入为一，同时排除了两个输入都为一的情况。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="5514f" text="代码中的这组权重是手工指定的，四个异或样本全部正确。它证明两层结构能表示异或，还不代表参数已经学会。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="5751f" text="要自动学习两层的参数，课程把阶跃换成平滑的西格莫伊德函数，让输出连续变化，再通过反向传播调整权重。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="5967f" text="固定随机种子为零，学习率为二，训练一万轮。四个输出分别接近零、一、一、零，按零点五作为阈值全部正确。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="6187f" text="这里展示的是这次真实运行的数值。它证明这个小网络学会了这四个样本，不意味着任意初始化都保证成功。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="6415f" text="回到课程的代码，预测函数先把权重和输入逐项相乘，再求和并加上偏置，最后按总分是否非负返回一或零。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="6627f" text="训练函数里的误差，正是目标值减预测值。逐个更新权重，再更新偏置；每轮记录错误数量，为零时就结束训练。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="6847f" text="两层网络另有前向与训练函数。反传时先保存旧的输出权重，再计算隐藏层的更新量，避免混用更新前后的参数。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="7084f" text="回看这张白板：输入乘权重，求和加偏置，再经过激活得到决策。感知机的学习，就是按错误来调整参数。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="7291f" text="单层的边界是一条直线；异或需要组合多个决策。手工接线证明结构能表达，反向传播则帮助我们自动找到参数。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="7512f" text="下一步运行课程代码，亲手训练一个与非门，写下权重和偏置，再检查四种输入。让每个结论都能被计算验证。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+<render:Video id="probe" composition={main.composition} timeline={program.timeline} start-frame="0" end-frame-exclusive="360"/>
+</svml>

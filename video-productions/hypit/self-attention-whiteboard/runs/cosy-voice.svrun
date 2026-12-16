@@ -1,0 +1,2 @@
+<?svml using="@hypit/run-markup@1"?>
+<svrun version="1"><author source="../authors/cosy-voice.svml"/><target output="voice-question.audio"/><target output="voice-lookup.audio"/><target output="voice-qkv.audio"/><target output="voice-scores.audio"/><target output="voice-scale.audio"/><target output="voice-softmax.audio"/><target output="voice-values.audio"/><target output="voice-code.audio"/><target output="voice-check.audio"/><target output="voice-mask.audio"/><target output="voice-heads.audio"/><target output="voice-recap.audio"/></svrun>

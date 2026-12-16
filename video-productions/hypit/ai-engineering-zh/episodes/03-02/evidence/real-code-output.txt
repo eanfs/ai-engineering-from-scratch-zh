@@ -1,0 +1,42 @@
+============================================================
+DEMO 1: XOR with hand-tuned 2-2-1 network
+============================================================
+  [0, 0] -> 0.000045 (rounded: 0, expected: 0) OK
+  [0, 1] -> 0.999955 (rounded: 1, expected: 1) OK
+  [1, 0] -> 0.999955 (rounded: 1, expected: 1) OK
+  [1, 1] -> 0.000045 (rounded: 0, expected: 0) OK
+
+XOR solved: True
+Parameters: 9
+
+============================================================
+DEMO 2: Circle classification with 2-8-1 network
+============================================================
+  Dataset: 200 points (35 inside, 165 outside)
+  Accuracy with random weights: 35/200 (17.5%)
+  Parameters: 33
+  (Random weights give poor accuracy -- training needed)
+
+============================================================
+DEMO 3: Forward pass internals on XOR
+============================================================
+  Input: [0, 0]
+    Hidden: [0.000045, 1.000000]
+    Output: 0.000045 -> 0 (expected: 0)
+  Input: [0, 1]
+    Hidden: [0.999955, 0.999955]
+    Output: 0.999955 -> 1 (expected: 1)
+  Input: [1, 0]
+    Hidden: [0.999955, 0.999955]
+    Output: 0.999955 -> 1 (expected: 1)
+  Input: [1, 1]
+    Hidden: [1.000000, 0.000045]
+    Output: 0.000045 -> 0 (expected: 0)
+
+============================================================
+DEMO 4: Parameter count for classic architectures
+============================================================
+  2-3-1 (this lesson): 13 parameters
+  2-8-1 (circle): 33 parameters
+  784-256-128-10 (MNIST): 235,146 parameters
+  784-512-256-128-10 (deep MNIST): 567,434 parameters

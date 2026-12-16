@@ -1,0 +1,30 @@
+[Unit]
+Description=Fish Audio S2 Pro authenticated multi-GPU inference
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=fishspeech
+Group=fishspeech
+WorkingDirectory=/home/project/fish-speech-s2/src
+Environment=CUDA_VISIBLE_DEVICES=5,1,2,4,6
+Environment=MPLCONFIGDIR=/home/project/fish-speech-s2/state/matplotlib
+Environment=OMP_NUM_THREADS=8
+Environment=MKL_NUM_THREADS=8
+Environment=PYTHONUNBUFFERED=1
+Environment=HF_HOME=/home/project/fish-speech-s2/state/huggingface
+Environment=XDG_CACHE_HOME=/home/project/fish-speech-s2/state/cache
+ExecStart=/home/project/fish-speech-s2/src/.venv/bin/python /home/project/fish-speech-s2/serve.py
+Restart=on-failure
+RestartSec=20
+TimeoutStartSec=1800
+Nice=10
+MemoryMax=48G
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=false
+ReadWritePaths=/home/project/fish-speech-s2/state /home/project/fish-speech-s2/src/references
+UMask=0077
+[Install]
+WantedBy=multi-user.target

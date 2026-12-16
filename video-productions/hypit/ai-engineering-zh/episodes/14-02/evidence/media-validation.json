@@ -1,0 +1,27 @@
+{
+  "video": "episodes/14-02/output/14-02-silent-v1.mp4",
+  "durationSeconds": 225.0,
+  "width": 1280,
+  "height": 720,
+  "fps": "24/1",
+  "frames": 5400,
+  "codec": "h264",
+  "decode": "passed",
+  "sampleTimes": [
+    2.5,
+    22.349755301794453,
+    45.94004893964111,
+    69.19298531810767,
+    92.10856443719415,
+    116.20489396411097,
+    139.28915171288747,
+    162.71076672104405,
+    187.48181076672103,
+    211.2407830342577,
+    223
+  ],
+  "audioStreams": 1,
+  "narration": false,
+  "timing": "provisional reading schedule",
+  "bytes": 5712609
+}

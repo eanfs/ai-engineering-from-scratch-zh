@@ -1,0 +1,1 @@
+因此，Query 和 Key 决定从哪里取，Value 决定取到什么。完整公式，就是缩放、softmax，再乘 V。

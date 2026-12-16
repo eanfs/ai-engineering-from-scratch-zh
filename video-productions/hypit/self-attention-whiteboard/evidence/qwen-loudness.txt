@@ -1,0 +1,28 @@
+[aist#0:0/pcm_s16le @ 0x7fd51ec05b40] Guessed Channel Layout: mono
+Input #0, wav, from 'assets/narration-qwen.wav':
+  Duration: 00:06:11.29, bitrate: 384 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Audio: pcm_s16le, 192000 Hz, mono, s16, 3072 kb/s
+      Metadata:
+        encoder         : Lavc61.19.101 pcm_s16le
+size=N/A time=00:00:14.00 bitrate=N/A speed=  28x    size=N/A time=00:00:32.30 bitrate=N/A speed=32.2x    size=N/A time=00:00:48.10 bitrate=N/A speed=  32x    size=N/A time=00:01:03.20 bitrate=N/A speed=31.5x    size=N/A time=00:01:21.40 bitrate=N/A speed=32.4x    size=N/A time=00:01:42.60 bitrate=N/A speed=  34x    size=N/A time=00:02:03.70 bitrate=N/A speed=35.2x    size=N/A time=00:02:24.80 bitrate=N/A speed=  36x    size=N/A time=00:02:44.10 bitrate=N/A speed=36.3x    size=N/A time=00:03:00.50 bitrate=N/A speed=35.9x    size=N/A time=00:03:17.20 bitrate=N/A speed=35.7x    size=N/A time=00:03:28.90 bitrate=N/A speed=34.6x    size=N/A time=00:03:41.10 bitrate=N/A speed=33.8x    size=N/A time=00:03:56.70 bitrate=N/A speed=33.6x    size=N/A time=00:04:10.50 bitrate=N/A speed=33.2x    size=N/A time=00:04:21.80 bitrate=N/A speed=32.5x    size=N/A time=00:04:36.60 bitrate=N/A speed=32.4x    size=N/A time=00:04:52.00 bitrate=N/A speed=32.3x    size=N/A time=00:05:06.20 bitrate=N/A speed=  32x    size=N/A time=00:05:18.40 bitrate=N/A speed=31.6x    size=N/A time=00:05:29.40 bitrate=N/A speed=31.2x    size=N/A time=00:05:40.20 bitrate=N/A speed=30.7x    size=N/A time=00:05:54.60 bitrate=N/A speed=30.6x    [Parsed_loudnorm_0 @ 0x7fd51e904900] 
+{
+	"input_i" : "-25.83",
+	"input_tp" : "-4.14",
+	"input_lra" : "5.10",
+	"input_thresh" : "-36.31",
+	"output_i" : "-16.47",
+	"output_tp" : "-1.50",
+	"output_lra" : "4.40",
+	"output_thresh" : "-26.96",
+	"normalization_type" : "dynamic",
+	"target_offset" : "0.47"
+}
+[out#0/null @ 0x7fd51ec05dc0] video:0KiB audio:139234KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:06:11.30 bitrate=N/A speed=30.9x    

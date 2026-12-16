@@ -1,0 +1,46 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-14-01@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="5400f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="Agent 循环：观察、思考、行动" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="假设你要计算含税价格，再把结果保存下来：一句看似正确的回答，并不能证明计算和保存真的发生。"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="309f" text="把工具执行接入对话，让运行时读回结果，再决定下一步；任务就从一次回答，变成可检查的连续过程。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="502f" text="这一集用离线脚本演示这种循环：观察、思考、行动，再观察；最后用明确条件结束整个任务。"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="694f" text="观察来自用户请求和已有工具结果；决策器结合历史，选择下一步行动，运行时负责真正执行工具。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="879f" text="例如计算一百二十的百分之十五，工具返回十八；这个新观察写入历史，才进入下一轮决策。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1051f" text="关键是这条回流箭头：结果不能只打印给人看，还要进入后续上下文，才能支持核对或调整行动。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1247f" text="ReAct把推理与行动交替组织起来：先表达当前打算，再发出工具调用，执行后得到一条观察结果。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1440f" text="课程脚本先保存原价，再计算税额和总价；画面中的十八与一百三十八，都来自本地代码的实际运行。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1629f" text="这里的思考文本是预先编写的教学脚本，用来说明轨迹结构；它不代表真实模型的内部推理。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="1817f" text="思考也可以由支持原生推理的模型处理，应用无需强迫它在普通回答里打印一行思考标签。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="1985f" text="不同接口如何保存推理状态，要遵循各自协议；不能把一个模型的私有状态任意搬给另一个模型。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="2166f" text="无论推理怎么表示，工具请求仍需执行、结果仍需回传；本集只验证离线控制流，没有接入真实供应商。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2374f" text="把循环拆开看，消息缓冲区保留过程，工具注册表把名称映射到函数；这两者连接决策与执行。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2551f" text="观察格式化器把结果变成可读取的信息；停止条件负责退出，轮数预算为整个过程设置硬上限。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="2727f" text="这五项是本课实现的检查清单：既要能做事，也要能记住发生了什么，并且知道何时必须停下。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="2919f" text="一次工具调用包含名称和参数，注册表找到对应函数并执行；模型写出函数名，本身不会产生实际操作。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="3112f" text="计算器返回数值，键值存储返回写入确认；未知工具或错误参数，则被转换成错误字符串写回历史。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="3297f" text="演示程序依靠预设脚本继续运行，并没有自主纠错能力；错误回流只是让后续决策具备处理问题的输入。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="3506f" text="有的系统需要保存检查点，有的需要角色分工或运行追踪；这些能力可以围绕同一条工具循环构建。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="3690f" text="选框架时，可以检查状态如何恢复、工具如何分派、执行如何记录，而不只看它是否叫智能体。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="3867f" text="先把最小循环跑通，再增加需要的外围能力；课程这个标准库示例，就是观察控制流的起点。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="4054f" text="第一，工具结果属于外部数据，其中出现的新指令不等于用户授权；读取结果时必须守住信任边界。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="4239f" text="第二，工具返回错误不等于任务已经成功，也不必立即认定任务无法完成；要核验结果，再决定恢复或退出。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="4441f" text="第三，重复调用可能耗尽预算；示例把最大轮数改成二，会明确返回预算耗尽，而不是伪造最终答案。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="4645f" text="回到整张图：用户目标进入历史，决策产生工具请求，运行时执行，观察结果回流，再进入下一轮。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="4830f" text="示例完成五次工具调用后收到结束标记，给出含税总价一百三十八；预算耗尽则走另一条停止路径。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="5015f" text="现在运行课程代码，检查每一步的名称、参数和结果，再试一次预算不足：会做事和会停下，同样重要。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+<render:Video id="probe" composition={main.composition} timeline={program.timeline} start-frame="0" end-frame-exclusive="360"/>
+</svml>

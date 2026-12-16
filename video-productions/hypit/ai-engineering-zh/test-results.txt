@@ -1,0 +1,206 @@
+
+> ai-engineering-zh@0.1.0 test
+> node --test packages/board-kit/test/*.test.ts
+
+TAP version 13
+# Subtest: fitRegion 把给定区域装进画面，倍率随区域变大而变小
+ok 1 - fitRegion 把给定区域装进画面，倍率随区域变大而变小
+  ---
+  duration_ms: 0.390709
+  type: 'test'
+  ...
+# Subtest: localPose 以面板中心为基准，并按前后场景方向做偏移
+ok 2 - localPose 以面板中心为基准，并按前后场景方向做偏移
+  ---
+  duration_ms: 0.074666
+  type: 'test'
+  ...
+# Subtest: planCamera 的运动区间严格递增且不重叠
+ok 3 - planCamera 的运动区间严格递增且不重叠
+  ---
+  duration_ms: 0.174042
+  type: 'test'
+  ...
+# Subtest: cameraAt 在运动端点两侧连续，且全片有限
+ok 4 - cameraAt 在运动端点两侧连续，且全片有限
+  ---
+  duration_ms: 1.765416
+  type: 'test'
+  ...
+# Subtest: 倍率始终为正且带开场时首段从 opening 出发
+ok 5 - 倍率始终为正且带开场时首段从 opening 出发
+  ---
+  duration_ms: 0.233792
+  type: 'test'
+  ...
+# Subtest: 无开场时首段从第一个局部机位出发
+ok 6 - 无开场时首段从第一个局部机位出发
+  ---
+  duration_ms: 0.205791
+  type: 'test'
+  ...
+# Subtest: titleCard 输出标题与副标题两条文本
+ok 7 - titleCard 输出标题与副标题两条文本
+  ---
+  duration_ms: 0.747833
+  type: 'test'
+  ...
+# Subtest: codeBlock 每行一条文本，并画一个外框
+ok 8 - codeBlock 每行一条文本，并画一个外框
+  ---
+  duration_ms: 0.265625
+  type: 'test'
+  ...
+# Subtest: resultCallout 每条结论带一个对勾文本
+ok 9 - resultCallout 每条结论带一个对勾文本
+  ---
+  duration_ms: 0.101417
+  type: 'test'
+  ...
+# Subtest: summaryStrip 为每个步骤画框，步骤间画箭头
+ok 10 - summaryStrip 为每个步骤画框，步骤间画箭头
+  ---
+  duration_ms: 0.109583
+  type: 'test'
+  ...
+# Subtest: mechanismPanel 画框并居中写标签
+ok 11 - mechanismPanel 画框并居中写标签
+  ---
+  duration_ms: 0.164
+  type: 'test'
+  ...
+# Subtest: 所有组件产出的 beat 都是传入值
+ok 12 - 所有组件产出的 beat 都是传入值
+  ---
+  duration_ms: 0.089875
+  type: 'test'
+  ...
+# Subtest: assertDeck 接受合法 deck
+ok 13 - assertDeck 接受合法 deck
+  ---
+  duration_ms: 1.185583
+  type: 'test'
+  ...
+# Subtest: assertDeck 拒绝空 id、重复场景 id、空旁白
+ok 14 - assertDeck 拒绝空 id、重复场景 id、空旁白
+  ---
+  duration_ms: 0.476708
+  type: 'test'
+  ...
+# Subtest: assertDeck 拒绝超出范围的 beat
+ok 15 - assertDeck 拒绝超出范围的 beat
+  ---
+  duration_ms: 0.201875
+  type: 'test'
+  ...
+# Subtest: assertDeck 要求每个 beat 至少有一个图元
+ok 16 - assertDeck 要求每个 beat 至少有一个图元
+  ---
+  duration_ms: 0.1455
+  type: 'test'
+  ...
+# Subtest: assertDeck 要求 camera.local.z 与场景数一致
+ok 17 - assertDeck 要求 camera.local.z 与场景数一致
+  ---
+  duration_ms: 0.104916
+  type: 'test'
+  ...
+# Subtest: assertDeck 要求同集内每个场景段数一致
+ok 18 - assertDeck 要求同集内每个场景段数一致
+  ---
+  duration_ms: 0.065583
+  type: 'test'
+  ...
+# Subtest: collectBeats 返回每个图元的 beat，顺序与绘制顺序一致
+ok 19 - collectBeats 返回每个图元的 beat，顺序与绘制顺序一致
+  ---
+  duration_ms: 0.407917
+  type: 'test'
+  ...
+# Subtest: describeDeck 给出场景 id、各场景 beat 上界与场景数
+ok 20 - describeDeck 给出场景 id、各场景 beat 上界与场景数
+  ---
+  duration_ms: 0.226208
+  type: 'test'
+  ...
+# Subtest: layout 为每个场景给出互不重复的世界坐标
+ok 21 - layout 为每个场景给出互不重复的世界坐标
+  ---
+  duration_ms: 0.781666
+  type: 'test'
+  ...
+# Subtest: layout 每行 3 个，第二行反向（蛇形）
+ok 22 - layout 每行 3 个，第二行反向（蛇形）
+  ---
+  duration_ms: 0.149333
+  type: 'test'
+  ...
+# Subtest: layout 的行间距大于面板高度，避免相邻行图形重叠
+ok 23 - layout 的行间距大于面板高度，避免相邻行图形重叠
+  ---
+  duration_ms: 0.078833
+  type: 'test'
+  ...
+# Subtest: defaultCamera 的 local.z 长度等于场景数，首场景倍率更大
+ok 24 - defaultCamera 的 local.z 长度等于场景数，首场景倍率更大
+  ---
+  duration_ms: 0.260125
+  type: 'test'
+  ...
+# Subtest: defaultCamera 对 6 / 9 / 12 场景都自适应，帧率与面板恒定
+ok 25 - defaultCamera 对 6 / 9 / 12 场景都自适应，帧率与面板恒定
+  ---
+  duration_ms: 0.405959
+  type: 'test'
+  ...
+# Subtest: defaultCamera 的 recap 下标不越界，单场景探针也能取到合法下标
+ok 26 - defaultCamera 的 recap 下标不越界，单场景探针也能取到合法下标
+  ---
+  duration_ms: 0.170042
+  type: 'test'
+  ...
+# Subtest: localPose 把越界下标夹回合法范围，不返回 undefined
+ok 27 - localPose 把越界下标夹回合法范围，不返回 undefined
+  ---
+  duration_ms: 0.105125
+  type: 'test'
+  ...
+# Subtest: text 生成 label 标记与 text 记录，id 带场景前缀，用 {{id}} 占位
+ok 28 - text 生成 label 标记与 text 记录，id 带场景前缀，用 {{id}} 占位
+  ---
+  duration_ms: 1.775292
+  type: 'test'
+  ...
+# Subtest: stroke 生成可描画的 path，id 带场景前缀，带 beat 与 delay
+ok 29 - stroke 生成可描画的 path，id 带场景前缀，带 beat 与 delay
+  ---
+  duration_ms: 0.146125
+  type: 'test'
+  ...
+# Subtest: box 是闭合手绘路径，arrow 生成两段（杆 + 箭头）
+ok 30 - box 是闭合手绘路径，arrow 生成两段（杆 + 箭头）
+  ---
+  duration_ms: 0.146
+  type: 'test'
+  ...
+# Subtest: matrix 生成 rows*cols 个格子，并按 cell 回调着色
+ok 31 - matrix 生成 rows*cols 个格子，并按 cell 回调着色
+  ---
+  duration_ms: 0.104041
+  type: 'test'
+  ...
+# Subtest: 两个场景使用相同的局部 id 时不会互相覆盖，order 全局递增
+ok 32 - 两个场景使用相同的局部 id 时不会互相覆盖，order 全局递增
+  ---
+  duration_ms: 0.115417
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.5135

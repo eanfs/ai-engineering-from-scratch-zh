@@ -3,6 +3,20 @@
 用 [dashi-animationstyle](../skills/dashi-animationstyle) skill 的「手绘笔记」风格，把 hypit 的课程讲稿做成手绘讲解视频。
 本目录保存**可复现的代码**：通用工具、每集的画面代码、分镜数据。成片、配音、帧序列等构建产物不入库。
 
+## 目录总览（统一视频目录）
+
+`video-productions/` 是本仓库唯一的视频制作目录，所有技能产出的视频工程都在这里，不再按技能拆成顶层目录：
+
+| 路径 | 技能 / 流水线 | 说明 |
+|---|---|---|
+| `hypit/` | Hypit 白板讲解 | 原 `hypit-productions` 子模块已并入此处；含 `ai-engineering-zh/` 系列工程与参考工程 `self-attention-whiteboard/` |
+| `tools/`、`handdraw-jobs/`、`dashi-works/` | dashi-animationstyle / handdrawn-explainer-video | 手绘笔记与逐笔手绘任务 |
+| `07-04_位置编码/` | huashu-motion | 机制动画 |
+| `11-*`、`12-*`、`handoff/` | OpenMotion / HyperFrames | 四幕 HyperFrames 项目、交接记录与验证 |
+| `output/`、`previews/` | — | 成片与预览产物（不入库） |
+
+`hypit/` 内部保留自己的 `.gitignore`，成片、母带音频、`node_modules/`、`.hypit/` 等仍不入库。
+
 ## 已制作
 
 | 集 | 主题 | 成片 | 场/句 | 字幕条 | 卡点 |

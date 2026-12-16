@@ -1,0 +1,18 @@
+{
+  "format": "hypit.cli-build@1",
+  "build": {
+    "id": "bld_20261010T144217499Z_D4C18C3EE7",
+    "targets": [
+      "probe.video"
+    ],
+    "failure": "Command producer:operation:author%3A%2FUsers%2Flirichen%2FWork%2FGithubRepo%2Fai-engineering-from-scratch-zh%2Fhypit-productions%2Fai-engineering-zh%2Fepisodes%2F03-01%2Fauthors%2Fsilent.svml%3A%3Acomponent%3A%3Awhiteboard:render ended without a stored result: Producer @production/ep-03-01@1#render failed: @hypit/composition@1#VisualTrack rejected the value: whiteboard.whiteboard.s01-s01-t0 has invalid or duplicate order. [TYPE_REFINEMENT_REJECTED]",
+    "work": {
+      "state": "done",
+      "outcome": "failed"
+    },
+    "result": {
+      "state": "failed",
+      "outputCount": 1
+    }
+  }
+}

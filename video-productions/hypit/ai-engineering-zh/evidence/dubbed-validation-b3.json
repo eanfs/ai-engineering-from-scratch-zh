@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "03-03",
+    "duration": 276.38,
+    "expected": 276.38,
+    "video": "h264",
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 11.9
+  },
+  {
+    "slug": "07-03",
+    "duration": 270.12,
+    "expected": 270.12,
+    "video": "h264",
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 10.8
+  },
+  {
+    "slug": "14-03",
+    "duration": 190.42,
+    "expected": 190.42,
+    "video": "h264",
+    "audio": "aac",
+    "decode": "ok",
+    "pass": true,
+    "mb": 8.8
+  }
+]

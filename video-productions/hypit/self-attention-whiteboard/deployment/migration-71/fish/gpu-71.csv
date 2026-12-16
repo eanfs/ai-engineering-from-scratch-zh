@@ -1,0 +1,5 @@
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+GPU-c818da8d-27e1-07b2-1b24-29b6b7158ca1, 36583, VLLM::EngineCore, 11730 MiB
+GPU-c818da8d-27e1-07b2-1b24-29b6b7158ca1, 2578556, /opt/tts-runtime/cosyvoice3/bin/python, 1936 MiB
+GPU-96876f4f-2ab3-09f0-1e98-67154b6caace, 1616, /root/miniforge3/envs/comfy/bin/python, 100 MiB
+GPU-96876f4f-2ab3-09f0-1e98-67154b6caace, 2584050, /home/project/fish-speech-s2/src/.venv/bin/python, 11506 MiB

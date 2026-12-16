@@ -1,0 +1,17 @@
+{
+  "slug": "03-02",
+  "phase": "03-deep-learning-core",
+  "lesson": "02-multi-layer-networks",
+  "title": "多层网络与前向传播",
+  "chapter": "第 03 章 · 深度学习核心",
+  "tier": "T-L",
+  "reason": "多层结构、非线性、维度、代码、实跑异或与随机圆分类，需要12个连续场景。",
+  "sceneCount": 12,
+  "source": "phases/03-deep-learning-core/02-multi-layer-networks/docs/zh.md",
+  "code": "phases/03-deep-learning-core/02-multi-layer-networks/code/main.py",
+  "sourceCommit": "970bb2166b8d73ef5a2ffcbe7d55e2b149e0809c",
+  "targetDurationSeconds": 330,
+  "narrationEvents": 36,
+  "audio": false,
+  "previewMode": "silent"
+}

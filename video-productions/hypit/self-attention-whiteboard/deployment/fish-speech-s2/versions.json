@@ -1,0 +1,16 @@
+{
+  "source_commit": "214da3cd841bda85da2496b96cd3c4d7edb1337e",
+  "model_revision": "1de9996b6be38b745688de084d87a5633f714e4e",
+  "model": "fishaudio/s2-pro",
+  "python": "3.12.12",
+  "device": "multi-GPU FP16",
+  "physical_gpus": [
+    5,
+    1,
+    2,
+    4,
+    6
+  ],
+  "torch": "2.8.0+cu126",
+  "driver": "550.127.05"
+}

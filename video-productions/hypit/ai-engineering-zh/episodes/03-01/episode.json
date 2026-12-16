@@ -1,0 +1,21 @@
+{
+  "slug": "03-01",
+  "phase": "03-deep-learning-core",
+  "lesson": "01-the-perceptron",
+  "title": "感知机",
+  "tier": "T-L",
+  "reason": "从单层计算、学习规则到异或与两层网络，需要12场景逐步图解。",
+  "sceneCount": 12,
+  "source": "phases/03-deep-learning-core/01-the-perceptron/docs/zh.md",
+  "code": "phases/03-deep-learning-core/01-the-perceptron/code/perceptron.py",
+  "sourceCommit": "970bb2166b8d73ef5a2ffcbe7d55e2b149e0809c",
+  "targetDurationSeconds": [
+    240,
+    360
+  ],
+  "narrationEvents": 36,
+  "audioMode": "none",
+  "deliveryVersion": "silent-v2",
+  "timingStatus": "provisional reading schedule",
+  "openingTitleSeconds": 5
+}

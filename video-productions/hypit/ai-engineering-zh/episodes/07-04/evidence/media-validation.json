@@ -1,0 +1,32 @@
+{
+  "video": "episodes/07-04/output/07-04-silent-v1.mp4",
+  "durationSeconds": 361.0,
+  "width": 1280,
+  "height": 720,
+  "fps": "24/1",
+  "frames": 8664,
+  "codec": "h264",
+  "decode": "passed",
+  "sampleTimes": [
+    2.5,
+    35,
+    56.65,
+    83.10000000000001,
+    116.55000000000001,
+    140.80000000000004,
+    173.85000000000005,
+    198.90000000000006,
+    236.15000000000006,
+    271.4000000000001,
+    297.6500000000001,
+    324.1000000000001,
+    345.3500000000001,
+    359
+  ],
+  "audioStreams": 1,
+  "subtitleStreams": 0,
+  "siblingSubtitles": [],
+  "narration": false,
+  "timing": "provisional reading schedule",
+  "bytes": 7369071
+}

@@ -1,0 +1,63 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="media" from="@hypit/media@1"/>
+<import as="pipeline" from="@hypit/media-pipeline@1"/>
+<import as="audio" from="@hypit/audio-track@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-07-05@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="9106f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<media:Audio id="narration" src="../assets/narration-dubbed.wav"/>
+<pipeline:Normalize id="voice" source={narration} video="none" audio="default" span-authority="audio" clock={clock}/>
+<audio:Track id="voice-track" timeline={program.timeline}><audio:Item source={voice.media} during="program" playback="once"/></audio:Track>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="完整的 Transformer" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="回头看前三课：自注意力给出 Q、K、V 三个投影，多头把它拆成并行的几组关系，位置编码补上了顺序。"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="355f" text="拼在一起，我们手里是一个完整的注意力层；但它只是特征提取器，还不是能一层层堆起来的模型。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="558f" text="问题就来了：2017 年那篇论文到底补了什么，让这种层可以往上叠几十层、训练还不崩？"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="798f" text="那篇论文打包了六个部件：嵌入加位置、自注意力、前馈网络、残差、归一化，还有解码器专用的 cross-attention。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="1068f" text="入口是嵌入加位置，能力是自注意力、前馈和 cross-attention，深度靠残差和归一化。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1268f" text="记住这个分工：注意力负责混合，前馈负责变换，残差和归一化负责让这些层叠得起来。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1494f" text="看一个向量怎么穿过一个 block：注意力跨位置混合，残差把它往前带，前馈逐位置变换，归一化稳住整条残差流。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1773f" text="关键在残差：输出等于输入加上子层的输出，主干那条线从第一层到最后一层不断。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1988f" text="没有它，梯度传不过大约六层就消失了，这才是深度真正的天花板，不是注意力不够聪明。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="2200f" text="编码器 block 只有两条子层：自注意力和前馈网络，各自外面包一层残差。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="2382f" text="它不加掩码，所以是双向的：每个位置都能看到所有位置，包括它后面那些。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="2559f" text="BERT、T5 的编码器、ModernBERT，用的都是这张图。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2686f" text="解码器 block 有三条子层：带掩码的自注意力、cross-attention，还有前馈网络。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="2856f" text="掩码让每个位置只能看到它自己和它前面的位置，生成的时候看不到未来。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="3023f" text="中间那条 cross-attention，是编码器信息流进解码器的唯一通道，删掉它解码器就无从知道源句。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="3257f" text="它和自注意力只差一处：Q 来自解码器，K 和 V 来自编码器输出。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="3437f" text="实跑的形状：解码器隐状态是 5 行 8 列，编码器输出是 6 行 8 列，分数矩阵就是 5 乘 6。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="3672f" text="解码器自注意力给的是 5 乘 5 的方阵，cross 给的是 5 乘 6——多出来的这一列，就是源序列的身份。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="3910f" text="原论文用的是 post-norm：先做残差相加，再对结果做归一化。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="4082f" text="它在 2019 年前后失宠，原因很实际：不仔细做 warmup 就很难训深，学习率一高就发散。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="4299f" text="pre-norm 把归一化挪到子层之前，Llama、Qwen、GPT-3 之后的模型、Mistral 现在全都用它。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="4539f" text="2017 年出厂配置是 LayerNorm 加 ReLU，2026 年的生产 block 把这两个都换掉了。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="4778f" text="归一化换 RMSNorm，砍掉均值中心化；前馈换 SwiGLU；位置换 RoPE；注意力换 GQA；线性层干脆去掉偏置。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="5075f" text="骨架一模一样，零件全部升级——这就是这节课只讲骨架、不讲具体零件的原因。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="5277f" text="SwiGLU 是把输入乘两个矩阵，一个过 Swish 当门，再乘第三个矩阵——三个矩阵，不是两个。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="5506f" text="同样 8 维、扩展比 2.0，本机计数：ReLU 的 block 是 512 个参数，SwiGLU 是 640，前馈部分从 256 涨到 384。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="5822f" text="所以扩展比从 4 降到 2.6：用更窄的前馈，换更好的激活，总参数才对得上。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="6036f" text="取 4096 维：注意力四个投影是 4 倍的 4096 平方，大约 6700 万参数。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="6246f" text="SwiGLU 前馈是 3 乘 2.6 乘 4096 平方，大约 1.31 亿；加上注意力，一层合计约 1.98 亿。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="6538f" text="32 层就是 63 亿，再加约 10 亿的词嵌入和输出头，总量就接近公布的 80 亿——这是按 Llama 3 8B 量级估算，不是本机测量。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="6859f" text="纯编码器做分类、嵌入、文本问答：BERT、DeBERTa、ModernBERT。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="7016f" text="纯解码器做生成、聊天、代码、推理：GPT、Llama、Claude、Qwen——它干脆把 cross-attention 整个省掉了。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="7316f" text="编码器-解码器留给输入有明确源序列身份的任务：翻译、摘要、语音识别，T5、BART、Whisper。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="7605f" text="回顾一下：六个部件里，一个入口、三个能力、两个保证深度。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="7741f" text="编码器两条子层、双向；解码器三条子层、带掩码和 cross；两者外面都包着残差流。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="7980f" text="注意力分数里唯一不是方阵的，就是那个 5 乘 6 的 cross 分数——它是源句和解码器之间唯一的那座桥。"/>
+<board:Event id="s13-0" scene="s13" beat="0" at="8194f" text="所以 Transformer 的深度，不是靠更聪明的注意力，是靠残差和归一化把信号一路接住。"/>
+<board:Event id="s13-1" scene="s13" beat="1" at="8414f" text="2026 年换的是零件：RMSNorm、SwiGLU、RoPE、GQA；骨架还是 2017 年那副。"/>
+<board:Event id="s13-2" scene="s13" beat="2" at="8659f" text="下一个问题：如果只留编码器、不要解码器，模型到底能学到什么？评论区说说你的猜测——下一课，BERT。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/><film:Track source={voice-track.audio}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+</svml>

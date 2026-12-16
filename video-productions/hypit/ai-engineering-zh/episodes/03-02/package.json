@@ -1,0 +1,12 @@
+{
+  "name": "@production/ep-03-02",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@production/board-kit": "file:../../packages/board-kit"
+  },
+  "hypit": {
+    "activation": "./src/activation.ts"
+  }
+}

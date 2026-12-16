@@ -1,0 +1,30 @@
+$ python3 phases/14-agent-engineering/02-rewoo-plan-and-execute/code/main.py
+======================================================================
+REWOO — Planner, Workers, Solver (Phase 14, Lesson 02)
+======================================================================
+
+PLAN
+  E1: search({'query': 'capital of France'})
+  E2: search({'query': 'population of #E1'})
+  E3: round_million({'text': '#E2'})
+
+EVIDENCE
+  E1 -> Paris
+  E2 -> 11.2 million metro
+  E3 -> 11 million
+
+FINAL: The capital of France is Paris; rounded population is 11 million.
+
+TOKEN INTUITION (chars, approximate)
+  react total  : 873
+  rewoo total  : 495
+  ratio        : 1.76x
+
+paper claim: ~5x fewer tokens on HotpotQA. toy approximates the shape.
+
+PASS: reversed input is topologically ordered E1 -> E2
+PASS: cycle rejected: cyclic plan or unresolved reference
+PASS: missing reference rejected: cyclic plan or unresolved reference
+PASS: evidence reference substituted
+PASS: missing tool returns: error: unknown tool 'missing'
+BOUNDARY: fake_search is a fixed local table, not web search; planner and solver are scripted. Counts are character proxies, not billed tokens.

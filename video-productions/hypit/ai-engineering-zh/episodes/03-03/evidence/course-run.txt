@@ -1,0 +1,42 @@
+# phases/03-deep-learning-core/03-backpropagation/code/main.py
+
+==================================================
+Training on XOR
+==================================================
+Epoch    0 | Loss: 1.067385
+Epoch  100 | Loss: 0.805927
+Epoch  200 | Loss: 0.190474
+Epoch  300 | Loss: 0.035562
+Epoch  400 | Loss: 0.015281
+Epoch  500 | Loss: 0.009271
+Epoch  600 | Loss: 0.006544
+Epoch  700 | Loss: 0.005017
+Epoch  800 | Loss: 0.004050
+Epoch  900 | Loss: 0.003385
+
+XOR Results:
+  [0.0, 0.0] -> 0.0251 (rounded: 0, expected 0)
+  [0.0, 1.0] -> 0.9677 (rounded: 1, expected 1)
+  [1.0, 0.0] -> 0.9796 (rounded: 1, expected 1)
+  [1.0, 1.0] -> 0.0286 (rounded: 0, expected 0)
+
+==================================================
+Training on Circle Classification
+==================================================
+Epoch    0 | Loss: 17.1256 | Accuracy: 70.0%
+Epoch  200 | Loss: 0.3585 | Accuracy: 100.0%
+Epoch  400 | Loss: 0.1224 | Accuracy: 100.0%
+Epoch  600 | Loss: 0.0662 | Accuracy: 100.0%
+Epoch  800 | Loss: 0.0435 | Accuracy: 100.0%
+Epoch 1000 | Loss: 0.0311 | Accuracy: 100.0%
+Epoch 1200 | Loss: 0.0236 | Accuracy: 100.0%
+Epoch 1400 | Loss: 0.0188 | Accuracy: 100.0%
+Epoch 1600 | Loss: 0.0155 | Accuracy: 100.0%
+Epoch 1800 | Loss: 0.0132 | Accuracy: 100.0%
+
+Sample Circle Results:
+  [0.0, 0.0] -> 1.0000 (inside, expected inside) OK
+  [0.5, 0.5] -> 0.9901 (inside, expected inside) OK
+  [1.2, 1.2] -> 0.0000 (outside, expected outside) OK
+  [0.0, 1.2] -> 0.0004 (outside, expected outside) OK
+  [-0.3, 0.3] -> 1.0000 (inside, expected inside) OK

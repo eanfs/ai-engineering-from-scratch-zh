@@ -1,0 +1,17 @@
+{
+  "unauthenticated_status": 401,
+  "health": {
+    "status": "ok"
+  },
+  "status": 200,
+  "content_type": "audio/wav",
+  "generation_seconds": 19.13,
+  "sample_rate": 44100,
+  "duration_seconds": 8.498503401360544,
+  "peak": 0.2010498046875,
+  "finite": true,
+  "text": "你好，这是语音测试。今天，我们一起理解自注意力，让复杂的知识变得清楚、自然。",
+  "device": "physical GPU1: FP16 language model and FP32 codec with FP16 autocast",
+  "model": "fishaudio/s2-pro",
+  "voice": "unconditioned, seed 42"
+}

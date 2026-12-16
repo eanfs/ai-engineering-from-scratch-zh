@@ -134,6 +134,6 @@ openmotion_open_preview({ projectId, expectedRevision, expectedVersionId, presen
 
 ## 9. 背景
 
-- 旧版成片：handdraw 177.6 s（`handdraw-jobs/11-02-cot/`）与 hypit 223.0 s（`hypit-productions/ai-engineering-zh/episodes/11-02/`）。
+- 旧版成片：handdraw 177.6 s（`handdraw-jobs/11-02-cot/`）与 hypit 223.0 s（`video-productions/hypit/ai-engineering-zh/episodes/11-02/`）。
 - 本轮方案：去掉 12 页并列，改为「一条答案路径的生长」四幕；数据沿用旧稿，制作前已对照课程 `phases/11-llm-engineering/02-few-shot-cot/`。
 - 系列基线：11-01 的 OpenMotion 项目 `3c778152-8622-4310-99d9-05835eccd871`（Decision Tree，1920×1080，169.5 s）。

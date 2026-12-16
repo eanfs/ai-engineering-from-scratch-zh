@@ -1,0 +1,18 @@
+{
+  "slug": "14-02",
+  "phase": "14-agent-engineering",
+  "lesson": "02-rewoo-plan-and-execute",
+  "tier": "T-M",
+  "reason": "规划与执行解耦及依赖图的九场景演示",
+  "sceneCount": 9,
+  "source": "phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/zh.md",
+  "code": "phases/14-agent-engineering/02-rewoo-plan-and-execute/code/main.py",
+  "sourceCommit": "f41bf4f3fd64fd3aa43127bd5534a6e7c667fb45",
+  "title": "ReWOO 与 Plan-and-Execute：解耦的规划",
+  "chapter": "第 14 章 · 智能体工程",
+  "eventCount": 27,
+  "durationTargetSeconds": 225,
+  "audioMode": "none",
+  "timingStatus": "provisional reading schedule",
+  "openingTitleSeconds": 5
+}

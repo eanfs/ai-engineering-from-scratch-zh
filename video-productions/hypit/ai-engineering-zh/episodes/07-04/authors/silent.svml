@@ -1,0 +1,55 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+<import as="time" from="@hypit/timeline-author@1"/>
+<import as="spatial" from="@hypit/spatial@1"/>
+<import as="fonts" from="@hypit/fonts-open@1"/>
+<import as="film" from="@hypit/film@1"/>
+<import as="render" from="@hypit/render-hyperframes@1"/>
+<import as="board" from="@production/ep-07-04@1"/>
+<import as="look" source="./look.svs"/>
+<time:Clock id="clock" frame-rate="24"/>
+<time:Timeline id="program" clock={clock} end="8664f"/>
+<spatial:Canvas id="canvas" width="1280" height="720"/>
+<fonts:Stack id="font" family="patrick-hand" weight="400" style="normal"><fonts:Fallback family="zcool-kuaile" weight="400" style="normal"/><fonts:Fallback family="noto-sans-sc" weight="400" style="normal"/></fonts:Stack>
+<board:Scene id="whiteboard" timeline={program.timeline} canvas={canvas} font={font} title="位置编码" during="program">
+<board:Event id="s01-0" scene="s01" beat="0" at="120f" text="把 the cat sat on the mat 六个词打乱成 mat the on sat cat the，注意力算出来的结果只是把同样的行打乱——它对顺序完全无感。"/>
+<board:Event id="s01-1" scene="s01" beat="1" at="523f" text="注意力矩阵只看两两相似度：softmax(QKᵀ/√d) 里没有任何一项知道这个 token 排在前还是排在后。"/>
+<board:Event id="s01-2" scene="s01" beat="2" at="792f" text="所以问题就来了：注意力怎么知道谁在前、谁在后？"/>
+<board:Event id="s02-0" scene="s02" beat="0" at="918f" text="在词袋模型里这不算 bug：一袋词本来就没有顺序，打乱还是同样一袋。"/>
+<board:Event id="s02-1" scene="s02" beat="1" at="1081f" text="但语言、代码、音频、视频——凡是顺序承载意义的东西——打乱就是另一句话、另一个程序、另一段声音。"/>
+<board:Event id="s02-2" scene="s02" beat="2" at="1312f" text="「狗咬人」和「人咬狗」的注意力分数完全一样，这就是问题所在。"/>
+<board:Event id="s03-0" scene="s03" beat="0" at="1471f" text="第一个答案来自 2017 年的 Vaswani：把位置的 sin/cos 加到词向量上，叫绝对正弦编码。"/>
+<board:Event id="s03-1" scene="s03" beat="1" at="1721f" text="第二个答案来自 2021 年的 Su：不碰嵌入，按位置成比例地旋转 Q 和 K，叫 RoPE。"/>
+<board:Event id="s03-2" scene="s03" beat="2" at="1946f" text="第三个答案来自 2022 年的 Press：连嵌入都不碰，直接给注意力分数加一个按距离线性衰减的惩罚，叫 ALiBi。"/>
+<board:Event id="s04-0" scene="s04" beat="0" at="2245f" text="预计算一张 max_len × d_model 的矩阵：偶数维放 sin(pos/10000^(2i/d))，奇数维放 cos。"/>
+<board:Event id="s04-1" scene="s04" beat="1" at="2552f" text="每个维度是一个不同频率的正弦波：低维转得快、高维转得慢，像一把刻度疏密不同的尺子。"/>
+<board:Event id="s04-2" scene="s04" beat="2" at="2749f" text="把这张表加到词向量上，模型就能从相位里读出位置，而且不需要任何可训练参数。"/>
+<board:Event id="s05-0" scene="s05" beat="0" at="2942f" text="这张表在训练时只见过 0 到 max_len−1 的位置，位置 2048 对它来说是没见过的。"/>
+<board:Event id="s05-1" scene="s05" beat="1" at="3168f" text="超出训练长度之后相位模式不再可靠，外推能力很差，这是正弦编码的硬伤。"/>
+<board:Event id="s05-2" scene="s05" beat="2" at="3331f" text="所以它在 2026 年基本只剩历史意义：早期 Transformer 和 BERT 用过，现在已经被 RoPE 取代。"/>
+<board:Event id="s06-0" scene="s06" beat="0" at="3630f" text="RoPE 不动嵌入，而是在注意力之前把 Q、K 向量按位置旋转一个角度。"/>
+<board:Event id="s06-1" scene="s06" beat="1" at="3803f" text="每一对维度 (2i, 2i+1) 用角度 pos·θ_i 旋转，θ_i = base^(−2i/d_head)，base 默认是一万。"/>
+<board:Event id="s06-2" scene="s06" beat="2" at="4124f" text="同一个函数同时作用在位置 m 的 Q 和位置 n 的 K 上——关键就在这个「同一个」。"/>
+<board:Event id="s07-0" scene="s07" beat="0" at="4351f" text="两个旋转后的向量做点积，每一对维度都会带出一个 cos((m−n)·θ_i) 因子。"/>
+<board:Event id="s07-1" scene="s07" beat="1" at="4553f" text="于是点积只取决于距离 m−n，与绝对位置无关，这就是相对位置编码的来源。"/>
+<board:Event id="s07-2" scene="s07" beat="2" at="4726f" text="实跑验证：gap 固定为 2 时，位置 (3,5)、(7,9)、(100,102)、(1024,1026) 的点积都是 −6.530165，完全一致。"/>
+<board:Event id="s08-0" scene="s08" beat="0" at="5101f" text="上下文要从 4K 扩到 16K，直接外推相位会乱；办法是放大 base，让旋转变慢。"/>
+<board:Event id="s08-1" scene="s08" beat="1" at="5303f" text="实跑：base 从一万加到十万、一百万，同一个点积从 1.3312 变成 1.3686、1.3888——转得越慢，相位越不容易绕圈。"/>
+<board:Event id="s08-2" scene="s08" beat="2" at="5620f" text="NTK-aware、YaRN、LongRoPE 都是这条思路的精细化版本，Llama 3 用 YaRN 把上下文从 8K 扩到 128K。"/>
+<board:Event id="s09-0" scene="s09" beat="0" at="5966f" text="ALiBi 干脆跳过位置嵌入，直接在 softmax 之前给注意力分数加一项：−m_h·|i−j|。"/>
+<board:Event id="s09-1" scene="s09" beat="1" at="6206f" text="每个头有自己的斜率：4 个头就是 0.25、0.0625、0.0156、0.0039，头越靠后惩罚衰减越慢。"/>
+<board:Event id="s09-2" scene="s09" beat="2" at="6466f" text="近的 token 被抬高、远的被压低，长度外推极好，而且训练期零成本。"/>
+<board:Event id="s10-0" scene="s10" beat="0" at="6649f" text="绝对正弦外推差，学习式绝对编码根本不能外推，两者都已经退场。"/>
+<board:Event id="s10-1" scene="s10" beat="1" at="6793f" text="RoPE 成了事实标准：Llama 2/3/4、Qwen 2/3、Mistral、DeepSeek-V3、Kimi 都在用它。"/>
+<board:Event id="s10-2" scene="s10" beat="2" at="7096f" text="ALiBi 还留在 BLOOM、MPT、Baichuan 这些模型里，少数超长上下文模型用它或它的现代变体。"/>
+<board:Event id="s11-0" scene="s11" beat="0" at="7370f" text="回顾一下这三种方案：一个加表、一个旋转、一个加惩罚。"/>
+<board:Event id="s11-1" scene="s11" beat="1" at="7495f" text="正弦无参数、实现最简单，但超出训练长度就失效；RoPE 编码相对位置，base 是长上下文的旋钮。"/>
+<board:Event id="s11-2" scene="s11" beat="2" at="7730f" text="ALiBi 外推最好，但它只编码距离、不编码内容——三种方案各有取舍。"/>
+<board:Event id="s12-0" scene="s12" beat="0" at="7914f" text="所以位置是注入的，不是学来的：三种方案都在回答同一个问题。"/>
+<board:Event id="s12-1" scene="s12" beat="1" at="8053f" text="RoPE 的答案是旋转，ALiBi 的答案是惩罚，正弦的答案是加一张固定的表。"/>
+<board:Event id="s12-2" scene="s12" beat="2" at="8240f" text="你的模型用的是哪一种？在评论区告诉我。下一课，我们把这些部件装成完整的 Transformer。"/>
+</board:Scene>
+<film:Film id="main" canvas={canvas} timeline={program.timeline} appearance={look.film.main}><film:Track source={whiteboard.track}/></film:Film>
+<render:Video id="final" composition={main.composition} timeline={program.timeline}/>
+<render:Video id="probe" composition={main.composition} timeline={program.timeline} start-frame="0" end-frame-exclusive="360"/>
+</svml>
