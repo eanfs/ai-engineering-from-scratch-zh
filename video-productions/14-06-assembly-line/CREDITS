@@ -1,0 +1,16 @@
+14-06 工具调用流水线 · CREDITS
+
+画面
+  Lemo-Opuscar 风格：Assembly-Line Diagram（流水线图解），由本片自行重写绘制；未使用 demo 的画面或素材。
+  字体：Noto Sans SC（SIL OFL 1.1）、Big Shoulders Display（SIL OFL 1.1）、Archivo（SIL OFL 1.1），经 Google Fonts CSS API 子集化并自托管于 fonts/。
+
+声音
+  旁白：Microsoft edge-tts，zh-CN-XiaoxiaoNeural（在线合成）。
+  配乐与拟音：本片原创，使用 numpy 合成与 Lemo-Opuscar core/audio/sfx.py 的程序化音效；无第三方音乐或采样。
+
+内容
+  课程原文：ai-engineering-from-scratch-zh · phases/14-agent-engineering/06-tool-use-and-function-calling/docs/zh.md（本片的中文脚本与事实依据）。
+  片中提及的研究：Schick et al., Toolformer (arXiv:2302.04761)；Berkeley Function Calling Leaderboard V4。
+
+制作
+  2026-12 · 为 14-06 课程制作；成片由 code 逐帧渲染，无外部视频生成。
