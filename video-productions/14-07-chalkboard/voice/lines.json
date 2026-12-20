@@ -1,0 +1,42 @@
+[
+ {
+  "id": "v01",
+  "text": "上下文窗口，就是一块黑板。",
+  "en": "The context window is a blackboard."
+ },
+ {
+  "id": "v02",
+  "text": "写满了怎么办？换一块更大的？墙上全是板，还是不够。",
+  "en": "Full? A bigger board? The whole wall is boards, and it is still not enough."
+ },
+ {
+  "id": "v03",
+  "text": "真正的办法，是擦掉最老的一段，收进旁边的记忆抽屉。",
+  "en": "The real fix: wipe the oldest lines and file them in the memory drawer."
+ },
+ {
+  "id": "v04",
+  "text": "需要的时候，再把那张卡片取回来，写回板角。",
+  "en": "When you need it, fetch the card and write it back in the corner."
+ },
+ {
+  "id": "v05",
+  "text": "板面，叫主上下文；抽屉，叫外部记忆。",
+  "en": "The board is the main context; the drawer is external memory."
+ },
+ {
+  "id": "v06",
+  "text": "记忆工具一调用，就是一次中断：运行时去取数，结果拼回下一轮。",
+  "en": "A memory-tool call is an interrupt: the runtime fetches, and the result is stitched into the next turn."
+ },
+ {
+  "id": "v07",
+  "text": "所以，记忆不是更大的窗口，是学会换入换出。",
+  "en": "So memory is not a bigger window. It is learning to page in and out."
+ },
+ {
+  "id": "v08",
+  "text": "你的 agent，记得上一次对话吗？",
+  "en": "Does your agent remember the last conversation?"
+ }
+]
