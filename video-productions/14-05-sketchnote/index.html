@@ -1,0 +1,664 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:KB;src:url(fonts/Kalam-Bold.ttf);font-display:block}
+@font-face{font-family:PH;src:url(fonts/PatrickHand-Regular.ttf);font-display:block}
+@font-face{font-family:ZK;src:url(fonts/ZCOOLKuaiLe-subset.ttf);font-display:block}
+html,body{margin:0;background:#fbfaf6;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// 14-05 Self-Refine 与 CRITIC — Sketchnote (one page of visual notes, drawn stroke by stroke while you watch).
+// Engine adapted from the Lemo-Opuscar Sketchnote style: jittered fineliner, multiply grey marker, one yellow;
+// letters written along glyph skeletons; camera over one page in world space. Mandarin narration and subtitles.
+const W = 1920, H = 1080, FPS = 24;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const OC = document.createElement('canvas'); OC.width = W; OC.height = H; const octx = OC.getContext('2d');
+
+// ---------- palette: paper, one fineliner, grey marker in three strengths, one yellow ----------
+const PL = { paper: '#fbfaf6', ink: [30, 30, 34], ink2: '#5b5852',
+  acc: [255, 205, 40], accA: 0.80, accD: [245, 170, 0], accS: [232, 140, 0],
+  shd: [100, 100, 110], shd2: [80, 80, 92], shd3: [52, 52, 64], dot: [150, 144, 132] };
+const rgba = (c, a) => `rgba(${c.map(v => Math.round(v)).join(',')},${a})`;
+const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const PAPER = PL.paper, DOT = rgba(PL.dot || PL.shd.map(v => v * 0.5 + 95), 0.55);
+const INK = hex(PL.ink), INK2 = PL.ink2;
+const YEL = rgba(PL.acc, PL.accA), YELD = rgba(PL.accD, 0.95), YELS = rgba(PL.accS, 0.22);
+const GRY = rgba(PL.shd, 0.16), GRY2 = rgba(PL.shd2 || PL.shd.map(v => v * 0.8), 0.28), GRYD = rgba(PL.shd3 || PL.shd.map(v => v * 0.52), 0.45);
+const INKM = a => rgba(PL.ink, a);
+const TAU = Math.PI * 2;
+
+// ---------- seeded randomness ----------
+let SEED = 1, BOIL = 0;
+function rnd() { SEED |= 0; SEED = SEED + 0x6D2B79F5 | 0; let t = Math.imul(SEED ^ SEED >>> 15, 1 | SEED); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+const rr = (a, b) => a + (b - a) * rnd();
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eio = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const eo = t => 1 - Math.pow(1 - clamp(t), 3);
+const BO = [0, 1, -0.8];
+
+// ---------- geometry ----------
+function resample(pts, step = 3) {
+  const out = [pts[0].slice()];
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / step));
+    for (let k = 1; k <= n; k++) out.push([x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n]);
+  }
+  return out;
+}
+function plen(pts) { let s = 0; for (let i = 1; i < pts.length; i++) s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return s; }
+function noiseFn(amp) {
+  const ks = [[amp, rr(0.003, 0.008), rr(0, TAU), rr(0.35, 0.7)], [amp * 0.5, rr(0.012, 0.022), rr(0, TAU), rr(0.35, 0.7)], [amp * 0.22, rr(0.035, 0.06), rr(0, TAU), rr(0.35, 0.7)]];
+  const b = BO[BOIL];
+  return s => ks.reduce((a, [A, f, p, d]) => a + A * Math.sin(f * s + p + d * b), 0);
+}
+function jitter(pts, amp) {
+  const P = resample(pts, 3), n = noiseFn(amp), out = []; let s = 0;
+  for (let i = 0; i < P.length; i++) {
+    if (i) s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L;
+    const d = n(s); out.push([P[i][0] - ty * d, P[i][1] + tx * d]);
+  }
+  return out;
+}
+const line = (x1, y1, x2, y2) => [[x1, y1], [x2, y2]];
+function ell(cx, cy, rx, ry, a0 = 0, a1 = TAU, n = 90, rot = 0) { const p = [], c = Math.cos(rot), s = Math.sin(rot); for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n, x = rx * Math.cos(a), y = ry * Math.sin(a); p.push([cx + x * c - y * s, cy + x * s + y * c]); } return p; }
+function rrect(x, y, w, h, r) {
+  const p = [];
+  const arc = (cx, cy, a0) => { for (let i = 0; i <= 8; i++) { const a = a0 + Math.PI / 2 * i / 8; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } };
+  arc(x + w - r, y + r, -Math.PI / 2); arc(x + w - r, y + h - r, 0); arc(x + r, y + h - r, Math.PI / 2); arc(x + r, y + r, Math.PI);
+  return p;
+}
+function bez(p0, p1, p2, p3, n = 40) { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]); } return o; }
+const shift = (pts, dx, dy) => pts.map(([x, y]) => [x + dx, y + dy]);
+function rotPts(pts, cx, cy, a) { const c = Math.cos(a), s = Math.sin(a); return pts.map(([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]); }
+function pathOf(pts, close = true) { const p = new Path2D(); p.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) p.lineTo(pts[i][0], pts[i][1]); if (close) p.closePath(); return p; }
+function bbox(pts) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of pts) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; }
+
+// ---------- pen (fineliner) ----------
+function inkDraw(pts, o, prog) {
+  let { w = 3, amp = 1.5, passes = 2, col = INK, closed = false, alpha = 1, dash = null } = o;
+  w *= 1.2; let base;
+  if (closed) {
+    base = resample(pts.concat([pts[0]]), 3);
+    const st = Math.floor(rr(0, base.length)); base = base.slice(st).concat(base.slice(1, st + 1));
+    base = base.concat(base.slice(1, 2 + Math.floor(base.length * rr(0.02, 0.05))));
+  } else base = resample(pts, 3);
+  ctx.save(); ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let p = 0; p < passes; p++) {
+    const P = jitter(base, amp * (p ? 1.4 : 1)); const n = Math.max(2, Math.floor(P.length * prog));
+    const wn = noiseFn(0.22); ctx.globalAlpha = alpha * (p ? 0.5 : 0.94);
+    let s = 0;
+    for (let i = 0; i < n - 1; i += 6) {
+      let on = true;
+      if (dash) on = (s % (dash[0] + dash[1])) < dash[0];
+      const end = Math.min(n - 1, i + 6);
+      for (let j = i + 1; j <= end; j++) s += Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1]);
+      if (!on) continue;
+      ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); for (let j = i + 1; j <= end; j++) ctx.lineTo(P[j][0], P[j][1]);
+      ctx.lineWidth = w * (p ? 0.62 : 1) * (1 + wn(i * 3)); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+// ---------- marker (semi-transparent, multiply, streaky) ----------
+function markerDraw(clips, o, prog) {
+  const { col = GRY, w = 18, ang = -0.55, gap = 0.62, amp = 2.2, edge = true, op = 'multiply' } = o;
+  const region = jitter(clips[0].concat([clips[0][0]]), amp);
+  const [x0, y0, x1, y1] = bbox(region), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(x1 - x0, y1 - y0) / 2 + w;
+  const strokes = []; for (let o2 = -R; o2 < R; o2 += w * gap * rr(0.85, 1.15)) strokes.push([o2, w * rr(0.9, 1.08), rr(-4, 4), rr(-6, 6), rr(-6, 6), rr(-2, 2)]);
+  ctx.save();
+  ctx.clip(pathOf(region));
+  if (clips.length > 1) { const p = pathOf(region); for (let i = 1; i < clips.length; i++) p.addPath(pathOf(clips[i])); ctx.clip(p, 'evenodd'); }
+  ctx.globalCompositeOperation = op; ctx.strokeStyle = col; ctx.lineCap = 'round';
+  ctx.translate(cx, cy); ctx.rotate(ang);
+  const stop = -R + 2 * R * prog;
+  for (const [o2, lw, bow, a, b, c] of strokes) {
+    if (o2 >= stop) break;
+    ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(-R + a, o2); ctx.quadraticCurveTo(0, o2 + bow, R + b, o2 + c); ctx.stroke();
+  }
+  ctx.restore();
+  if (edge && prog >= 1) { ctx.save(); ctx.clip(pathOf(region)); ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = col; ctx.globalAlpha = 0.45; ctx.lineWidth = 4; ctx.stroke(pathOf(region)); ctx.restore(); }
+}
+function mstrokeDraw(pts, o, prog) {
+  const { col = YEL, w = 8, amp = 1 } = o; const P = jitter(pts, amp); const n = Math.max(2, Math.ceil(P.length * prog));
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.stroke(pathOf(P.slice(0, n), false)); ctx.restore();
+}
+
+// ---------- hand lettering, written stroke by stroke along glyph skeletons ----------
+let GLY = null;
+function textLayout(s, x, y, size, o = {}) {
+  const { f = 'PH', align = 'left', jit = 1, sp = 0.98, rot = 0 } = o;
+  ctx.save(); ctx.font = `${size}px ${f}`;
+  const ch = [...s], ws = ch.map(c => ctx.measureText(c).width * sp); ctx.restore();
+  const tot = ws.reduce((a, b) => a + b, 0);
+  let cx = align === 'center' ? -tot / 2 : align === 'right' ? -tot : 0;
+  const G = GLY[f], chars = []; let L = 0;
+  ch.forEach((c, i) => {
+    const dy = rr(-1, 1) * jit * size * 0.03, r = rr(-1, 1) * jit * 0.045, k = rr(-1, 1);
+    const sk = (G.g[c] || []).map(a => { const P = []; for (let j = 0; j < a.length; j += 2) P.push([a[j] * size, a[j + 1] * size]); return P; });
+    const lens = sk.map(plen); const len = lens.reduce((a, b) => a + b, 0) + sk.length * size * 0.12;
+    chars.push({ c, ox: cx, dy, r, sk, lens, len, L0: L, w: ws[i] }); L += len;
+    cx += ws[i] * (1 + k * 0.02);
+  });
+  return { s, x, y, size, f, rot, chars, L, hw: G.hw * size, tot, col: o.col || INK };
+}
+function textDraw(T, prog) {
+  const target = prog * T.L;
+  ctx.save(); ctx.translate(T.x, T.y); ctx.rotate(T.rot);
+  ctx.font = `${T.size}px ${T.f}`; ctx.fillStyle = T.col; ctx.textBaseline = 'alphabetic';
+  for (const C of T.chars) {
+    if (C.L0 >= target) break;
+    const part = target - C.L0;
+    ctx.save(); ctx.translate(C.ox, C.dy); ctx.rotate(C.r);
+    if (part >= C.len || !C.sk.length) { ctx.fillText(C.c, 0, 0); ctx.restore(); continue; }
+    const m = ctx.getTransform();
+    octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, W, H);
+    octx.setTransform(m); octx.font = ctx.font; octx.fillStyle = T.col; octx.textBaseline = 'alphabetic';
+    octx.fillText(C.c, 0, 0);
+    octx.globalCompositeOperation = 'destination-in'; octx.lineCap = 'round'; octx.lineJoin = 'round'; octx.lineWidth = T.hw * 2.9 + 1.5; octx.strokeStyle = '#000';
+    let left = part;
+    octx.beginPath();
+    for (let k = 0; k < C.sk.length && left > 0; k++) {
+      const P = C.sk[k]; octx.moveTo(P[0][0], P[0][1]); if (P.length === 1) octx.lineTo(P[0][0] + 0.1, P[0][1]);
+      for (let j = 1; j < P.length && left > 0; j++) {
+        const d = Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1]);
+        if (d <= left) { octx.lineTo(P[j][0], P[j][1]); left -= d; }
+        else { const u = left / d; octx.lineTo(P[j - 1][0] + (P[j][0] - P[j - 1][0]) * u, P[j - 1][1] + (P[j][1] - P[j - 1][1]) * u); left = 0; }
+      }
+      left -= T.size * 0.12;
+    }
+    octx.stroke(); octx.globalCompositeOperation = 'source-over';
+    ctx.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(OC, 0, 0); ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ---------- timeline of strokes ----------
+const EL = [];
+let BSEED = 1000;
+function addEl(t0, d, kind, draw, wx) { EL.push({ t0, d: Math.max(d, 1 / FPS), kind, draw, seed: (BSEED += 7919), wx }); return t0 + d; }
+const cen = pts => { const b = bbox(pts); return (b[0] + b[2]) / 2; };
+const INK_ = (pts, o, t0, d) => addEl(t0, d, 'pen', p => inkDraw(pts, o, p), cen(pts));
+const MRK = (clips, o, t0, d) => addEl(t0, d, 'marker', p => markerDraw(clips, o, p), cen(clips[0]));
+const MST = (pts, o, t0, d) => addEl(t0, d, 'marker', p => mstrokeDraw(pts, o, p), cen(pts));
+const FILL = (pts, t0) => addEl(t0, 0, 'fill', () => { ctx.save(); ctx.fillStyle = PAPER; ctx.fill(pathOf(pts)); ctx.restore(); }, cen(pts));
+const PAGE_TEXTS = [];
+function TXT(s, x, y, size, o, t0, d) {
+  const T = textLayout(s, x, y, size, o);
+  const end = addEl(t0, d == null ? T.L / (o.cps || 2200) : d, 'write', p => textDraw(T, p), x + (o.align === 'center' ? 0 : T.tot / 2));
+  PAGE_TEXTS.push({ T, t0: EL[EL.length - 1].t0, pass: !!o.pass });
+  return end;
+}
+function charSpan(T, ch, nth = 0) {
+  let k = 0;
+  for (let i = 0; i < T.chars.length; i++) {
+    const C = T.chars[i];
+    if (C.c === ch && k++ === nth) {
+      const x0 = T.x + C.ox;
+      const x1 = T.x + (i + 1 < T.chars.length ? T.chars[i + 1].ox : T.tot);
+      return [x0, x1];
+    }
+  }
+  return null;
+}
+
+// ---------- composite parts ----------
+function dropShadow(pts, dx, dy, t0, d = 0.12, o = {}) { MRK([shift(pts, dx, dy), pts], { col: GRY2, w: 12, ...o }, t0, d); }
+function box(x, y, w, h, t0, d = 0.32) {
+  const p = rrect(x, y, w, h, 28);
+  dropShadow(p, 9, 10, t0 + d * 0.9);
+  return INK_(p, { closed: true, w: 3.2, amp: 1.6 }, t0, d) + 0.12;
+}
+function ribbon(cx, cy, w, h, label, size, t0, o = {}) {
+  const { fill = YEL, arc = 3, f = 'KB', d = 0.3 } = o;
+  const dy = h * 0.34, tl = h * 0.95;
+  for (const sd of [-1, 1]) {
+    const xe = cx + sd * w / 2;
+    const tp = [[xe - sd * h * 0.4, cy - h / 2 + dy], [xe + sd * tl, cy - h / 2 + dy], [xe + sd * (tl - h * 0.36), cy + dy], [xe + sd * tl, cy + h / 2 + dy], [xe - sd * h * 0.4, cy + h / 2 + dy]];
+    FILL(tp, t0 + d * 0.5); MRK([tp], { col: GRY2, w: 14, ang: 0.9 }, t0 + d * 0.7, d * 0.3);
+    INK_(tp, { closed: true, w: 2.8, amp: 0.9 }, t0 + d * 0.5, d * 0.35);
+    const fold = [[xe, cy + h / 2 - 2], [xe, cy + h / 2 + dy], [xe - sd * h * 0.4, cy + h / 2 + dy]];
+    MRK([fold], { col: GRYD, w: 8, edge: false }, t0 + d * 0.8, d * 0.2);
+  }
+  const body = []; const N = 40;
+  for (let i = 0; i <= N; i++) { const u = i / N; body.push([cx - w / 2 + w * u, cy - h / 2 - arc * Math.sin(Math.PI * u)]); }
+  for (let i = N; i >= 0; i--) { const u = i / N; body.push([cx - w / 2 + w * u, cy + h / 2 - arc * Math.sin(Math.PI * u)]); }
+  FILL(body, t0);
+  if (fill) MRK([body], { col: fill, w: 20 }, t0 + d * 0.55, d * 0.45);
+  INK_(body, { closed: true, w: 3.2, amp: 1 }, t0, d * 0.6);
+  let end = t0 + d;
+  if (label) end = TXT(label, cx, cy + size * 0.36 - arc, size, { f: o.tf || f, align: 'center', jit: 0.7 }, t0 + d * 0.8, o.td);
+  return end;
+}
+function fatArrow(x1, y, x2, t0, o = {}) {
+  const h = o.h || 30, hh = o.hh || 36, hl = o.hl || 36, d = o.d || 0.22;
+  const p = [[x1, y - h / 2], [x2 - hl, y - h / 2 - 2], [x2 - hl + 2, y - hh], [x2, y], [x2 - hl + 2, y + hh], [x2 - hl, y + h / 2 + 2], [x1, y + h / 2]];
+  dropShadow(p, 5, 6, t0 + d, 0.08, { w: 10 });
+  FILL(p, t0); MRK([p], { col: YEL, w: 14 }, t0 + d * 0.6, d * 0.5);
+  return INK_(p, { closed: true, w: 3, amp: 0.9 }, t0, d * 0.7) + d * 0.4;
+}
+function arrowHead(x, y, ang, s, o, t0, d = 0.05) {
+  return INK_([[x + Math.cos(ang + 2.6) * s, y + Math.sin(ang + 2.6) * s], [x, y], [x + Math.cos(ang - 2.6) * s, y + Math.sin(ang - 2.6) * s]], { w: 3, amp: 0.5, passes: 1, ...o }, t0, d);
+}
+function inkArrow(pts, o, t0, d) {
+  const P = resample(pts, 3); const e = INK_(P, o, t0, d);
+  const a = P[P.length - 1], b = P[Math.max(0, P.length - 6)];
+  return arrowHead(a[0], a[1], Math.atan2(a[1] - b[1], a[0] - b[0]), o.head || 14, { w: o.w || 3 }, e);
+}
+function swash(x1, y, x2, t0, o = {}) {
+  const { col = YEL, w = 34, amp = 1.2, d = 0.24 } = o;
+  const pts = bez([x1, y], [x1 + (x2 - x1) * 0.3, y - 6], [x1 + (x2 - x1) * 0.7, y - 6], [x2, y], 24);
+  return MST(pts, { w, col, amp }, t0, d);
+}
+function card(cx, cy, w, h, t0, o = {}) {
+  const { r = 26, fill = null, fillCol = GRY, d = 0.32, shadow = true, ang = -0.5, mw = 16, wInk = 3.2 } = o;
+  const p = rrect(cx - w / 2, cy - h / 2, w, h, r);
+  if (shadow) dropShadow(p, 9, 10, t0 + d * 0.85);
+  FILL(p, t0);
+  if (fill) MRK([p], { col: fillCol, w: mw, ang }, t0 + d * 0.3, d * 0.75);
+  return INK_(p, { closed: true, w: wInk, amp: 1.5 }, t0, d) + 0.06;
+}
+function badge(cx, cy, r, n, t0, o = {}) {
+  const c = ell(cx, cy, r, r, 0, TAU, 36);
+  FILL(c, t0); MRK([c], { col: YEL, w: r * 0.55 }, t0 + 0.05, 0.07);
+  INK_(c, { closed: true, w: 2.8, amp: 0.6, passes: 1 }, t0, 0.1);
+  return TXT(String(n), cx, cy + r * 0.42, r * 1.12, { f: 'KB', align: 'center', jit: 0.4 }, t0 + 0.08, 0.12);
+}
+function checkMark(cx, cy, s, t0) {
+  return INK_([[cx - s * 0.62, cy - s * 0.02], [cx - s * 0.14, cy + s * 0.55], [cx + s * 0.72, cy - s * 0.62]], { w: 4.4, amp: 0.5 }, t0, 0.18);
+}
+function crossMark(cx, cy, s, t0) {
+  const a = INK_(line(cx - s * 0.55, cy - s * 0.55, cx + s * 0.55, cy + s * 0.55), { w: 3.6, amp: 0.5 }, t0, 0.11);
+  return INK_(line(cx + s * 0.55, cy - s * 0.55, cx - s * 0.55, cy + s * 0.55), { w: 3.6, amp: 0.5 }, t0 + 0.1, 0.11);
+}
+function mirrorIcon(cx, cy, t0) {
+  const outer = ell(cx, cy, 32, 37, 0, TAU, 46, -0.12);
+  const inner = ell(cx, cy, 22, 26, 0, TAU, 36, -0.12);
+  FILL(outer, t0); MRK([outer], { col: GRY, w: 10 }, t0 + 0.08, 0.08);
+  INK_(outer, { closed: true, w: 3, amp: 0.6 }, t0, 0.12);
+  INK_(inner, { closed: true, w: 2.2, amp: 0.5, passes: 1 }, t0 + 0.1, 0.1);
+  const hp = [[cx - 22, cy + 26], [cx - 46, cy + 54], [cx - 34, cy + 62], [cx - 10, cy + 34]];
+  FILL(hp, t0 + 0.18); MRK([hp], { col: GRY2, w: 8, angle: 1.1, edge: false }, t0 + 0.2, 0.04);
+  INK_(hp, { closed: true, w: 2.6, amp: 0.4, passes: 1 }, t0 + 0.18, 0.08);
+  return t0 + 0.3;
+}
+function anchorIcon(cx, cy, s, t0) {
+  const ring = ell(cx, cy - 20 * s, 9 * s, 9 * s, 0, TAU, 24);
+  INK_(ring, { closed: true, w: 2.8, amp: 0.3, passes: 1 }, t0, 0.1);
+  INK_(line(cx, cy - 11 * s, cx, cy + 24 * s), { w: 3, amp: 0.4, passes: 1 }, t0 + 0.08, 0.12);
+  INK_(line(cx - 12 * s, cy - 2 * s, cx + 12 * s, cy - 2 * s), { w: 3, amp: 0.4, passes: 1 }, t0 + 0.15, 0.08);
+  INK_(bez([cx - 21 * s, cy + 8 * s], [cx - 21 * s, cy + 24 * s], [cx - 8 * s, cy + 26 * s], [cx, cy + 26 * s], 14), { w: 3, amp: 0.3, passes: 1 }, t0 + 0.2, 0.1);
+  INK_(bez([cx + 21 * s, cy + 8 * s], [cx + 21 * s, cy + 24 * s], [cx + 8 * s, cy + 26 * s], [cx, cy + 26 * s], 14), { w: 3, amp: 0.3, passes: 1 }, t0 + 0.26, 0.1);
+  return t0 + 0.3;
+}
+function stamp(cx, cy, w, h, text, size, t0, rot = -0.1) {
+  const outer = rotPts(rrect(cx - w / 2, cy - h / 2, w, h, 16), cx, cy, rot);
+  const inner = rotPts(rrect(cx - w / 2 + 12, cy - h / 2 + 12, w - 24, h - 24, 10), cx, cy, rot);
+  dropShadow(outer, 8, 9, t0 + 0.25);
+  FILL(outer, t0); MRK([outer], { col: GRY, w: 16, ang: rot + 0.4 }, t0 + 0.1, 0.2);
+  INK_(outer, { closed: true, w: 3.6, amp: 1.0 }, t0, 0.22);
+  INK_(inner, { closed: true, w: 2.2, amp: 0.6, passes: 1 }, t0 + 0.18, 0.12);
+  return TXT(text, cx, cy + size * 0.36, size, { f: 'ZK', align: 'center', jit: 0.5, rot }, t0 + 0.28, 0.6);
+}
+
+// ================= THE PAGE =================
+let OPEN = null;   // the opening loop, for the camera ride
+const CUE = { music: 4.2, s1: 8.4, s2: 16.5, s3: 25.45, s4: 36.6, s4r: 47.6, s5: 56.5, s6: 72.45, take: 84.6, dive: 88.95, micro: 90.2, done: 92.4 };
+
+function buildPage() {
+  SEED = 42;
+
+  // ============ HEADER ============
+  // banner: the question
+  slowT(3.9, () => ribbon(600, 150, 860, 104, '模型能自己改对吗？', 58, 4.3, { fill: YEL, arc: 8, d: 0.34, tf: 'ZK', td: 1.15 }));
+  const tTitle = TXT('Self-Refine 与 CRITIC', 130, 296, 64, { f: 'ZK', jit: 0.6 }, 5.25, 1.15);
+  MST(bez([170, 318], [380, 310], [640, 314], [890, 306], 28), { w: 30, col: YEL, amp: 2.0 }, 6.35, 0.36);
+
+  // ============ BLOCK 1 · Self-Refine loop ============
+  // the loop outline (also the opening stroke)
+  const LC = { x: 520, y: 658, rx: 310, ry: 175 };
+  const a0 = -0.68 * Math.PI;
+  const loopPts = ell(LC.x, LC.y, LC.rx, LC.ry, a0, a0 + 1.96 * Math.PI, 150);
+  const loopRes = resample(loopPts, 3);
+  OPEN = { P: loopRes, t0: 0.12, d: 1.2 };
+  INK_(loopPts, { w: 3.4, amp: 1.8 }, 0.12, 1.2);
+  {
+    const a = loopRes[loopRes.length - 1], b = loopRes[loopRes.length - 8];
+    arrowHead(a[0], a[1], Math.atan2(a[1] - b[1], a[0] - b[0]), 20, { w: 3.4 }, 1.28, 0.1);
+  }
+  TXT('自己改？', 520, 688, 56, { f: 'ZK', align: 'center', jit: 0.7 }, 1.42, 0.9);
+
+  ribbon(300, 408, 350, 64, '1  Self-Refine', 34, 8.9, { fill: YEL, d: 0.26, td: 0.42 });
+  // three role cards sitting on the loop
+  const role = (cx, cy, label, t0) => {
+    const w = 170, h = 64;
+    const p = rrect(cx - w / 2, cy - h / 2, w, h, 18);
+    dropShadow(p, 7, 8, t0 + 0.22, 0.08);
+    FILL(p, t0); INK_(p, { closed: true, w: 3.0, amp: 1.2 }, t0, 0.2);
+    return TXT(label, cx, cy + 34 * 0.36, 34, { f: 'ZK', align: 'center', jit: 0.6 }, t0 + 0.16, 0.38);
+  };
+  role(520, 490, '生成', 9.25);
+  role(717, 793, '反馈', 9.72);
+  role(323, 793, '精修', 10.12);
+  // history bar
+  {
+    const t0 = 10.9;
+    const p = rrect(210, 884, 620, 60, 18);
+    FILL(p, t0); MRK([p], { col: GRY, w: 16, ang: -0.5 }, t0 + 0.12, 0.2);
+    INK_(p, { closed: true, w: 3.0, amp: 1.3 }, t0, 0.24);
+    TXT('历史：全部输出 + 批判', 520, 924, 32, { f: 'ZK', align: 'center', jit: 0.6 }, t0 + 0.35, 0.85);
+  }
+  // benchmark note
+  {
+    const t0 = 12.1;
+    TXT('7 任务 · +20 · 不训练 · 不用工具', 520, 994, 30, { f: 'ZK', align: 'center', jit: 0.6 }, t0, 1.35);
+    const T = PAGE_TEXTS[PAGE_TEXTS.length - 1].T;
+    const sp = charSpan(T, '+');
+    const sp0 = charSpan(T, '0');
+    if (sp && sp0) swash(sp[0] - 6, 1000, sp0[1] + 6, t0 + 1.3, { w: 22, amp: 0.9, d: 0.22 });
+  }
+
+  // ============ BLOCK 2 · self-critique's blind spot ============
+  ribbon(1500, 370, 400, 64, '2  自评的软肋', 34, 17.0, { fill: YEL, d: 0.28, td: 0.62, tf: 'ZK' });
+  {
+    // mirror card
+    const t0 = 17.6;
+    card(1395, 575, 320, 250, t0, { fill: GRY, fillCol: GRY, ang: -0.55, d: 0.38 });
+    mirrorIcon(1395, 500, 17.95);
+    TXT('自评', 1395, 632, 52, { f: 'ZK', align: 'center', jit: 0.6 }, 18.45, 0.55);
+    TXT('同一套判断', 1395, 678, 27, { f: 'ZK', align: 'center', col: INK2, jit: 0.5 }, 18.95, 0.55);
+    // the yellow wrong bullet
+    const tb = 19.65;
+    const b = rrect(1600, 462, 380, 96, 20);
+    dropShadow(b, 8, 9, tb + 0.25);
+    FILL(b, tb); MRK([b], { col: YEL, w: 22, ang: -0.4 }, tb + 0.1, 0.35);
+    INK_(b, { closed: true, w: 3.0, amp: 1.2 }, tb, 0.22);
+    TXT('巴黎 = 德国首都', 1790, 522, 36, { f: 'ZK', align: 'center', jit: 0.6 }, tb + 0.3, 0.8);
+    TXT('幻觉看着很有说服力', 1790, 612, 28, { f: 'ZK', align: 'center', col: INK2, jit: 0.5 }, 20.55, 0.85);
+    // verdict: 没问题 ≠ 真没问题
+    const ty = 752;
+    TXT('没问题', 1400, ty, 46, { f: 'ZK', jit: 0.6 }, 21.9, 0.62);
+    INK_(line(1562, ty - 36, 1618, ty - 36), { w: 4.2, amp: 0.6 }, 22.62, 0.1);
+    INK_(line(1562, ty - 10, 1618, ty - 10), { w: 4.2, amp: 0.6 }, 22.72, 0.1);
+    INK_(line(1604, ty - 46, 1578, ty - 2), { w: 4.2, amp: 0.6 }, 22.82, 0.1);
+    TXT('真没问题', 1642, ty, 46, { f: 'ZK', jit: 0.6 }, 22.95, 0.72);
+    MST(ell(1590, ty - 24, 46, 44, -0.9, -0.9 + TAU * 1.03, 60), { w: 6, col: YELD, amp: 1.6 }, 23.85, 0.42);
+  }
+
+  // ============ BLOCK 3 · CRITIC ============
+  ribbon(2440, 370, 320, 64, '3  CRITIC', 34, 25.8, { fill: YEL, d: 0.26, td: 0.4 });
+  {
+    // 自评 struck through -> 外部验证器
+    const t0 = 26.4;
+    const b1 = rrect(2250, 440, 140, 62, 16);
+    FILL(b1, t0); INK_(b1, { closed: true, w: 2.8, amp: 1.0 }, t0, 0.18);
+    TXT('自评', 2320, 485, 30, { f: 'ZK', align: 'center', jit: 0.5 }, t0 + 0.2, 0.36);
+    INK_(line(2254, 471, 2386, 469), { w: 4.6, amp: 0.8 }, 27.55, 0.14);
+    inkArrow(bez([2395, 470], [2417, 464], [2443, 476], [2465, 470], 18), { w: 3, amp: 0.5, head: 13 }, 27.55, 0.26);
+    const tv = 28.0;
+    const b2 = rrect(2480, 432, 350, 76, 20);
+    dropShadow(b2, 8, 9, tv + 0.25);
+    FILL(b2, tv); MRK([b2], { col: YEL, w: 22, ang: -0.45 }, tv + 0.1, 0.3);
+    INK_(b2, { closed: true, w: 3.2, amp: 1.3 }, tv, 0.22);
+    TXT('外部验证器', 2655, 484, 38, { f: 'ZK', align: 'center', jit: 0.6 }, tv + 0.25, 0.75);
+    // four tool cards with small icons
+    const tool = (cx, cy, w, label, icon, t0) => {
+      const p = rrect(cx - w / 2, cy - 33, w, 66, 18);
+      dropShadow(p, 7, 8, t0 + 0.18, 0.07);
+      FILL(p, t0); INK_(p, { closed: true, w: 2.8, amp: 1.1 }, t0, 0.18);
+      const ix = cx - w / 2 + 42;
+      if (icon === 'search') {
+        INK_(ell(ix - 3, cy - 4, 12, 12, 0, TAU, 24), { closed: true, w: 2.8, amp: 0.4, passes: 1 }, t0 + 0.1, 0.1);
+        INK_(line(ix + 5, cy + 5, ix + 16, cy + 17), { w: 3.2, amp: 0.4, passes: 1 }, t0 + 0.18, 0.06);
+      } else if (icon === 'code') {
+        INK_([[ix - 10, cy - 9], [ix - 20, cy], [ix - 10, cy + 9]], { w: 2.8, amp: 0.3, passes: 1 }, t0 + 0.1, 0.06);
+        INK_([[ix + 10, cy - 9], [ix + 20, cy], [ix + 10, cy + 9]], { w: 2.8, amp: 0.3, passes: 1 }, t0 + 0.16, 0.06);
+        INK_(line(ix + 3, cy - 11, ix - 3, cy + 11), { w: 2.6, amp: 0.3, passes: 1 }, t0 + 0.2, 0.06);
+      } else if (icon === 'calc') {
+        INK_(rrect(ix - 12, cy - 14, 24, 30, 4), { closed: true, w: 2.6, amp: 0.3, passes: 1 }, t0 + 0.1, 0.08);
+        [[-5, -5], [5, -5], [-5, 5], [5, 5]].forEach(([dx, dy], i) => INK_(ell(ix + dx, cy + dy - 1, 2, 2, 0, TAU, 8), { closed: true, w: 2.4, amp: 0.1, passes: 1 }, t0 + 0.18 + i * 0.03, 0.02));
+      } else {
+        INK_(rrect(ix - 12, cy - 12, 24, 24, 4), { closed: true, w: 2.6, amp: 0.3, passes: 1 }, t0 + 0.1, 0.08);
+        checkMark(ix, cy - 1, 9, t0 + 0.18);
+      }
+      return TXT(label, ix + 26, cy + 30 * 0.36, 30, { f: 'ZK', jit: 0.5 }, t0 + 0.15, 0.42);
+    };
+    tool(2470, 585, 250, '搜索', 'search', 28.55);
+    tool(2780, 585, 290, '代码解释器', 'code', 29.1);
+    tool(2470, 668, 250, '计算器', 'calc', 29.8);
+    tool(2780, 668, 290, '单元测试', 'tests', 30.4);
+    // anchor
+    inkArrow(bez([2655, 514], [2650, 590], [2637, 690], [2640, 752], 24), { w: 3.2, amp: 0.7, head: 16, dash: [12, 9] }, 32.1, 0.55);
+    TXT('锚定在工具结果上', 2610, 812, 36, { f: 'ZK', align: 'center', jit: 0.6 }, 32.35, 1.0);
+    swash(2315, 830, 2905, 33.4, { w: 38, amp: 1.4, d: 0.28 });
+    anchorIcon(2890, 800, 1.05, 33.55);
+  }
+
+  // ============ BLOCK 4 · the run (diptych) ============
+  ribbon(250, 1080, 240, 64, '4  实跑', 34, 37.1, { fill: YEL, d: 0.26, td: 0.5, tf: 'ZK' });
+  TXT('3 条事实 · 每条 60 字符以内', 860, 1092, 28, { f: 'ZK', col: INK2, align: 'center', jit: 0.5 }, 37.35, 0.95);
+  // --- left card: Self-Refine stuck ---
+  card(440, 1400, 680, 520, 37.7, { d: 0.36 });
+  TXT('Self-Refine', 130, 1208, 44, { f: 'KB', jit: 0.5 }, 38.1, 0.75);
+  {
+    const tb = 39.75;
+    const b = rrect(180, 1240, 520, 70, 18);
+    dropShadow(b, 8, 9, tb + 0.25);
+    FILL(b, tb); MRK([b], { col: YEL, w: 20, ang: -0.4 }, tb + 0.1, 0.32);
+    INK_(b, { closed: true, w: 2.8, amp: 1.1 }, tb, 0.2);
+    TXT('巴黎 = 德国首都', 440, 1290, 34, { f: 'ZK', align: 'center', jit: 0.5 }, tb + 0.3, 0.72);
+    TXT('「第一条读起来不对」', 440, 1368, 26, { f: 'ZK', align: 'center', col: INK2, jit: 0.4 }, 42.7, 0.8);
+    // four rounds around the same wrong bullet
+    const by = 1455;
+    [1, 2, 3, 4].forEach((n, i) => badge(250 + i * 126, by, 25, n, 43.35 + i * 0.3));
+    // loop back from 4 to 1
+    const lp = bez([628, 1494], [566, 1548], [318, 1548], [256, 1496], 30);
+    const e = INK_(lp, { w: 2.8, amp: 0.5 }, 45.1, 0.42);
+    arrowHead(lp[lp.length - 1][0], lp[lp.length - 1][1], Math.atan2(lp[lp.length - 1][1] - lp[lp.length - 8][1], lp[lp.length - 1][0] - lp[lp.length - 8][0]), 17, { w: 2.8 }, e, 0.08);
+    TXT('4 轮 · 未收敛', 440, 1620, 44, { f: 'ZK', align: 'center', jit: 0.6 }, 44.45, 0.85);
+  }
+  // --- right card: CRITIC converges ---
+  card(1185, 1400, 690, 520, 48.0, { d: 0.36 });
+  TXT('CRITIC', 870, 1208, 44, { f: 'KB', jit: 0.5 }, 48.15, 0.6);
+  {
+    badge(900, 1285, 24, 1, 48.65);
+    TXT('抓到：德国首都', 945, 1297, 30, { f: 'ZK', jit: 0.5 }, 48.8, 0.62);
+    crossMark(1236, 1283, 18, 49.4);
+    badge(900, 1372, 24, 2, 49.65);
+    TXT('抓到：珠峰在欧洲', 945, 1384, 30, { f: 'ZK', jit: 0.5 }, 49.8, 0.68);
+    crossMark(1236, 1370, 18, 50.42);
+    badge(900, 1468, 24, 3, 51.45);
+    checkMark(952, 1468, 20, 51.85);
+    TXT('通过', 1000, 1480, 34, { f: 'ZK', jit: 0.5 }, 51.98, 0.42);
+    TXT('巴黎 · 亚洲 · 100°C', 1128, 1482, 31, { f: 'ZK', jit: 0.5 }, 52.45, 0.95);
+    // the tiny tag: the verifier's own words are written inside it at the final dive
+    const tag = rrect(1380, 1552, 122, 38, 8);
+    INK_(tag, { closed: true, w: 1.7, amp: 0.7, passes: 1 }, 53.3, 0.2);
+  }
+
+  // ============ BLOCK 5 · stopping conditions & rubber stamp ============
+  ribbon(1830, 1080, 340, 64, '5  怎么停？', 34, 56.9, { fill: YEL, d: 0.26, td: 0.6, tf: 'ZK' });
+  {
+    // exit 1
+    const t1 = 57.95;
+    const p1 = rrect(1710, 1160, 240, 74, 18);
+    dropShadow(p1, 7, 8, t1 + 0.22, 0.08);
+    FILL(p1, t1); INK_(p1, { closed: true, w: 2.8, amp: 1.0 }, t1, 0.2);
+    checkMark(1746, 1197, 16, t1 + 0.1);
+    TXT('验证器通过', 1852, 1208, 30, { f: 'ZK', align: 'center', jit: 0.5 }, t1 + 0.2, 0.55);
+    // exit 2
+    const t2 = 59.15;
+    const p2 = rrect(1980, 1160, 260, 74, 18);
+    dropShadow(p2, 7, 8, t2 + 0.22, 0.08);
+    FILL(p2, t2); INK_(p2, { closed: true, w: 2.8, amp: 1.0 }, t2, 0.2);
+    TXT('模型说没问题', 2110, 1208, 28, { f: 'ZK', align: 'center', jit: 0.5 }, t2 + 0.2, 0.58);
+    // cap
+    TXT('+ 迭代上限', 1985, 1308, 32, { f: 'ZK', align: 'center', jit: 0.5 }, 60.45, 0.62);
+    swash(1845, 1324, 2125, 61.2, { w: 30, amp: 1.2, d: 0.24 });
+    // rubber stamp
+    TXT('橡皮图章', 1985, 1390, 30, { f: 'ZK', align: 'center', col: INK2, jit: 0.5 }, 62.75, 0.6);
+    stamp(1985, 1470, 300, 100, '我看挺好', 44, 63.35, -0.09);
+    // fixes
+    TXT('解法：换结构不同的提示词', 1985, 1592, 27, { f: 'ZK', align: 'center', jit: 0.5 }, 67.6, 0.85);
+    TXT('或换个小模型来批判', 1985, 1636, 27, { f: 'ZK', align: 'center', jit: 0.5 }, 68.62, 0.72);
+  }
+
+  // ============ BLOCK 6 · 2026 + takeaway ============
+  ribbon(2720, 1080, 240, 64, '6  2026', 34, 72.9, { fill: YEL, d: 0.26, td: 0.42 });
+  {
+    TXT('evaluator-optimizer', 2870, 1198, 40, { f: 'KB', align: 'center', jit: 0.5 }, 73.4, 1.0);
+    TXT('评估器-优化器', 2870, 1240, 26, { f: 'ZK', align: 'center', col: INK2, jit: 0.4 }, 74.45, 0.62);
+    TXT('输出护栏', 2870, 1308, 36, { f: 'ZK', align: 'center', jit: 0.5 }, 75.25, 0.6);
+    TXT('预算 1-3 轮', 2870, 1372, 32, { f: 'ZK', align: 'center', jit: 0.5 }, 77.6, 0.58);
+    TXT('超出交人工审查', 2870, 1414, 26, { f: 'ZK', align: 'center', col: INK2, jit: 0.4 }, 78.85, 0.72);
+    TXT('下一课：ToT 与 LATS', 2870, 1460, 25, { f: 'ZK', align: 'center', col: INK2, jit: 0.4 }, 81.45, 0.7);
+    // takeaway box
+    const tt = 84.6;
+    const p = rrect(2610, 1486, 520, 168, 24);
+    dropShadow(p, 9, 10, tt + 0.3);
+    FILL(p, tt); MRK([p], { col: YEL, w: 26, ang: -0.35 }, tt + 0.15, 0.45);
+    INK_(p, { closed: true, w: 3.4, amp: 1.4 }, tt, 0.3);
+    TXT('自评会自欺', 2870, 1556, 44, { f: 'ZK', align: 'center', jit: 0.6 }, 84.85, 0.65);
+    TXT('锚定的验证才靠得住', 2870, 1614, 36, { f: 'ZK', align: 'center', jit: 0.6 }, 85.25, 1.15);
+  }
+
+  // the micro note inside the tag — written during the final dive
+  MST(bez([1408, 1581], [1432, 1577], [1456, 1582], [1476, 1578], 16), { w: 5.6, col: YEL, amp: 0.5 }, CUE.micro - 0.18, 0.3);
+  TXT('verifier: ok', 1441, 1578.5, 7, { f: 'KB', align: 'center', jit: 0.2 }, CUE.micro, 1.45);
+
+}
+
+// tiny helper for opening timing: the header ribbon is drawn slightly before its label is written
+function slowT(_, fn) { return fn(); }
+
+// ---------- camera: one world → screen function ----------
+// keys [t, x, y, zoom, ease]; a 'whip' ease is a quintic; the opening rides the pen round the loop.
+const CAM = [
+  [0.0, 520, 678, 2.0], [1.45, 520, 678, 2.0], [1.9, 520, 684, 1.9], [3.55, 520, 684, 1.9],
+  [4.15, 600, 195, 1.5, 'whip'], [4.5, 600, 195, 1.5], [8.35, 600, 195, 1.5],
+  [8.95, 490, 718, 1.45, 'whip'], [9.35, 490, 718, 1.45], [16.5, 490, 718, 1.45],
+  [17.2, 1560, 600, 1.58, 'whip'], [17.55, 1560, 600, 1.58], [25.4, 1560, 600, 1.58],
+  [26.1, 2630, 610, 1.55, 'whip'], [26.45, 2630, 610, 1.55], [36.55, 2630, 610, 1.55],
+  [37.25, 440, 1392, 1.42, 'whip'], [37.6, 440, 1392, 1.42], [47.55, 440, 1392, 1.42],
+  [48.25, 1185, 1392, 1.42, 'whip'], [48.6, 1185, 1392, 1.42], [56.45, 1185, 1392, 1.42],
+  [57.15, 1955, 1392, 1.42, 'whip'], [57.5, 1955, 1392, 1.42], [72.4, 1955, 1392, 1.42],
+  [73.1, 2925, 1392, 1.42, 'whip'], [73.5, 2925, 1392, 1.42], [88.95, 2925, 1392, 1.42],
+  [90.5, 1441, 1571, 13.2], [94.0, 1441, 1571, 13.8]
+];
+const toScreen = (c, x, y) => [(x - c.x) * c.z + W / 2, (y - c.y) * c.z + H / 2];
+const wh = u => u < 0.5 ? 16 * u ** 5 : 1 - Math.pow(-2 * u + 2, 5) / 2;
+function keyCam(t) {
+  const K = CAM;
+  let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1];
+  if (b[0] <= a[0]) return { x: b[1], y: b[2], z: b[3] };
+  let u = clamp((t - a[0]) / (b[0] - a[0]));
+  u = b[4] === 'whip' ? wh(u) : eio(u);
+  const z = Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u));
+  const wa = 1 / a[3], wb = 1 / b[3], k = Math.abs(wa - wb) < 1e-6 ? u : (1 / z - wa) / (wb - wa);
+  const kk = Math.abs(Math.log(a[3] / b[3])) > 0.5 ? k : u;
+  return { x: lerp(a[1], b[1], kk), y: lerp(a[2], b[2], kk), z };
+}
+function openTip(p) {
+  const P = OPEN.P, i = clamp(p) * (P.length - 1), j = Math.floor(i), f = i - j, q = P[Math.min(P.length - 1, j + 1)];
+  return [lerp(P[j][0], q[0], f), lerp(P[j][1], q[1], f)];
+}
+function cam(t) {
+  const base = keyCam(t);
+  if (!OPEN) return base;
+  const IN = 0.3, OUT = 0.5, t0 = OPEN.t0 - IN, t1 = OPEN.t0 + OPEN.d, Z = 2.05;
+  if (t < t0 || t > t1 + OUT) return base;
+  const tc = Math.min(t, t1);
+  const p = (tc - OPEN.t0) / OPEN.d, a = openTip(p - 0.035), b = openTip(p - 0.07);
+  const tip = { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: Z };
+  const w = t <= t1 ? eio(clamp((t - t0) / IN)) : 1 - eio((t - t1) / OUT);
+  return { x: lerp(base.x, tip.x, w), y: lerp(base.y, tip.y, w), z: Math.exp(lerp(Math.log(base.z), Math.log(tip.z), w)) };
+}
+
+// ---------- paper ----------
+let GRAIN = null; const GX0 = -400, GY0 = -300, GS = 1.6;
+function makeGrain() {
+  GRAIN = document.createElement('canvas'); GRAIN.width = Math.round(3600 * GS); GRAIN.height = Math.round(2200 * GS);
+  const g = GRAIN.getContext('2d'); SEED = 9;
+  for (let i = 0; i < 90000; i++) { g.fillStyle = `rgba(90,80,60,${rr(0.015, 0.05)})`; g.fillRect(rr(0, GRAIN.width), rr(0, GRAIN.height), rr(0.8, 2.6), rr(0.8, 2.6)); }
+}
+function paper(c) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(c.z, 0, 0, c.z, W / 2 - c.x * c.z, H / 2 - c.y * c.z);
+  ctx.drawImage(GRAIN, GX0, GY0, GRAIN.width / GS, GRAIN.height / GS);
+  const x0 = c.x - W / 2 / c.z, x1 = c.x + W / 2 / c.z, y0 = c.y - H / 2 / c.z, y1 = c.y + H / 2 / c.z;
+  ctx.fillStyle = DOT; const st = 26;
+  for (let y = Math.floor((y0 - 13) / st) * st + 13; y < y1 + st; y += st) for (let x = Math.floor((x0 - 13) / st) * st + 13; x < x1 + st; x += st) { ctx.beginPath(); ctx.arc(x, y, 1.3, 0, TAU); ctx.fill(); }
+}
+
+// ---------- subtitles: a paper slip taped to the bottom of the frame (screen space) ----------
+let TL = null;
+const QS = new URLSearchParams(location.search), NOSUB = !!QS.get('nosub');
+function subtitles(t) {
+  if (NOSUB || !TL) return;
+  const L = TL.lines.find(l => t >= l.c0 && t < l.c1); if (!L) return;
+  const a = clamp(Math.min((t - L.c0) / 0.2, (L.c1 - t) / 0.2)), rise = (1 - eo(clamp((t - L.c0) / 0.3))) * 6;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a;
+  ctx.font = '42px ZK'; const wz = ctx.measureText(L.zh).width;
+  const cw = wz + 88, ch = 84, x0 = W / 2 - cw / 2, y0 = H - 24 - ch + rise;
+  ctx.fillStyle = 'rgba(80,80,92,0.10)'; ctx.fill(pathOf(rrect(x0 + 4, y0 + 5, cw, ch, 10)));
+  ctx.fillStyle = PAPER; ctx.globalAlpha = a * 0.95; ctx.fill(pathOf(rrect(x0, y0, cw, ch, 10)));
+  ctx.globalAlpha = a; ctx.save(); ctx.translate(x0 + 30, y0 + 2); ctx.rotate(-0.16); ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = rgba(PL.shd, 0.22); ctx.fillRect(-34, -11, 68, 22); ctx.restore();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = INK; ctx.font = '42px ZK'; ctx.fillText(L.zh, W / 2, y0 + 55);
+  ctx.restore();
+}
+// window.TEXTS: the texts written on the page (the subtitle slip is checked through the .srt), each with its screen box
+window.TEXTS = t => {
+  t += FROM; const c = cam(t), out = [];
+  PAGE_TEXTS.forEach(({ T, t0, pass }, i) => {
+    if (t < t0) return;
+    const x0 = T.x + T.chars[0].ox, x1 = x0 + T.tot, y0 = T.y - T.size * 0.85, y1 = T.y + T.size * 0.3;
+    const [a0, b0] = toScreen(c, x0, y0), [a1, b1] = toScreen(c, x1, y1);
+    const o = { id: 'p' + i, text: T.s, x0: a0, y0: b0, x1: a1, y1: b1 };
+    if (pass) o.pass = true;
+    out.push(o);
+  });
+  return out;
+};
+
+// ---------- render ----------
+const FROM = +(QS.get('from') || 0), TO = +(QS.get('to') || 94.0);
+window.DUR = TO - FROM;
+window.render = function (t) { renderFilm(t + FROM); };
+function renderFilm(t) {
+  const f = Math.round(t * FPS); BOIL = Math.floor(f / 2) % 3;
+  const c = cam(t);
+  paper(c);
+  for (const e of EL) {
+    if (t < e.t0) continue;
+    SEED = e.seed;
+    e.draw(clamp((t - e.t0) / e.d));
+  }
+  subtitles(t);
+}
+window.CAMAT = cam;
+
+async function boot() {
+  document.documentElement.style.background = document.body.style.background = PAPER;
+  GLY = await (await fetch('glyphs.json')).json();
+  TL = await (await fetch('timeline.json')).json();
+  await Promise.all(['KB', 'PH', 'ZK'].map(f => document.fonts.load(`40px ${f}`, f === 'ZK' ? '自评' : 'Ag')));
+  makeGrain();
+  buildPage();
+  window.EV = EL.filter(e => e.kind !== 'fill').map(e => { const c = cam(e.t0 + e.d / 2), x = toScreen(c, e.wx, 0)[0]; return { t: +e.t0.toFixed(4), type: e.kind, d: +e.d.toFixed(4), pan: +clamp((x / W) * 2 - 1, -1, 1).toFixed(3) }; });
+  for (const [k, v] of Object.entries(CUE)) window.EV.push({ t: v, type: 'cue', name: k });
+  window.CUE = CUE;
+  window.render(0);
+  window.READY = true;
+}
+boot();
+</script>
+</body></html>

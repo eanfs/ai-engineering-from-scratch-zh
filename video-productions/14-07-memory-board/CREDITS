@@ -1,0 +1,23 @@
+14-07 记忆的换页 · CREDITS
+
+画面
+  全部由 code 绘制：黑板、木框、粉笔槽、钟、墙面、粉笔字与擦除，没有照片、扫描或生成图片。
+  汉字笔画数据（js/hanzi.js）：本片手写的中线数据，按 GF 0023-2020 笔顺；比例对照 LXGW WenKai 目测核对，未描摹轮廓。
+
+字体（SIL Open Font License 1.1，自托管）
+  EMS Delight（板面英文单线字）：源自 Delius（Natalia Raices），SVG 转换 Sheldon B. Michaels / Windell H. Oskay，gitlab.com/oskay/svg-fonts。
+  LXGW WenKai v1.530（字幕）：© LXGW，github.com/lxgw/LxgwWenKai。
+
+旁白
+  MiniMax 语音合成（TTS），voice male-qn-qingse，speed 0.95；经本机 MiniMax connector 生成。
+  语音校验：faster-whisper（MIT）。
+
+声音
+  配乐与拟音全部为本片合成（mix.js/py：滤波噪声的粉笔摩擦、Karplus 风格的拨弦、马林巴与低音提琴拨奏），无采样库、无第三方音乐。
+  混音：Lemo-Opuscar core/audio/sfx.py 的程序化工具与自写混音。
+
+内容依据
+  ai-engineering-from-scratch-zh · phases/14-agent-engineering/07-memory-virtual-context-memgpt/docs/zh.md
+  Packer et al., MemGPT (arXiv:2310.08560)。
+
+本片为用户作品：不带 LemoLab 署名，无水印。

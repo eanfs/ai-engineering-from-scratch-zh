@@ -1,0 +1,39 @@
+1
+00:00:00,920 --> 00:00:05,850
+黑板只有这么大，可要写的东西，越来越多。
+The board is only this big, and there is more and more to write.
+
+2
+00:00:06,120 --> 00:00:11,950
+换一块更大的？板会更大，可你要看的地方，也更多。
+A bigger board? It gets bigger - and so does everything you have to look at.
+
+3
+00:00:12,120 --> 00:00:19,350
+真正的问题，不是容量，是选择：什么留在板上，什么收起来。
+The real problem is not capacity. It is choice: what stays on the board, what gets put away.
+
+4
+00:00:19,520 --> 00:00:24,150
+擦掉最老的一段，收进旁边的记忆抽屉。
+Wipe the oldest lines and file them in the memory drawer beside you.
+
+5
+00:00:24,320 --> 00:00:29,750
+板面，是主上下文；抽屉，是外部记忆。
+The board is the main context; the drawer is external memory.
+
+6
+00:00:29,920 --> 00:00:36,950
+需要时，调用记忆工具取回来：一次中断，结果拼回下一轮。
+When you need it, call a memory tool: an interrupt, and the result is stitched into the next turn.
+
+7
+00:00:37,120 --> 00:00:42,750
+所以，记忆不是更大的窗口，是换入、换出。
+So memory is not a bigger window. It is paging in and out.
+
+8
+00:00:42,920 --> 00:00:46,750
+你的 agent，记得上一次对话吗？
+Does your agent remember the last conversation?
