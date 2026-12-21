@@ -1,0 +1,14 @@
+# 成片与渲染产物
+14-07-memory-board.mp4
+out/
+voice/out/
+
+# 原始 TTS 音频
+voice/*.mp3
+
+# 发布素材
+poster.jpg
+stills/
+
+# 字体素材
+fonts/

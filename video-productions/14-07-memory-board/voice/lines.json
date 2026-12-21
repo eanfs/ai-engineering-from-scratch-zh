@@ -1,0 +1,42 @@
+[
+ {
+  "id": "v01",
+  "text": "黑板只有这么大，可要写的东西，越来越多。",
+  "en": "The board is only this big, and there is more and more to write."
+ },
+ {
+  "id": "v02",
+  "text": "换一块更大的？板会更大，可你要看的地方，也更多。",
+  "en": "A bigger board? It gets bigger - and so does everything you have to look at."
+ },
+ {
+  "id": "v03",
+  "text": "真正的问题，不是容量，是选择：什么留在板上，什么收起来。",
+  "en": "The real problem is not capacity. It is choice: what stays on the board, what gets put away."
+ },
+ {
+  "id": "v04",
+  "text": "擦掉最老的一段，收进旁边的记忆抽屉。",
+  "en": "Wipe the oldest lines and file them in the memory drawer beside you."
+ },
+ {
+  "id": "v05",
+  "text": "板面，是主上下文；抽屉，是外部记忆。",
+  "en": "The board is the main context; the drawer is external memory."
+ },
+ {
+  "id": "v06",
+  "text": "需要时，调用记忆工具取回来：一次中断，结果拼回下一轮。",
+  "en": "When you need it, call a memory tool: an interrupt, and the result is stitched into the next turn."
+ },
+ {
+  "id": "v07",
+  "text": "所以，记忆不是更大的窗口，是换入、换出。",
+  "en": "So memory is not a bigger window. It is paging in and out."
+ },
+ {
+  "id": "v08",
+  "text": "你的 agent，记得上一次对话吗？",
+  "en": "Does your agent remember the last conversation?"
+ }
+]

@@ -1,0 +1,74 @@
+1
+00:00:01,120 --> 00:00:04,850
+上下文窗口，就是一块黑板。
+The context window is a blackboard.
+
+2
+00:00:04,920 --> 00:00:06,752
+写满了怎么办？
+What happens when it is full?
+
+3
+00:00:06,752 --> 00:00:08,504
+换一块更大的？
+A bigger board?
+
+4
+00:00:08,504 --> 00:00:11,550
+墙上全是板，还是不够。
+The whole wall is boards, and it is still not enough.
+
+5
+00:00:11,620 --> 00:00:15,096
+真正的办法，是擦掉最老的一段，
+The real fix: wipe the oldest lines
+
+6
+00:00:15,096 --> 00:00:17,750
+收进旁边的记忆抽屉。
+and file them in the memory drawer.
+
+7
+00:00:17,820 --> 00:00:19,338
+需要的时候，
+When you need it,
+
+8
+00:00:19,338 --> 00:00:23,350
+再把那张卡片取回来，写回板角。
+fetch the card and write it back in the corner.
+
+9
+00:00:23,420 --> 00:00:26,000
+板面，叫主上下文；
+The board is the main context;
+
+10
+00:00:26,000 --> 00:00:28,850
+抽屉，叫外部记忆。
+the drawer is external memory.
+
+11
+00:00:28,920 --> 00:00:32,550
+记忆工具一调用，就是一次中断：
+A memory-tool call is an interrupt:
+
+12
+00:00:32,550 --> 00:00:36,450
+运行时去取数，结果拼回下一轮。
+the runtime fetches, and the result is stitched into the next turn.
+
+13
+00:00:36,720 --> 00:00:40,062
+所以，记忆不是更大的窗口，
+So memory is not a bigger window.
+
+14
+00:00:40,062 --> 00:00:42,450
+是学会换入换出。
+It is learning to page in and out.
+
+15
+00:00:42,720 --> 00:00:46,550
+你的 agent，记得上一次对话吗？
+Does your agent remember the last conversation?

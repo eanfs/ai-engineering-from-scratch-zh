@@ -1,0 +1,14 @@
+# 成片与渲染产物
+14-07-chalkboard.mp4
+out/
+voice/out/
+
+# 原始 TTS 音频
+voice/raw/
+
+# 发布素材
+poster.jpg
+
+# 字体与音效素材
+fonts/
+foley/

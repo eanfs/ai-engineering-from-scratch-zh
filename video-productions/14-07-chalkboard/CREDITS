@@ -1,0 +1,28 @@
+14-07 记忆的换页 · CREDITS
+
+画面
+  Lemo-Opuscar 风格：Chalkboard（黑板粉笔）。教室、黑板、粉笔、湿痕全部由 code 绘制。
+  汉字笔画数据：js/hz.js 中本片新增的字（上 下 主 中 入 出 记 忆 大 对 话 会）为自行手写的中线数据，按 GF 0023-2020 笔顺；比例对照 LXGW WenKai 目测核对，未描摹字形轮廓。
+
+字体（SIL OFL 1.1，许可原文在 lib-ref 或字体包内）
+  EMS Delight 与 EMS Casual Hand：单线 SVG 字体，源自 Delius（Natalia Raices）与 Covered By Your Grace（Kimberly Geswein）；
+    SVG 转换：Sheldon B. Michaels、Windell H. Oskay，gitlab.com/oskay/svg-fonts。
+  LXGW WenKai v1.530（© LXGW，github.com/lxgw/LxgwWenKai）：字幕字体，经 tools/subset.py 子集化。
+
+旁白
+  MiniMax 语音合成（TTS），voice male-qn-qingse，speed 0.95；经本机 MiniMax connector 生成。
+  语音校验：faster-whisper（MIT）。
+
+声音
+  粉笔录音来自 Wikimedia Commons，经 tools/foley_lib.py 切成颗粒：
+  - “chalk-on-chalkboard” by fattirewhitey（freesound 264944，Commons）— CC0 1.0。
+  - “Chalkboard-writing.ogg” by Tomproberts（Commons）— CC0 1.0。
+  - “WWS Chalk.ogg” by Work With Sounds / La Fonderie，由 Work With Sounds 与 Wikimedia Sverige 提供（Commons）— CC BY 4.0（creativecommons.org/licenses/by/4.0）。已切分、滤波与叠加。
+  配乐：本片原创，用 numpy 合成拨弦、马林巴与低音提琴拨奏；无采样库。
+  混音：core/audio/sfx.py 的程序化音效与自写 mix.py。
+
+内容依据
+  ai-engineering-from-scratch-zh · phases/14-agent-engineering/07-memory-virtual-context-memgpt/docs/zh.md
+  Packer et al., MemGPT (arXiv:2310.08560)。
+
+本片为用户作品：不带 LemoLab 署名，无水印。

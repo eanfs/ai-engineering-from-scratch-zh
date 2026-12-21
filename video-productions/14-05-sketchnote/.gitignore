@@ -1,0 +1,13 @@
+# 成片与渲染产物
+14-05-sketchnote.mp4
+out/
+voice/out/
+
+# 发布素材
+poster.jpg
+xiaohongshu-cover.png
+xiaohongshu-cover.jpg
+stills/
+
+# 由 tools/fonts.sh 下载的字体
+fonts/
