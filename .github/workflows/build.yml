@@ -88,6 +88,8 @@ on:
       - "scripts/ci/**"
       - "scripts/project_test.py"
       - "scripts/test_ui_display.js"
+      - "scripts/test_layout_patterns.js"
+      - "site/fonts/**"
       - "scripts/test_attribute_safety.js"
       - "scripts/test_project_layout.js"
       - "scripts/audit_figure_localization.js"
@@ -131,7 +133,7 @@ jobs:
           key: aifs-evidence-all-${{ hashFiles('scripts/ci/fetch-evidence.sh') }}
       - name: 构建站点，同时取得冻结证据来源
         run: |
-          scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated cheatsheet-1206 interview figure &
+          scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated cheatsheet-1206 cheatsheet-938 interview figure &
           fetch=$!
           # 与 Vercel buildCommand 一致：先补全 git 历史，sitemap 的 lastmod 才有来源。
           node site/deepen-history.js
@@ -158,8 +160,11 @@ jobs:
           data.js 已生成 :: grep -q "const PHASES" site/data.js
           课程数一致性（防 README/ROADMAP 课数漂移） :: node site/build.js --check
           中文数学公式 :: node scripts/check_lesson_math.js --katex "$RUNNER_TEMP/aieng-katex.cjs"
+          Mermaid 图表语法 :: npm install --prefix "$RUNNER_TEMP/mermaid" --no-save --no-package-lock --ignore-scripts mermaid@11.17.2 && node scripts/check_mermaid.mjs "$RUNNER_TEMP/mermaid/node_modules"
+          代码字段名与枚举值没有被误译 :: npm install --prefix "$RUNNER_TEMP/esbuild" --no-save --no-package-lock esbuild@0.28.2 && NODE_PATH="$RUNNER_TEMP/esbuild/node_modules" node --test scripts/test_localized_identifiers.js
           速查表内容、覆盖与证据 :: node site/build-cheatsheets.js --check && node site/build-cheatsheets.js --check-quality
           中文课程结构与站内链接 :: python3 scripts/audit_lessons.py --strict
+          Agent 轨迹与发布门禁 Python 回归 :: for lesson in phases/14-agent-engineering/{02-,24-,26-,30-}*; do python3 -m unittest discover -s "$lesson/code/tests" -p 'test_*.py' || exit 1; done
           认证课程合约 :: python3 scripts/audit_certifications.py
           云认证题库和中文编辑约束 :: python3 scripts/check_certification_editorial.py && python3 scripts/debias_certification_questions.py --provider aws --check && python3 scripts/debias_certification_questions.py --provider google --check
           认证学习计划调度回归 :: python3 scripts/test_audit_certifications.py
@@ -224,7 +229,7 @@ jobs:
           key: aifs-evidence-all-${{ hashFiles('scripts/ci/fetch-evidence.sh') }}
       - name: 构建站点，同时取得冻结证据来源并准备 Rust 运行器
         run: |
-          scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated cheatsheet-1206 interview figure &
+          scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated cheatsheet-1206 cheatsheet-938 interview figure &
           fetch=$!
           (rustup toolchain install stable --profile minimal && rustup default stable) &
           rust=$!
@@ -321,7 +326,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [display, safety]
+        group: [display, layout, safety]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -340,6 +345,8 @@ jobs:
           # 有界显示回归自身用多个浏览器窗口并发，单独占一台 runner；其余三项共用另一台。
           case "$GROUP" in
             display) node scripts/test_ui_display.js ;;
+            # 四类布局错位模式与字体加载失败时的标题断词，单独占一台 runner。
+            layout) node scripts/test_layout_patterns.js ;;
             safety)
               node scripts/ci/parallel.mjs <<'TASKS'
           属性注入安全 :: node scripts/test_attribute_safety.js
@@ -578,6 +585,7 @@ jobs:
 
           # 类型检查是一次整体 tsc 调用，只在第 1 片做；运行按文件序号轮流分到各片。
           if [ "$SHARD" = 1 ]; then
+            "$bin/tsx" --test phases/14-agent-engineering/{02-,24-,26-,30-}*/code/tests/*.test.ts
             "$bin/tsc" --strict --noEmit --target es2022 --module nodenext --moduleResolution nodenext \
               --moduleDetection force --types node --typeRoots "$RUNNER_TEMP/ts/node_modules/@types" "${all_files[@]}" \
               > "$RUNNER_TEMP/tsc.log" 2>&1 &

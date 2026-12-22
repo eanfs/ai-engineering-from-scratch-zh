@@ -221,4 +221,4 @@
 
 ## 07 课程产物
 
-409 个技能与 101 个 prompt 位于 `phases/**/outputs/`。安装命令为 `python3 scripts/install_skills.py <target> --phase <n>` 或 `--tag <tag>`。
+409 个技能与 100 个 prompt 位于 `phases/**/outputs/`。安装命令为 `python3 scripts/install_skills.py <target> --phase <n>` 或 `--tag <tag>`。

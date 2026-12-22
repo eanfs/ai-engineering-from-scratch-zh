@@ -22,18 +22,20 @@
   color: var(--ink);
 }
 
-[data-theme="dark"] .iv-body {
-  --iv-l1: #3a4a8f;
-  --iv-l2: #5470d6;
-  --iv-l3: #7b95ff;
-  --iv-l4: #b9c7ff;
-  --iv-foundations: #8fb3e8;
-  --iv-models: #b3a8ee;
-  --iv-applications: #6cc4c2;
-  --iv-agents: #e2b663;
-  --iv-production: #f08aa0;
-  --iv-rounds: #8fcf98;
-  --iv-wrong: #f08aa0;
+@media screen {
+  [data-theme="dark"] .iv-body {
+    --iv-l1: #3a4a8f;
+    --iv-l2: #5470d6;
+    --iv-l3: #7b95ff;
+    --iv-l4: #b9c7ff;
+    --iv-foundations: #8fb3e8;
+    --iv-models: #b3a8ee;
+    --iv-applications: #6cc4c2;
+    --iv-agents: #e2b663;
+    --iv-production: #f08aa0;
+    --iv-rounds: #8fcf98;
+    --iv-wrong: #f08aa0;
+  }
 }
 
 .iv-body [data-group="foundations"] { --iv-group: var(--iv-foundations); }
@@ -103,7 +105,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 88px;
-  line-height: 0.9;
+  line-height: 1.05;
   margin: 0.08em 0 0.12em;
   letter-spacing: 0.01em;
 }
@@ -263,9 +265,11 @@
 .iv-level[data-level="1"] .iv-level-n { background: var(--iv-l1); color: #0a0d1a; }
 .iv-level[data-level="2"] .iv-level-n { background: var(--iv-l2); }
 .iv-level[data-level="4"] .iv-level-n { background: var(--iv-l4); }
-[data-theme="dark"] .iv-level[data-level="1"] .iv-level-n { color: #fff; }
-[data-theme="dark"] .iv-level[data-level="3"] .iv-level-n,
-[data-theme="dark"] .iv-level[data-level="4"] .iv-level-n { color: #0a0d1a; }
+@media screen {
+  [data-theme="dark"] .iv-level[data-level="1"] .iv-level-n { color: #fff; }
+  [data-theme="dark"] .iv-level[data-level="3"] .iv-level-n,
+  [data-theme="dark"] .iv-level[data-level="4"] .iv-level-n { color: #0a0d1a; }
+}
 .iv-kind, .iv-round, .iv-min, .iv-role { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
 .iv-kind { border: 1px solid var(--iv-ink); padding: 1px 6px; }
 .iv-round { color: var(--iv-soft); border: 1px dashed var(--iv-rule); padding: 1px 6px; }
@@ -291,7 +295,7 @@
 
 .iv-article { max-width: 780px; margin: 0 auto; min-width: 0; }
 .iv-q-head { border-left: 6px solid var(--iv-group, var(--iv-ink)); padding: 4px 0 18px 20px; margin-bottom: 28px; }
-.iv-q-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: 0.95; margin: 6px 0 12px; overflow-wrap: anywhere; }
+.iv-q-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: 1.1; margin: 6px 0 12px; overflow-wrap: anywhere; }
 .iv-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
 .iv-spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0 0; border: 1px solid var(--iv-ink); }
 .iv-spec div { padding: 10px 12px; min-width: 0; }

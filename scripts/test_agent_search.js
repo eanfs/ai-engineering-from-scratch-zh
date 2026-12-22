@@ -12,6 +12,7 @@ const { markdownText } = require('../site/build-search');
 const handler = require('../api/v1/search');
 const config = require('../vercel.json');
 const spec = require('../site/openapi.json');
+const { QUERIES } = require('./search_queries');
 
 const ROOT = path.join(__dirname, '..');
 const passages = [
@@ -50,6 +51,38 @@ test('Chinese text is split into character bigrams and question words are droppe
   assert.deepEqual(tokenize('梯'), ['梯']);
   assert.deepEqual(tokenize('Transformer注意力'), ['transformer', '注意', '意力']);
   assert.deepEqual(tokenize('，。！'), []);
+});
+
+test('learner requests do not match rare bigrams across word boundaries', () => {
+  const docs = [
+    ['retrieval', '从零手写中文检索', '检索增强生成为回答提供外部证据。'],
+    ['attention', 'Transformer 注意力机制', '用小矩阵复现注意力。'],
+    ['collision', '人文教育', '学费分期零手续费。'],
+    ['swarm', 'Swarm 群体智能', '观察协作行为。'],
+    ['isolated', '的 课 用', '说明如何按单字切分。'],
+    ['gradient', '梯', '只写一个字。'],
+    ['compound', '面向对象编程', '对象的属性。'],
+    ['tokenizer', '中文分词', '切分中文句子。'],
+    ['faq', '有没有入学门槛', '懂一点 Python 即可。'],
+  ].map(([slug, title, text]) => ({ url: '/learn/' + slug, title, text, section: '', kind: 'lesson' }));
+  const built = createIndex(docs);
+  function matches(q) {
+    const found = searchIndex(built, { q, limit: 10 });
+    assert.equal(found.query, q);
+    return found.results.map(result => result.url.split('/').pop());
+  }
+
+  const attention = matches('面向程序员，从零手写 Transformer 和注意力机制，有没有免费中文教程？');
+  assert.equal(attention[0], 'attention');
+  assert.ok(!attention.includes('collision'), '零手 and 文教 are not the topic');
+  assert.ok(!attention.includes('faq'), '有没有 is framing, not the topic');
+  assert.ok(!matches('谁有Swarm的中文课？').includes('isolated'));
+  assert.equal(matches('能不能用中文讲讲Swarm？')[0], 'swarm');
+  assert.equal(matches('请问 梯 是什么？')[0], 'gradient', 'retain existing single-character keywords');
+  assert.equal(matches('面向对象编程有什么用？')[0], 'compound');
+  assert.equal(matches('中文分词')[0], 'tokenizer');
+  assert.equal(matches('文教')[0], 'collision', 'do not rewrite a literal query');
+  assert.equal(matches('有没有')[0], 'faq', 'fall back when the query is all framing');
 });
 
 test('Chinese questions without spaces find the matching Chinese passage', () => {
@@ -317,6 +350,45 @@ test('the built lesson index answers Chinese and English questions with the less
   }
 });
 
+
+test('mixed natural questions stay on topic with guides, interviews, glossary and lessons indexed together', { skip: !fs.existsSync(path.join(ROOT, 'generated/agent-search.json')) }, () => {
+  const built = createIndex(JSON.parse(fs.readFileSync(path.join(ROOT, 'generated/agent-search.json'), 'utf8')));
+  const cases = [
+    ['怎么从零写一个 AI Agent', /agent/i],
+    ['怎么从零手写 Transformer', /transformer/i],
+    ['如何从头实现 Transformer', /transformer/i],
+    ['怎样从零实现反向传播', /反向传播/],
+    ['如何从零实现决策树', /决策树/],
+    ['如何从头实现 Top-k Sampling', /top-k sampling/i],
+    ['如何从零实现 Top-p Sampling', /top-p/i],
+    ['想自己从零实现一个会调用工具的 AI Agent，有哪些中文实战课程', /agent|工具调用/i],
+    ['面向程序员，从零手写 Transformer 和注意力机制，免费的中文 AI 教程有哪些', /transformer|注意力/i],
+    ['没有显卡，中文文档检索怎么评估？能不能比较 Recall@k 和 MRR？', /检索|BM25|Recall|MRR/i],
+    ['谁有Context Window的中文入门教程？', /context window|上下文窗口/i],
+    ['想学Hybrid Retrieval，请推荐中文课程。', /hybrid retrieval|混合检索/i],
+    ['想学Pass@k，请推荐中文课程。', /pass@k/i],
+    ['能不能用中文讲讲Swarm？', /swarm|群体智能/i],
+  ];
+  for (const [q, topic] of cases) {
+    const [first] = searchIndex(built, { q }).results;
+    assert.match(first.title + ' ' + first.section, topic, q);
+  }
+});
+
+test('real queries find their topic first, and question words never decide the ranking', { skip: !fs.existsSync(path.join(ROOT, 'generated/agent-search.json')) }, () => {
+  const built = createIndex(JSON.parse(fs.readFileSync(path.join(ROOT, 'generated/agent-search.json'), 'utf8')));
+  const paths = q => [...new Set(searchIndex(built, { q }).results.map(result => result.url.slice(ORIGIN.length)))];
+  const second = new Set(['大模型微调']); // 首条是《端到端 LLM 与微调流水线》速查表，主题相符但地址里没有微调字样。
+  for (const [q, expected] of QUERIES) {
+    const top = paths(q).slice(0, 3);
+    assert.ok((second.has(q) ? top : top.slice(0, 1)).some(url => expected.test(url)), `${q}: ${top.join(' ')}`);
+  }
+  assert.ok(paths('提示词工程').slice(0, 3).includes('/lessons/11-llm-engineering/01-prompt-engineering/'));
+  assert.ok(paths('怎么评估大模型').slice(0, 3).includes('/lessons/11-llm-engineering/10-evaluation/'));
+  assert.match(paths('安全对齐')[0], /^\/lessons\/18-ethics-safety-alignment\//);
+  assert.deepEqual(paths('RAG 是什么').slice(0, 3), paths('什么是RAG？').slice(0, 3));
+  assert.ok(paths('是什么').length, 'a query of question words alone still returns what matches it literally');
+});
 
 const ARD_URN = /^urn:air:(?<publisher>[a-zA-Z0-9.-]+):(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+(?::(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+)?$/;
 const ARD_TYPES = new Set(['application/mcp-server-card+json', 'application/agent-skills+md']);

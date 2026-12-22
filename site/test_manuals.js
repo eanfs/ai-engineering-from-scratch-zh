@@ -207,6 +207,26 @@ test('chapter links target the full manual part or reference with exactly one fr
   assert.doesNotMatch(html, /href="[^"]*#[^"]*#/);
 });
 
+test('section titles with inline code show no literal backtick in headings, part lists or navigation', () => {
+  const title = '# Run `kit/<name>` & check';
+  const manual = manuals.loadManual(fixture({
+    'manual.json': manifest({ status: 'ready' }),
+    'README.md': '# Demo manual\n',
+    'sections/1-1-intro.md': SECTION.replace('# What demo is for', title),
+  }).dir);
+  const out = tempDir('manual-code-titles-');
+  manuals.writeWeb([manual], out, { only: manual.id });
+  const slug = 'manual/manual-demo-101/intro.html';
+  for (const file of ['manual-demo-101.html', 'manual-demo-101-print.html', slug]) {
+    const html = fs.readFileSync(path.join(out, file), 'utf8');
+    assert.doesNotMatch(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ''), /`kit/, file);
+    assert.ok(html.includes('Run <code>kit/<wbr>&lt;name&gt;</code> &amp; check'), file);
+  }
+  const section = fs.readFileSync(path.join(out, slug), 'utf8');
+  assert.match(section, /<title>Run kit\/&lt;name&gt; &amp; check · /);
+  assert.doesNotMatch(section.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1], /`/);
+});
+
 test('chapter fragment links remain in the current document and assets load at the site root', () => {
   const manual = manuals.loadManual(fixture({ 'manual.json': manifest({ status: 'ready' }), 'README.md': '# Demo manual\n' }).dir);
   const out = tempDir('manual-fragment-links-');
@@ -610,7 +630,7 @@ test('Chinese web and offline print output use genuine URLs and mark historic ev
   assert.match(html, /href="manual-demo-101-print\.html">打印版/);
   assert.match(data, /"print": "manual-demo-101-print\.html"/);
   assert.doesNotMatch(data, /"pdf"/);
-  assert.doesNotMatch(print, /<script|fonts\.googleapis\.com/);
+  assert.doesNotMatch(print, /<script|fonts\.googleapis\.com|\/fonts\/fonts\.css/);
   assert.match(print, /name="robots" content="noindex"/);
   assert.match(html, /src="header\.js\?v=[a-z0-9]+"/);
   assert.match(index, /data-cmd-palette aria-label="搜索（⌘K）"/);
@@ -660,7 +680,17 @@ test('capture/lab measured paragraphs resolve figure, heading, Mac, and summary 
   const links = [...html.matchAll(/href="([^"]+)"[^>]*>原始运行<\/a>/g)].map(match => match[1]);
   assert.equal(links.length, 159, `expected 159 lab evidence links, got ${links.length}`);
   const figcaps = [...html.matchAll(/<figcaption class="m-fig-cap">([\s\S]*?)<\/figcaption>/g)].map(match => match[1]);
-  assert.equal(figcaps.length, 76);
+  assert.equal(figcaps.length, 79); // 78 正文图表，加 1 幅封面
+  for (const [section, figure] of [
+    ['workerpool-metrics', 'fig-8-6'],
+    ['actor-logs-and-traces', 'fig-8-7'],
+    ['a-chat-gateway', 'fig-9-5'],
+  ]) {
+    assert.ok(html.includes(`id="s-${section}"`), section);
+    assert.ok(html.includes(`class="m-fig" id="${figure}"`), figure);
+    const page = fs.readFileSync(path.join(out, 'manual', `manual-${manual.id}`, `${section}.html`), 'utf8');
+    assert.ok(page.includes(`class="m-fig" id="${figure}"`), section);
+  }
   for (const cap of figcaps) assert.doesNotMatch(cap, /来源[：:]|capture\/lab\//);
   const prefix = 'https://github.com/fancyboi999/ai-engineering-from-scratch-zh/';
   for (const link of links) assert.ok(link.startsWith(prefix), link);
@@ -671,3 +701,22 @@ test('capture/lab measured paragraphs resolve figure, heading, Mac, and summary 
   assert.ok(links.includes(`${prefix}tree/main/manuals/agent-substrate-101/capture/lab`));
 });
 
+test('手册段落的行内代码反引号成对，正文没有被截断', () => {
+  const nodeFs = require('node:fs');
+  const nodePath = require('node:path');
+  const root = nodePath.join(__dirname, '..', 'manuals');
+  const broken = [];
+  for (const manual of nodeFs.readdirSync(root)) {
+    const dir = nodePath.join(root, manual, 'sections');
+    if (!nodeFs.existsSync(dir)) continue;
+    for (const file of nodeFs.readdirSync(dir).filter(name => name.endsWith('.md'))) {
+      let fence = '';
+      nodeFs.readFileSync(nodePath.join(dir, file), 'utf8').split('\n').forEach((line, index) => {
+        const mark = /^\s*(`{3,}|~{3,})/.exec(line);
+        if (mark) { fence = fence ? (line.trim().startsWith(fence) ? '' : fence) : mark[1]; return; }
+        if (!fence && line.replace(/(`+)(?!`)(.*?[^`])\1(?!`)/g, '').includes('`')) broken.push(`${manual}/${file}:${index + 1}`);
+      });
+    }
+  }
+  assert.deepEqual(broken, []);
+});

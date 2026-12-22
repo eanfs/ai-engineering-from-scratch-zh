@@ -11,7 +11,7 @@ const builder = require('../site/build-manuals.js');
 // 手册计数按本次审阅的固定 upstream/main manifest 与图表源检验。
 const EXPECTED = {
   'a2a-101': { sections: 28, references: 7, figures: 31 },
-  'agent-substrate-101': { sections: 40, references: 10, figures: 75 },
+  'agent-substrate-101': { sections: 43, references: 10, figures: 78 },
   'docker-sandboxes-101': { sections: 33, references: 8, figures: 34 },
   'langchain-101': { sections: 60, references: 11, figures: 102 },
   'miles-101': { sections: 34, references: 5, figures: 18 },
@@ -59,7 +59,7 @@ function checkManualOutputs(root) {
           }
         }
       }
-      assert.doesNotMatch(print, /<script|<animate|class="m-packet"|fonts\.googleapis\.com/);
+      assert.doesNotMatch(print, /<script|<animate|class="m-packet"|fonts\.googleapis\.com|\/fonts\/fonts\.css/);
       assert.match(web, /<script src="header\.js\?v=[a-z0-9]+" defer>/);
       assert.ok(web.includes(`href="manual-${manual.id}-print.html"`));
       console.log(`${manual.id}: ${sections} sections, ${expected.references} references, ${expected.figures} figures; web/print/URLs/provenance OK`);

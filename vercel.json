@@ -913,6 +913,15 @@
   ],
   "headers": [
     {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
       "source": "/highlights",
       "headers": [
         {
@@ -1564,6 +1573,11 @@
     {
       "source": "/hubs/index/:page(compare|how-to|free-credits).html",
       "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!api/|mcp/|lessons/|learn/|project/[^/])[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*)/",
+      "destination": "/:path",
       "permanent": true
     }
   ]
